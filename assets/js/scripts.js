@@ -5,13 +5,13 @@ function showSlide(carousel, index) {
     const imagesContainer = carousel.querySelector('.carousel-images');
     const images = imagesContainer.querySelectorAll('img');
     const totalImages = images.length;
-    
+
     if (index < 0) {
         index = totalImages - 1;
     } else if (index >= totalImages) {
         index = 0;
     }
-    
+
     imagesContainer.style.transform = `translateX(${-index * 100}%)`;
     currentIndex = index;
 }
@@ -29,13 +29,52 @@ function prevSlide(button) {
 // Auto Slide
 setInterval(() => {
     const carousels = document.querySelectorAll('.carousel');
-    carousels.forEach(carousel => {
+    carousels.forEach((carousel) => {
         showSlide(carousel, currentIndex + 1);
     });
 }, 5000);
-function toggleSidebar() {
-    document.querySelector('.sidebar').classList.toggle('show');
+
+function setSidebarOpen(open) {
+    const sidebar = document.querySelector('.sidebar');
+    if (!sidebar) return;
+    sidebar.classList.toggle('show', open);
+    document.body.classList.toggle('nav-open', open);
+
+    let backdrop = document.querySelector('.nav-backdrop');
+    if (open) {
+        if (!backdrop) {
+            backdrop = document.createElement('button');
+            backdrop.type = 'button';
+            backdrop.className = 'nav-backdrop';
+            backdrop.setAttribute('aria-label', 'Close menu');
+            backdrop.addEventListener('click', () => setSidebarOpen(false));
+            document.body.appendChild(backdrop);
+        }
+    } else if (backdrop) {
+        backdrop.remove();
+    }
 }
+
+function toggleSidebar() {
+    const sidebar = document.querySelector('.sidebar');
+    if (!sidebar) return;
+    setSidebarOpen(!sidebar.classList.contains('show'));
+}
+
+(function initMobileNav() {
+    const sidebar = document.querySelector('.sidebar');
+    if (!sidebar) return;
+
+    sidebar.querySelectorAll('.nav-links a').forEach((link) => {
+        link.addEventListener('click', () => setSidebarOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && document.body.classList.contains('nav-open')) {
+            setSidebarOpen(false);
+        }
+    });
+})();
 
 /* Certificate lightbox */
 (function initLightbox() {
