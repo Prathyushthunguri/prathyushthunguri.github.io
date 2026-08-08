@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memories | Prathyush Thunguri</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/memory-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="profile">
+            <a href="../myNotes/login.html"><img src="../img/profile-nav.jpeg" alt="Profile Picture"></a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../education/index.html">Education</a></li>
+            <li><a href="../experience/index.html">Experience</a></li>
+            <li><a href="../projects/index.html">Projects</a></li>
+            <li><a href="../skills/index.html">Skills</a></li>
+            <li><a href="../extra-curriculars/index.html">Extra-Curriculars</a></li>
+            <li><a href="../certifications/index.html">Certifications</a></li>
+            <li><a href="../memories/index.html" class="active">Memories</a></li>
+        </ul>
+        <div class="social-media">
+            <a href="https://www.linkedin.com/in/prathyush-thunguri/" class="social-icon"><i class="fab fa-linkedin"></i></a>
+            <a href="https://www.instagram.com/_prathyush07/" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/prathyush.thunguri/" class="social-icon"><i class="fab fa-facebook"></i></a>
+            <a href="mailto:thunguri.kumar.c2024@iitbombay.org" class="social-icon"><i class="fas fa-envelope"></i></a>
+        </div>
+    </nav>
+    <button class="menu-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+    <main class="content">
+        <div class="memory-container">
+            <h1>Memories</h1>
+            <p class="page-intro">A personal album of moments outside work — events, hobbies, and everyday experiments. More albums coming as I add them.</p>
+            <div class="memory-grid">
+                <a class="memory-item" href="gallery.html?category=Comicon">
+                    <img src="../img/memories/Comicon/Comicon-1.jpg" alt="Comic Con album cover">
+                    <div class="memory-item__meta">
+                        <h2>Comic Con</h2>
+                        <p>Cosplay &amp; convention moments</p>
+                    </div>
+                </a>
+                <a class="memory-item" href="gallery.html?category=Cooking">
+                    <img src="../img/memories/Cooking/Cooking-thumb.jpeg" alt="Cooking album cover">
+                    <div class="memory-item__meta">
+                        <h2>Cooking</h2>
+                        <p>Home experiments &amp; comfort food</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </main>
+    <script src="../assets/js/memory-script.js"></script>
+</body>
+</html>

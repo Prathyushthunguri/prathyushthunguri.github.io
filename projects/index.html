@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Prathyush Thunguri</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="profile">
+            <a href="../myNotes/login.html"><img src="../img/profile-nav.jpeg" alt="Profile Picture"></a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../education/index.html">Education</a></li>
+            <li><a href="../experience/index.html">Experience</a></li>
+            <li><a href="../projects/index.html" class="active">Projects</a></li>
+            <li><a href="../skills/index.html">Skills</a></li>
+            <li><a href="../extra-curriculars/index.html">Extra-Curriculars</a></li>
+            <li><a href="../certifications/index.html">Certifications</a></li>
+            <li><a href="../memories/index.html">Memories</a></li>
+        </ul>
+        <div class="social-media">
+            <a href="https://www.linkedin.com/in/prathyush-thunguri/" class="social-icon"><i class="fab fa-linkedin"></i></a>
+            <a href="https://www.instagram.com/_prathyush07/" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/prathyush.thunguri/" class="social-icon"><i class="fab fa-facebook"></i></a>
+            <a href="mailto:thunguri.kumar.c2024@iitbombay.org" class="social-icon"><i class="fas fa-envelope"></i></a>
+        </div>
+    </nav>
+    <button class="menu-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+    <main class="content">
+        <h1>Projects</h1>
+
+        <section class="project-section">
+            <h2 class="section-heading">Master's Thesis</h2>
+            <div class="projects-grid">
+                <div class="project-card project-card--featured">
+                    <h3>Dynamic Data Acquisition for Optical Coherence Tomography</h3>
+                    <p class="project-meta">Dual Degree Project | Acoustics and Hearing Lab, 2023–24</p>
+                    <p class="project-meta">Guide: Prof. Sripriya Ramamoorthy, IIT Bombay</p>
+                    <ul>
+                        <li>Built custom acquisition software for a Thorlabs Telesto-III SD-OCT system to replace ThorImage limitations for depth imaging and vibrometry workflows</li>
+                        <li>Automated analog data capture via NI DAQ in Python; measured cavity speaker–microphone transfer functions and cross-validated against LabVIEW</li>
+                        <li>Implemented and compared Python and LabVIEW trigger schemes for OCT image acquisition and frequency-response / center-velocity measurements on a speaker test setup</li>
+                        <li>Used Thorlabs C++ SpectralRadar SDK for acquisition experiments and validated SDK output against ThorImage images and .oct files</li>
+                    </ul>
+                    <div class="project-tags">
+                        <span>OCT</span><span>Python</span><span>LabVIEW</span><span>NI DAQ</span><span>C++ SDK</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-section">
+            <h2 class="section-heading">Design &amp; Mechanisms</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Stair Climbing Walker</h3>
+                    <p class="project-meta">Course Project | Machine Design (ME 423), Autumn 2022</p>
+                    <p class="project-meta">Guide: Prof. Ramesh Singh, IIT Bombay · 11-member team</p>
+                    <ul>
+                        <li>Designed a motorized stair-climbing walker with a triangular frame-wheel mechanism so one wheel stays on the step, one transitions, and one clears the riser</li>
+                        <li>Performed torque, shaft, gear-ratio, and dimensional sizing from force analysis; modeled in SolidWorks and checked stress/strain/deformation in ANSYS across candidate materials</li>
+                        <li>Built a physical prototype with welding and laser-cut parts, Arduino motor drive, adjustable rear legs, manufacturing drawings, and cost analysis</li>
+                    </ul>
+                    <div class="project-tags">
+                        <span>SolidWorks</span><span>ANSYS</span><span>Machine Design</span><span>Prototyping</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Hart's 6-Bar Mechanism Simulation</h3>
+                    <p class="project-meta">Course Project | Computer Aided Simulations of Machines (ME 748), Spring 2022</p>
+                    <p class="project-meta">Guide: Prof. Anirban Guha, IIT Bombay</p>
+                    <ul>
+                        <li>Modeled Hart's 6-bar straight-line mechanism in MSC Adams with full geometry, mass, inertia, revolute constraints, and drive specification</li>
+                        <li>Extracted displacement, velocity, and acceleration of the output link; ran sensitivity and joint-clearance studies</li>
+                        <li>Validated kinematics against analytical results and completed static / dynamic force analysis (constant and sinusoidal drive), with Fusion 360 used to check pose geometry</li>
+                    </ul>
+                    <div class="project-tags">
+                        <span>MSC Adams</span><span>Kinematics</span><span>Dynamics</span><span>Fusion 360</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>E-Auto Retrofitment</h3>
+                    <p class="project-meta">Course Project | Computer Integrated Manufacturing (ME 714), Spring 2022</p>
+                    <p class="project-meta">Guide: Prof. K. P. Karunakaran, IIT Bombay</p>
+                    <ul>
+                        <li>Studied ICE auto-rickshaw to EV conversion via a low-invasion retrofit kit aimed at ~1/4th of new-auto cost, retaining usable chassis after ICE end-of-life</li>
+                        <li>Compared battery-swapping vs fixed-charge models, placement options, motor types, and OEM/retrofit practices against Indian scrapping and market context</li>
+                        <li>Compiled critical battery, motor, and chassis tests/analysis needs; concluded rear battery packaging and swapping favor uptime, cooling, and lower upfront cost</li>
+                    </ul>
+                    <div class="project-tags">
+                        <span>EV Retrofit</span><span>Battery Swapping</span><span>CIM</span><span>Literature Study</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-section">
+            <h2 class="section-heading">Structural, Fluid &amp; Acoustics</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Structural Analysis and Design of Water &amp; Gas Pipeline</h3>
+                    <p class="project-meta">Course Project | Finite Element Methods, Autumn 2023</p>
+                    <p class="project-meta">Guide: Prof. P. Seshu, IIT Bombay</p>
+                    <ul>
+                        <li>Built FEM models of flanged/bolted pipeline joints in ANSYS (tetrahedral and beam elements) with SolidWorks geometry support</li>
+                        <li>Coupled transient structural response with Fluent fluid flow via system coupling to study pressure-driven integrity under bolt pretension and contact formulations</li>
+                        <li>Parametrically varied bolt count/size, pretension, and inlet pressure; compared safety factors and peak stresses against analytical hoop/axial and bolt proof-load estimates</li>
+                    </ul>
+                    <div class="project-tags">
+                        <span>ANSYS</span><span>Fluent</span><span>FSI</span><span>SolidWorks</span><span>FEM</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Sound Absorption and Transmission in a Helmholtz Resonator</h3>
+                    <p class="project-meta">Course Project | Acoustics and Hearing (ME 6112), Spring 2022</p>
+                    <p class="project-meta">Guide: Prof. Sripriya Ramamoorthy, IIT Bombay</p>
+                    <ul>
+                        <li>Analyzed a Helmholtz resonator at the end wall of a circular duct using a linear analytic model for absorption and transmission</li>
+                        <li>Studied how neck diameter/length and cavity depth/diameter shift absorption; related dissipative attached length to viscous/thermal boundary-layer losses</li>
+                        <li>Matched experimental absorption trends to the corrected model (linear regime below ~85 dB at resonance) and examined transmission via transfer-matrix / transmittance formulations</li>
+                    </ul>
+                    <div class="project-tags">
+                        <span>Acoustics</span><span>Helmholtz</span><span>Analytical Modeling</span><span>Experiment</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-section">
+            <h2 class="section-heading">Computation, Graphics &amp; Data</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Ray Tracing Engine</h3>
+                    <p class="project-meta">Course Project | Computer Graphics &amp; Product Modeling (ME 735), Autumn 2022</p>
+                    <p class="project-meta">Guide: Prof. Sripriya Ramamoorthy, IIT Bombay</p>
+                    <ul>
+                        <li>Implemented a recursive ray tracer in Python that casts primary rays per pixel, tracks limited reflections, and accumulates shaded intensity</li>
+                        <li>Supported analytic primitives (triangle, sphere, plane) and STL-based scenes with configurable resolution, light position, and hue</li>
+                        <li>Generated rendered images for user-defined and pre-made geometry as the course deliverable (notebook + presentation)</li>
+                    </ul>
+                    <div class="project-tags">
+                        <span>Python</span><span>Ray Tracing</span><span>STL</span><span>Computer Graphics</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Satellite Image Landcover Classification</h3>
+                    <p class="project-meta">Course Project | Data Processing in Remote Sensing (CE 716), Spring 2022</p>
+                    <p class="project-meta">Guide: Prof. Indu S. J., IIT Bombay</p>
+                    <ul>
+                        <li>Integrated Google Earth Engine with Python to load Landsat-8 imagery for chosen regions of interest</li>
+                        <li>Trained a Random Forest classifier on ESRI Global Land Cover labels (train/validation split) to map classes such as water, trees, built area, crops, bare ground, and snow/ice</li>
+                        <li>Visualized classified maps interactively with Folium across sample regions (Deccan Plateau, Western Ghats, Himalayas, desert)</li>
+                    </ul>
+                    <div class="project-tags">
+                        <span>Python</span><span>GEE</span><span>Random Forest</span><span>Remote Sensing</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>IPL Auction Simulation</h3>
+                    <p class="project-meta">Course Project | IEOR (ME 308), IIT Bombay</p>
+                    <p class="project-meta">Instructors: Prof. Avinash Bharadwaj &amp; Prof. Makarand Kulkarni</p>
+                    <ul>
+                        <li>Formulated IPL-style player auction as an optimization/simulation problem with budgets, role caps, and squad composition constraints</li>
+                        <li>Built scoring and bidding logic in Python (Simulink prototype abandoned); ran multi-team auction iterations on real-world-inspired player data</li>
+                        <li>Analyzed iteration outcomes, model uncertainty, and learnings on constrained resource allocation under competitive bidding</li>
+                    </ul>
+                    <div class="project-tags">
+                        <span>Python</span><span>Optimization</span><span>Simulation</span><span>IEOR</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Space Mission Analysis — PSLV-C45 / EMISAT</h3>
+                    <p class="project-meta">Course Project | Spaceflight Mechanics (AE 240M), Spring 2020</p>
+                    <p class="project-meta">Guide: Prof. Ashok Joshi, IIT Bombay</p>
+                    <ul>
+                        <li>Reconstructed a nominal PSLV-QL (C45) trajectory for EMISAT and rideshare injection using published ISRO configuration data</li>
+                        <li>Modeled multi-stage burn sequence with strap-on boosters, lift-off, gravity turn, and upper-atmosphere maneuvers toward 749 km / 504 km / 485 km mission altitudes</li>
+                        <li>Computed launch mass, equivalent Isp, and burn-rate parameters to track terminal orbital targets for primary and customer satellites</li>
+                    </ul>
+                    <div class="project-tags">
+                        <span>Astrodynamics</span><span>PSLV</span><span>Trajectory</span><span>Analytical</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-section">
+            <h2 class="section-heading">Learning &amp; Reading Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Analytical Mechanics — Lagrangian Dynamics</h3>
+                    <p class="project-meta">CDS-SRG Summer Learning Project, 2020 | Controls &amp; Dynamical Systems Reading Group, IIT Bombay</p>
+                    <ul>
+                        <li>Completed a structured reading project covering classical mechanics through Lagrangian and Hamiltonian formalisms (constraints, virtual work, Euler–Lagrange, Hamilton’s principle)</li>
+                        <li>Worked assignment problems on nonlinear dynamics with numerical time-response plots for multi-DOF systems</li>
+                        <li>Recognized with a Certificate of Completion from ITC / CDS-SRG for Summer Learning Projects 2020</li>
+                    </ul>
+                    <div class="project-tags">
+                        <span>Lagrangian Dynamics</span><span>CDS-SRG</span><span>Reading Group</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Summer of Science — Quantum Mechanics</h3>
+                    <p class="project-meta">Summer of Science Reading Project | Maths and Physics Club, IIT Bombay</p>
+                    <ul>
+                        <li>Completed a guided Summer of Science reading track in quantum mechanics, culminating in a formal technical report</li>
+                        <li>Synthesized core concepts and literature into a structured final submission as the project deliverable</li>
+                    </ul>
+                    <div class="project-tags">
+                        <span>Quantum Mechanics</span><span>SOS</span><span>Technical Report</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="../assets/js/scripts.js"></script>
+</body>
+</html>
