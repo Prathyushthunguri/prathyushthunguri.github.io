@@ -707,7 +707,13 @@ body {
     .content {
         margin-left: 0;
         width: 100%;
+        max-width: 100%;
         padding: 4.25rem 1rem 1.5rem;
+    }
+
+    /* Sidebar is fixed; don't let it steal flex width (clips hero left edge) */
+    body {
+        display: block;
     }
 
     body.nav-open {
@@ -729,19 +735,26 @@ body {
     /* Home hero: image on top, text below (readable on phone) */
     .content:has(.hero-section) {
         padding: 0;
+        overflow: hidden;
     }
 
     .hero-section {
         height: auto;
         min-height: 0;
+        width: 100%;
         display: flex;
         flex-direction: column;
+        overflow: hidden;
     }
 
     .hero-image {
+        width: 100%;
         height: 42vh;
-        min-height: 200px;
-        max-height: 320px;
+        min-height: 220px;
+        max-height: 360px;
+        object-fit: cover;
+        /* Subject sits on the right of home.jpeg — keep them in frame */
+        object-position: right center;
     }
 
     .overlay {
