@@ -6,94 +6,29 @@
   <title>RAL – Rotary Valve Reference</title>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+  <link rel="stylesheet" href="../Notes-styles.css" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f4; color: #333; }
+    .main-container { max-width: 1800px; }
+    html { scroll-behavior: smooth; }
 
-  .top-navbar {
-  position: fixed;
-  top: 0;
-  width: 100%;
-  background-color: #222;
-  color: #fff;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 20px;
-  z-index: 1000;
-}
-
-.navbar-left {
-  font-size: 20px;
-  font-weight: bold;
-}
-
-.navbar-right button {
-  background: #444;
-  color: white;
-  border: none;
-  padding: 8px 14px;
-  margin-left: 10px;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.navbar-right button:hover {
-  background-color: #666;
-}
-
-    /* ── TOP NAV ── */
-    header {
-      position: fixed; top: 0; width: 100%;
-      background-color: #222; color: #fff;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 20px; z-index: 1000;
-    }
-    .logo { font-size: 20px; font-weight: bold; color: #fff; }
-
-    /* ── LAYOUT ── */
-    .wrapper {
-      max-width: 1800px;
-      margin: 80px auto 40px auto;
-      padding: 20px;
-      background-color: #ffffff;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      border-radius: 12px;
-    }
-    @media (max-width: 768px) { .wrapper { margin: 100px 10px 20px 10px; padding: 15px; } }
-
-    /* ── TAB BAR ── */
-    .tab-bar {
-      display: flex; flex-wrap: wrap; gap: 4px;
-      margin-bottom: 20px; border-bottom: 2px solid #ccc;
-    }
+    /* Tabs use <a> — mirror shared .tab-bar button styles */
     .tab-bar a {
-      background: #eeeeee; color: #444; border: 1px solid #ccc;
+      background: #eeeeee; color: #444; border: 1px solid var(--border);
       border-bottom: none; padding: 8px 16px; cursor: pointer;
-      font-size: 13px; border-radius: 6px 6px 0 0;
-      font-family: 'Segoe UI', sans-serif; transition: background 0.2s;
+      font-size: 13px; border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      font-family: var(--font); transition: background 0.2s;
       text-decoration: none;
     }
     .tab-bar a:hover { background: #dddddd; }
-    .tab-bar a.active { background: #ffffff; color: #222; font-weight: bold; border-bottom: 2px solid #fff; margin-bottom: -2px; }
-
-    /* ── SECTION PANELS ── */
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    /* ── CARDS ── */
-    .card {
-      background: #fff;
-      border: 1px solid #ddd;
-      border-radius: 10px;
-      padding: 20px 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    .tab-bar a.active {
+      background: var(--panel); color: var(--text-strong); font-weight: 700;
+      border-bottom: 2px solid var(--panel); margin-bottom: -2px;
     }
+
+    .card { margin-bottom: 20px; }
     .card h2 {
-      font-size: 16px; font-weight: 700; color: #222;
-      margin-bottom: 14px; padding-bottom: 8px;
-      border-bottom: 2px solid #eee;
+      font-size: 16px; font-weight: 700; color: var(--text-strong);
+      margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid #eee;
     }
     .card h3 { font-size: 13px; color: #444; margin: 14px 0 8px; font-weight: 600; }
 
@@ -101,71 +36,38 @@
     li { margin-bottom: 6px; font-size: 13.5px; line-height: 1.6; }
     li > ul { margin-top: 6px; }
     li > ul li { color: #555; font-size: 13px; }
-    strong { color: #222; }
 
-    /* ── FUNC GRID ── */
     .func-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px; margin-top: 10px;
     }
     .func-item {
-      background: #f9f9f9; border: 1px solid #ddd; border-radius: 8px;
-      padding: 12px 16px; font-size: 13px; color: #333;
+      background: var(--panel2); border: 1px solid #ddd; border-radius: 8px;
+      padding: 12px 16px; font-size: 13px; color: var(--text);
     }
     .func-item .num {
       font-size: 22px; font-weight: 700; color: #444;
       display: block; margin-bottom: 4px;
     }
 
-    /* ── NOTE / WARNING BOXES ── */
-    .warning-block {
-      background: #fff8f2; border-left: 4px solid #b85c00;
-      border-radius: 0 4px 4px 0; padding: 12px 16px;
-      margin: 8px 0; font-size: 13px; color: #333;
-    }
-    .warning-block strong { color: #b85c00; }
-    .note-block {
-      background: #f9f9f9; border-left: 4px solid #aaa;
-      border-radius: 0 4px 4px 0; padding: 12px 16px;
-      margin: 8px 0; font-size: 13px; color: #333;
-    }
-    .success-block {
-      background: #eaf4ea; border-left: 4px solid #2d6a2d;
-      border-radius: 0 4px 4px 0; padding: 12px 16px;
-      margin: 8px 0; font-size: 13px; color: #333;
-    }
-
-    /* ── DATA TABLES ── */
-    .data-table {
-      width: 100%; border-collapse: collapse; margin-top: 10px;
-      font-size: 13px; box-shadow: 0 0 6px rgba(0,0,0,0.08);
-      border-radius: 8px; overflow: hidden;
-    }
-    .data-table th {
-      background-color: #f2f2f2; color: #222; font-weight: bold;
-      padding: 8px 12px; text-align: left; border: 1px solid #ccc; font-size: 12px;
-    }
-    .data-table td { padding: 8px 12px; border: 1px solid #ccc; vertical-align: top; }
-    .data-table tr:nth-child(even) td { background-color: #fafafa; }
-
-    /* ── TWO-COL LAYOUT ── */
     .two-col {
-      display: flex; justify-content: space-between; gap: 16px; margin-top: 10px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px;
     }
-    .two-col > div { flex: 1; padding: 14px; background: #f9f9f9; border: 1px solid #ddd; border-radius: 8px; }
-    @media (max-width: 700px) { .two-col { flex-direction: column; } }
+    .two-col > div {
+      flex: 1; padding: 14px; background: var(--panel2);
+      border: 1px solid #ddd; border-radius: 8px;
+    }
+    @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
 
-    /* ── CALC SECTION ── */
     .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     @media (max-width: 700px) { .calc-grid { grid-template-columns: 1fr; } }
-
     .calc-card {
       background: #fff; border: 1px solid #ddd; border-radius: 10px;
-      padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      padding: 20px; box-shadow: var(--shadow-sm);
     }
     .calc-card h2 { font-size: 14px; color: #222; font-weight: 700; margin-bottom: 6px; }
     .formula {
-      background: #f2f2f2; border: 1px solid #ccc; border-radius: 6px;
+      background: var(--panel3); border: 1px solid var(--border); border-radius: 6px;
       padding: 8px 14px; font-size: 13px; color: #444;
       margin-bottom: 16px; font-style: italic;
     }
@@ -176,41 +78,32 @@
     .calc-label { font-size: 12px; color: #666; }
     .calc-unit { font-size: 11px; color: #999; text-align: center; }
     .calc-input {
-      background: #f9f9f9; border: 1px solid #ccc; border-radius: 4px;
+      background: var(--panel2); border: 1px solid var(--border); border-radius: 4px;
       padding: 6px 8px; color: #333; font-size: 13px;
       font-family: inherit; width: 100%; outline: none; transition: border-color 0.2s;
     }
     .calc-input:focus { border-color: #888; }
-    .calc-input[readonly] { background: #eef2e8; color: #2d6a2d; border-color: #c5dac5; }
+    .calc-input[readonly] {
+      background: #eef2e8; color: var(--green); border-color: #c5dac5;
+    }
     .divider-label {
-      grid-column: 1 / -1; font-size: 11px; color: #b85c00;
+      grid-column: 1 / -1; font-size: 11px; color: var(--warn);
       text-transform: uppercase; letter-spacing: 1px;
       margin: 8px 0 4px; border-top: 1px dashed #ccc; padding-top: 8px;
     }
 
-    /* ── SEAL GRID ── */
     .seal-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 12px; margin-top: 10px;
     }
     .seal-card {
-      background: #f9f9f9; border: 1px solid #ddd; border-radius: 8px; padding: 14px;
+      background: var(--panel2); border: 1px solid #ddd; border-radius: 8px; padding: 14px;
     }
     .seal-card h4 {
-      color: #222;
-      font-size: 13px;
-      margin-bottom: 8px;
-      font-weight: 600;
+      color: #222; font-size: 13px; margin-bottom: 8px; font-weight: 600;
     }
     .seal-card ul { padding-left: 16px; }
     .seal-card li { font-size: 12.5px; color: #555; margin-bottom: 4px; }
-
-    /* ── TWO-COL ── */
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
-
-    /* ── SCROLL ── */
-    html { scroll-behavior: smooth; }
   </style>
 </head>
 <body>
@@ -222,7 +115,7 @@
         </div>
     </nav>
 
-<div class="wrapper">
+<div class="main-container">
 
   <h2 style="color:#222;margin-bottom:8px;">Rotary Valve — Engineering Reference</h2>
   <ul style="margin-bottom:16px;">
@@ -242,6 +135,8 @@
     <a href="#" onclick="switchTab('foodpharma',this)" id="nav-foodpharma">Food &amp; Pharma</a>
     <a href="#" onclick="switchTab('abrasion',this)" id="nav-abrasion">Abrasion</a>
     <a href="#" onclick="switchTab('leakage',this)" id="nav-leakage">Leakage &amp; Vent</a>
+    <a href="#" onclick="switchTab('leakcalc',this)" id="nav-leakcalc">Leakage Calc</a>
+    <a href="#" onclick="switchTab('drivecalc',this)" id="nav-drivecalc">Drive Calc</a>
     <a href="#" onclick="switchTab('atex',this)" id="nav-atex">ATEX</a>
   </div>
 
@@ -270,10 +165,10 @@
 
     <div class="card">
       <h2>Limitations</h2>
-      <div class="warning-block">Rotary Valve does NOT create product flow — only passes what can fall under gravity</div>
-      <div class="warning-block">All Rotary Valves leak air/gas even with no pressure differential</div>
-      <div class="warning-block">Faster rotor speed → lower & more erratic filling efficiency</div>
-      <div class="warning-block">Greater pressure differential → less predictable filling efficiency</div>
+      <div class="warn-box">Rotary Valve does NOT create product flow — only passes what can fall under gravity</div>
+      <div class="warn-box">All Rotary Valves leak air/gas even with no pressure differential</div>
+      <div class="warn-box">Faster rotor speed → lower & more erratic filling efficiency</div>
+      <div class="warn-box">Greater pressure differential → less predictable filling efficiency</div>
     </div>
 
     <!-- <div class="card">
@@ -396,9 +291,9 @@
     <div class="card">
       <h2>5. Legislation</h2>
       <ul>
-        <li><strong>Machinery Directive</strong> — applies to all</li>
+        <li><strong>Machinery Directive 2006/42/EC</strong> — applies to all (replaced by Machinery Regulation (EU) 2023/1230 from 20 Jan 2027)</li>
         <li><strong>PED (Pressure Equipment Directive)</strong> — mainly affects valves ≥450 mm; hydrostatic testing required</li>
-        <li><strong>ATEX 94/9/EC</strong> — can affect design & construction for explosive atmospheres</li>
+        <li><strong>ATEX 2014/34/EU</strong> (replaced 94/9/EC in April 2016) — can affect design &amp; construction for explosive atmospheres</li>
       </ul>
     </div>
 
@@ -828,7 +723,7 @@
         <div class="calc-row">
           <span class="calc-label">Max Tip Speed</span>
           <span class="calc-unit">m/min</span>
-          <input class="calc-input" type="number" id="MaxRPM_TS" oninput="MaxRPM()" value="40">
+          <input class="calc-input" type="number" id="MaxRPM_TS" oninput="MaxRPM()" placeholder="blank = 40">
         </div>
         <p class="divider-label">Output</p>
         <div class="calc-row">
@@ -836,7 +731,7 @@
           <span class="calc-unit">RPM</span>
           <input class="calc-input" type="number" id="MaxRPM_Result" readonly>
         </div>
-        <div class="warning-block" style="margin-top:10px;font-size:12px">Default tip speed limit = 40 m/min. Use 25 RPM ceiling for rotors ≤300 mm dia.</div>
+        <div class="warn-box" style="margin-top:10px;font-size:12px">Default tip speed limit = 40 m/min. Use 25 RPM ceiling for rotors ≤300 mm dia.</div>
       </div>
 
     </div>
@@ -861,7 +756,7 @@
       <h2>Drive Arrangements</h2>
       <div class="two-col">
         <div style="background:#f9f9f9;border:1px solid #2d6a2d;border-radius:8px;padding:14px">
-          <strong style="color:#2d6a2d">Chain & Sprocket Drive ★ Most Popular</strong>
+          <strong style="color:#2d6a2d">Chain & Sprocket Drive ★ Most Popular (per SHAPA, 2005)</strong>
           <ul style="margin-top:8px">
             <li>Easy on-site speed change → calibrates throughput</li>
             <li>Chain rated against breaking strain → acts as crude overload protection</li>
@@ -873,10 +768,12 @@
           <ul style="margin-top:8px">
             <li>Preferred for valves requiring regular dismantling for internal cleaning</li>
             <li>Facilitates easy withdrawal of both End Covers</li>
+            <li>Today often the standard choice: direct-coupled helical/bevel geared motor with VFD gives speed adjustment without changing sprockets, fewer wear parts and no chain guard</li>
+            <li>Add a torque limiter or rotor-contact / zero-speed detection, since there is no chain to act as a weak link</li>
           </ul>
         </div>
       </div>
-      <div class="warning-block" style="margin-top:12px">All Rotary Valves driven via reduction gearbox + electric induction motor. Hydraulic motors also used in some cases.</div>
+      <div class="warn-box" style="margin-top:12px">All Rotary Valves driven via reduction gearbox + electric induction motor. Hydraulic motors also used in some cases.</div>
     </div>
 
     <div class="card">
@@ -987,7 +884,7 @@
 
     <div class="card">
       <h2>Pharmaceutical Applications — Key Requirements</h2>
-      <div class="warning-block">Active pharmaceutical chemicals are typically toxic — purity of production is paramount. Construction must meet cGMP with full validation & documentary support.</div>
+      <div class="warn-box">Active pharmaceutical chemicals are typically toxic — purity of production is paramount. Construction must meet cGMP with full validation & documentary support.</div>
       <ul style="margin-top:12px">
         <li>Manufacture & assembly to highest standards or per User Requirement Specification (URS)</li>
         <li>All internal contact surfaces cleanable via <strong>Clean-In-Place (CIP)</strong> — including shaft sealing</li>
@@ -997,7 +894,7 @@
         <li>All aspects verified by measurement or test</li>
         <li>Explosion risk secured through full containment; valves must pass explosion & flame containment testing</li>
       </ul>
-      <div class="warning-block" style="margin-top:12px">Flame containment capability requires close operating clearances. FAT inspection requires hot water flush testing (normally 85°C at 20°C ambient) to prove differential expansion during CIP does not cause rotor-body contact.</div>
+      <div class="warn-box" style="margin-top:12px">Flame containment capability requires close operating clearances. FAT inspection requires hot water flush testing (normally 85°C at 20°C ambient) to prove differential expansion during CIP does not cause rotor-body contact.</div>
     </div>
 
     <div class="card">
@@ -1009,7 +906,7 @@
         </div>
         <div class="seal-card">
           <h4>Surface Finish</h4>
-          <ul><li>Contact surfaces: Ra 0.08 or better, electro-polished (minimises pathogen build-up)</li><li>External surfaces: Ra 0.5</li></ul>
+          <ul><li>Contact surfaces: Ra 0.08 or better, electro-polished (minimises pathogen build-up) — <em>value as printed in SHAPA TP13; in practice pharma product-contact surfaces are usually specified at Ra ≤ 0.4–0.5 µm (e.g. ASME BPE SF4: Ra ≤ 0.38 µm electropolished)</em></li><li>External surfaces: Ra 0.5</li></ul>
         </div>
         <div class="seal-card">
           <h4>Precision Manufacture</h4>
@@ -1073,7 +970,7 @@
         </li>
         <li>Shearing <strong>cannot be totally eliminated</strong></li>
       </ul>
-      <div class="warning-block" style="margin-top:12px">
+      <div class="warn-box" style="margin-top:12px">
         <strong>Zero Tolerance / Unshearable Products:</strong> Use two valves in tandem — 'Metering / Sealing Assembly'. Top valve fitted with reduced-capacity rotor (clearances > max particle size) discharges in phase with lower valve rotor pockets. Lower valve never fills to point of shear. Takes twice the headroom.
       </div>
     </div>
@@ -1091,7 +988,7 @@
         <li>Manufacturer leakage charts based on <strong>static, product-free</strong> tests. Presence of product has mitigating 'Blocking Factor' → published rates provide contingency for blower/fan sizing</li>
         <li>Where leakage is critical → detailed analysis required taking all duty conditions into account</li>
       </ul>
-      <div class="warning-block">Upward leakage can significantly impact system performance — positively or negatively — especially under flooded feed conditions.</div>
+      <div class="warn-box">Upward leakage can significantly impact system performance — positively or negatively — especially under flooded feed conditions.</div>
     </div>
 
     <div class="card">
@@ -1125,7 +1022,7 @@
         <li>Poorly designed vent compromises system & valve performance</li>
         <li>Unnecessary venting adds cost & makes cleaning harder (hygiene/contamination applications)</li>
       </ul>
-      <div class="warning-block">Venting is not always necessary or desirable. Always consider carefully whether to vent and what type to apply.</div>
+      <div class="warn-box">Venting is not always necessary or desirable. Always consider carefully whether to vent and what type to apply.</div>
     </div>
 
     <div class="card">
@@ -1140,10 +1037,25 @@
   </div>
 
   <!-- ═══════════════ ATEX ═══════════════ -->
+
+
+
+  <!-- ═══════════════ LEAKAGE CALCULATOR ═══════════════ -->
+  <div class="tab-panel" id="panel-leakcalc">
+    <p style="font-size:12.5px;color:#666;margin:0 0 14px;padding:10px 14px;background:#f9f9f9;border-left:4px solid #888">Throughput and air leakage (clearance + carry-over). Preliminary sizing; confirm with manufacturer data. Background on the <i>Leakage &amp; Vent</i> tab.</p>
+<div class="tk-tabs" data-group="lk"><button class="active" data-pane="calc">Calculator</button><button data-pane="docs">Terminology &amp; Formulae</button></div><div class="tk-pane active" data-group="lk" data-pane="calc"><div class="tk-wrap"><div><div class="tk-card"><h3>Inputs</h3><div class="tk-sub">Rotor</div><div class="tk-f"><label for="lk-D">Rotor diameter</label><input id="lk-D" type="number" step="any" value=""/><span class="u">mm</span></div><div class="tk-f"><label for="lk-L">Rotor length</label><input id="lk-L" type="number" step="any" value=""/><span class="u">mm</span></div><div class="tk-f"><label for="lk-dh">Hub diameter</label><input id="lk-dh" type="number" step="any" value=""/><span class="u">mm</span></div><div class="tk-f"><label for="lk-z">Number of blades</label><input id="lk-z" type="number" step="any" value=""/><span class="u">no.</span></div><div class="tk-f"><label for="lk-tb">Blade thickness</label><input id="lk-tb" type="number" step="any" value=""/><span class="u">mm</span></div><div class="tk-f"><label for="lk-n">Rotor speed</label><input id="lk-n" type="number" step="any" value=""/><span class="u">rpm</span></div><div class="tk-sub">Product</div><div class="tk-f"><label for="lk-rhob">Bulk density</label><input id="lk-rhob" type="number" step="any" value=""/><span class="u">kg/m³</span></div><div class="tk-f"><label for="lk-rhop">Particle density</label><input id="lk-rhop" type="number" step="any" value=""/><span class="u">kg/m³</span></div><div class="tk-f" title="Free-flowing granules 0.8–0.95; fine or aerated powders 0.5–0.75"><label for="lk-eta">Pocket fill efficiency <span style="font-weight:400;color:#888">(blank = 0.75)</span></label><input id="lk-eta" type="number" step="any" value="" data-opt="0.75"/><span class="u">–</span></div><div class="tk-f"><label for="lk-Qreq">Required throughput (optional)</label><input id="lk-Qreq" type="number" step="any" value=""/><span class="u">kg/h</span></div><div class="tk-sub">Air leakage</div><div class="tk-f"><label for="lk-dP">Pressure difference across valve</label><input id="lk-dP" type="number" step="any" value=""/><span class="u">kPa</span></div><div class="tk-f"><label for="lk-dt">Radial tip clearance</label><input id="lk-dt" type="number" step="any" value=""/><span class="u">mm</span></div><div class="tk-f"><label for="lk-ds">Side (end) clearance</label><input id="lk-ds" type="number" step="any" value=""/><span class="u">mm</span></div><div class="tk-f"><label for="lk-Ns">Blades sealing each side <span style="font-weight:400;color:#888">(blank = 2)</span></label><input id="lk-Ns" type="number" step="any" value="" data-opt="2"/><span class="u">no.</span></div><div class="tk-f"><label for="lk-Cd">Gap discharge coefficient <span style="font-weight:400;color:#888">(blank = 0.6)</span></label><input id="lk-Cd" type="number" step="any" value="" data-opt="0.6"/><span class="u">–</span></div><div class="tk-f"><label for="lk-T">Gas temperature</label><input id="lk-T" type="number" step="any" value=""/><span class="u">°C</span></div></div></div><div><div class="tk-card"><h3>Results</h3><div class="tk-res" id="lk-kpis"></div><div id="lk-msgs" style="margin-top:10px"></div></div><div class="tk-card"><h3>Air leakage vs pressure difference</h3><div class="tk-chart" id="lk-ch1"></div><div id="lk-tbl"></div></div></div></div></div><div class="tk-pane" data-group="lk" data-pane="docs"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>Rotary airlock valve</b>: A rotor with pockets turning in a close-fitting housing. It feeds powder between zones at different pressures while limiting air passing through.</div><div style="margin:0 0 9px"><b>Swept volume</b>: The pocket volume carried per revolution. Throughput = swept volume × speed × fill × bulk density.</div><div style="margin:0 0 9px"><b>Pocket fill efficiency</b>: The share of the pocket actually filled with product. It falls at high speed and with poorly flowing material.</div><div style="margin:0 0 9px"><b>Clearance leakage</b>: Air that blows through the gaps between rotor tips or sides and the housing, driven by the pressure difference.</div><div style="margin:0 0 9px"><b>Carry-over leakage</b>: Air trapped in the empty returning pockets and released at the low-pressure side.</div><div style="margin:0 0 9px"><b>Tip speed</b>: The peripheral speed of the rotor tips. It is limited to avoid product shearing and to allow pockets to fill.</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>D</b></td><td>Rotor (blade tip) diameter</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>L</b></td><td>Rotor length between end covers</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>d<sub>h</sub></b></td><td>Hub diameter</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>z</b></td><td>Number of blades (vanes)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>t</b></td><td>Blade thickness</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>h<sub>b</sub></b></td><td>Blade height = (D − d<sub>h</sub>)/2</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>n</b></td><td>Rotor speed</td><td style="white-space:nowrap">rpm</td></tr><tr><td style="white-space:nowrap"><b>V</b></td><td>Swept (pocket) volume per revolution</td><td style="white-space:nowrap">m³/rev</td></tr><tr><td style="white-space:nowrap"><b>η</b></td><td>Pocket filling efficiency: fraction of pocket volume actually filled</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>ρ<sub>b</sub>, ρ<sub>p</sub></b></td><td>Bulk and particle density</td><td style="white-space:nowrap">kg/m³</td></tr><tr><td style="white-space:nowrap"><b>v<sub>tip</sub></b></td><td>Blade tip speed = π D n / 60</td><td style="white-space:nowrap">m/s</td></tr><tr><td style="white-space:nowrap"><b>ΔP</b></td><td>Pressure difference across the valve (outlet − inlet)</td><td style="white-space:nowrap">Pa</td></tr><tr><td style="white-space:nowrap"><b>δ<sub>tip</sub>, δ<sub>side</sub></b></td><td>Radial tip clearance; side (end-cover) clearance</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>N</b></td><td>Blades sealing in series on each side between inlet and outlet</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>C<sub>d</sub></b></td><td>Discharge coefficient of a clearance gap</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>Clearance leakage</b></td><td>Air escaping through the gaps around blade tips and ends</td><td style="white-space:nowrap">Nm³/h</td></tr><tr><td style="white-space:nowrap"><b>Carry-over leakage</b></td><td>Air carried up in returning empty pockets, plus air between particles carried down</td><td style="white-space:nowrap">Nm³/h</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">Throughput</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>h<sub>b</sub> = (D − d<sub>h</sub>)/2</code></li><li style="margin-bottom:6px"><code>V = (π/4)(D² − d<sub>h</sub>²) L − z t h<sub>b</sub> L</code></li><li style="margin-bottom:6px"><code>Throughput [kg/h] = 60 V n η ρ<sub>b</sub></code></li><li style="margin-bottom:6px"><code>n for required rate = Q<sub>req</sub> / (60 V η ρ<sub>b</sub>)</code></li><li style="margin-bottom:6px"><code>v<sub>tip</sub> = π D n / 60</code></li></ol></div><div class="tk-sub">Clearance leakage</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>A<sub>path</sub> = L δ<sub>tip</sub> + 2 h<sub>b</sub> δ<sub>side</sub></code> (per side of rotor)</li><li style="margin-bottom:6px"><code>ρ<sub>m</sub> = (P<sub>atm</sub> + ΔP/2) / (R T)</code></li><li style="margin-bottom:6px"><code>v<sub>gap</sub> = √(2 (ΔP/N) / ρ<sub>m</sub>)</code>, capped at sonic <code>√(k R T)</code></li><li style="margin-bottom:6px"><code>ṁ<sub>clr</sub> = 2 C<sub>d</sub> A<sub>path</sub> v<sub>gap</sub> ρ<sub>m</sub></code> (two sides)</li><li style="margin-bottom:6px"><code>Q<sub>clr</sub> [Nm³/h] = 3600 ṁ<sub>clr</sub> / 1.293</code></li></ol></div><div class="tk-sub">Carry-over leakage</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>Q<sub>co</sub> = V (n/60) [ΔP/P<sub>atm</sub> + η ρ<sub>b</sub>/ρ<sub>p</sub>]</code> (m³/s at 1 atm), converted to Nm³/h</li><li style="margin-bottom:6px">First term: gas compressed into returning empty pockets; second: gas displaced by the solids volume going down</li></ol></div><div class="tk-sub">Totals</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>Q<sub>total</sub> = Q<sub>clr</sub> + Q<sub>co</sub></code></li><li style="margin-bottom:6px"><code>Leakage as % of throughput (mass) = 1.293 Q<sub>total</sub> / throughput × 100</code></li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">Leakage scales roughly with clearance and with √ΔP. Worn valves often run at 1.5–2 × new clearances. Tip speed above about 0.6 m/s reduces pocket filling and raises wear. Source of the clearance model: orifice / labyrinth gap flow; carry-over derived from pocket gas balance.</div></div></div></div>
+  </div>
+
+  <!-- ═══════════════ DRIVE CALCULATOR ═══════════════ -->
+  <div class="tab-panel" id="panel-drivecalc">
+    <p style="font-size:12.5px;color:#666;margin:0 0 14px;padding:10px 14px;background:#f9f9f9;border-left:4px solid #888">Running-torque estimate from product shear at the inlet plus friction, and a typical installed motor size. Confirm breakaway torque with the supplier.</p>
+<div class="tk-tabs" data-group="dr"><button class="active" data-pane="calc">Calculator</button><button data-pane="docs">Terminology &amp; Formulae</button></div><div class="tk-pane active" data-group="dr" data-pane="calc"><div class="tk-wrap"><div><div class="tk-card"><h3>Inputs</h3><div class="tk-sub">Rotor</div><div class="tk-f"><label for="dr-D">Rotor diameter</label><input id="dr-D" type="number" step="any" value=""/><span class="u">mm</span></div><div class="tk-f"><label for="dr-L">Rotor length</label><input id="dr-L" type="number" step="any" value=""/><span class="u">mm</span></div><div class="tk-f"><label for="dr-dh">Hub diameter</label><input id="dr-dh" type="number" step="any" value=""/><span class="u">mm</span></div><div class="tk-f"><label for="dr-n">Rotor speed</label><input id="dr-n" type="number" step="any" value=""/><span class="u">rpm</span></div><div class="tk-sub">Product</div><div class="tk-f"><label for="dr-rhob">Bulk density</label><input id="dr-rhob" type="number" step="any" value=""/><span class="u">kg/m³</span></div><div class="tk-f"><label for="dr-head">Product head above inlet</label><input id="dr-head" type="number" step="any" value=""/><span class="u">m</span></div><div class="tk-f"><label for="dr-c">Product cohesion</label><input id="dr-c" type="number" step="any" value=""/><span class="u">Pa</span></div><div class="tk-f"><label for="dr-phi">Internal friction angle</label><input id="dr-phi" type="number" step="any" value=""/><span class="u">°</span></div><div class="tk-sub">Drive</div><div class="tk-f"><label for="dr-Tf">Bearing + seal friction torque</label><input id="dr-Tf" type="number" step="any" value=""/><span class="u">N·m</span></div><div class="tk-f"><label for="dr-SF">Service factor <span style="font-weight:400;color:#888">(blank = 1.5)</span></label><input id="dr-SF" type="number" step="any" value="" data-opt="1.5"/><span class="u">–</span></div><div class="tk-f"><label for="dr-etad">Gearbox efficiency <span style="font-weight:400;color:#888">(blank = 0.9)</span></label><input id="dr-etad" type="number" step="any" value="" data-opt="0.9"/><span class="u">–</span></div></div></div><div><div class="tk-card"><h3>Results</h3><div class="tk-res" id="dr-kpis"></div><div id="dr-msgs" style="margin-top:10px"></div></div></div></div></div><div class="tk-pane" data-group="dr" data-pane="docs"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>Running torque</b>: The torque to turn the rotor against bearing and seal friction and the product being sheared at the inlet edge.</div><div style="margin:0 0 9px"><b>Shear torque</b>: The extra torque to cut through product trapped between the rotor tip and the inlet edge.</div><div style="margin:0 0 9px"><b>Inlet stress</b>: The vertical pressure exerted by the product column in the hopper above the valve inlet.</div><div style="margin:0 0 9px"><b>Service factor</b>: A margin on the calculated torque for starting under load, jams and abrasive products.</div><div style="margin:0 0 9px"><b>Geared motor sizing</b>: Power = torque × speed. The gearbox reduces motor speed to rotor speed and multiplies torque in the same ratio, less gearbox losses.</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>τ</b></td><td>Shear stress in the product at the inlet edge</td><td style="white-space:nowrap">Pa</td></tr><tr><td style="white-space:nowrap"><b>c</b></td><td>Product cohesion</td><td style="white-space:nowrap">Pa</td></tr><tr><td style="white-space:nowrap"><b>φ</b></td><td>Internal friction angle of the product</td><td style="white-space:nowrap">°</td></tr><tr><td style="white-space:nowrap"><b>σ<sub>v</sub></b></td><td>Vertical stress at the inlet (Janssen)</td><td style="white-space:nowrap">Pa</td></tr><tr><td style="white-space:nowrap"><b>h</b></td><td>Product head above the inlet</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>K</b></td><td>Janssen lateral stress ratio (0.4 used)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>μ<sub>w</sub></b></td><td>Wall friction coefficient (0.4 used)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>D<sub>hyd</sub></b></td><td>Hydraulic diameter of the inlet opening (L × D) = 4·area/perimeter</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>r<sub>m</sub></b></td><td>Mean blade radius = (D + d<sub>h</sub>)/4</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>T<sub>f</sub></b></td><td>Bearing + shaft seal friction torque</td><td style="white-space:nowrap">N·m</td></tr><tr><td style="white-space:nowrap"><b>SF</b></td><td>Service factor</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>η<sub>d</sub></b></td><td>Gearbox / drive efficiency</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>Breakaway torque</b></td><td>Torque to start the rotor with product trapped at the blade tips; usually governs the motor</td><td style="white-space:nowrap">N·m</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">Inlet stress (Janssen)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>D<sub>hyd</sub> = 4 L D / (2 (L + D))</code></li><li style="margin-bottom:6px"><code>σ<sub>v</sub> = ρ<sub>b</sub> g D<sub>hyd</sub> / (4 μ<sub>w</sub> K) · [1 − exp(−4 μ<sub>w</sub> K h / D<sub>hyd</sub>)]</code></li></ol></div><div class="tk-sub">Torque and power</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>τ = c + σ<sub>v</sub> tan φ</code></li><li style="margin-bottom:6px"><code>T<sub>shear</sub> = τ · L · h<sub>b</sub> · r<sub>m</sub></code></li><li style="margin-bottom:6px"><code>T<sub>design</sub> = (T<sub>shear</sub> + T<sub>f</sub>) · SF</code></li><li style="margin-bottom:6px"><code>P = T<sub>design</sub> · (2π n/60) / η<sub>d</sub></code></li></ol></div><div class="tk-sub">Typical installed motor (rule of thumb by rotor diameter)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px">≤ 160 mm: 0.37 kW; ≤ 200: 0.55; ≤ 250: 0.75; ≤ 300: 1.1; ≤ 350: 1.5; ≤ 400: 2.2; ≤ 500: 3.0; larger: 4.0 kW</li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">The physics estimate covers running torque only. Motors are sized for breakaway and for particles pinched at the blade tips, so the installed rating is usually several times larger. Confirm with the gearmotor or valve supplier.</div></div></div></div>
+  </div>
+
   <div class="tab-panel" id="panel-atex">
 
     <div class="card">
-      <h2>ATEX 94/9/EC Overview</h2>
+      <h2>ATEX Overview (SHAPA text written for 94/9/EC — now Directive 2014/34/EU)</h2>
       <ul>
         <li>Directive imposes responsibility on suppliers to guarantee integrity of supply to defined standards</li>
         <li>Has both <strong>procedural and design consequences</strong> depending on category of use</li>
@@ -1152,8 +1064,9 @@
     </div>
 
     <div class="card">
-      <h2>Category 1 — Explosion / Flame Containment (Autonomous Protective System)</h2>
-      <div class="warning-block">ATEX mandates: if explosion risk exists inside equipment, no ignition must transfer to any external zoned atmosphere. Rotary Valves classified as 'Autonomous Protective System'.</div>
+      <h2>Explosion / Flame Containment (protective system — isolation device)</h2>
+      <div class="note-box" style="margin-bottom:8px">Current test standards: flame-transmission-proof rotary valves are tested to <strong>EN 15089</strong> (explosion isolation systems) and the ATEX non-electrical equipment standards <strong>EN ISO 80079-36/-37</strong>. Under 2014/34/EU, protective systems are not given an equipment category (1/2/3).</div>
+      <div class="warn-box">ATEX mandates: if explosion risk exists inside equipment, no ignition must transfer to any external zoned atmosphere. Rotary Valves classified as 'Autonomous Protective System'.</div>
       <h3>Certification Requirements</h3>
       <ul>
         <li>Each valve must have an <strong>EC-Type Examination Certificate from a Notified Body</strong></li>
@@ -1193,12 +1106,12 @@
         <li>Where internal pressure &gt;2 barg: hydrostatic testing to agreed level required</li>
         <li>Replaceable/adjustable blades normally allowed (valve is not performing flame containment)</li>
       </ul>
-      <div class="warning-block">Above is guidance only. Responsibility for conforming to current legislation rests with individual manufacturer.</div>
+      <div class="warn-box">Above is guidance only. Responsibility for conforming to current legislation rests with individual manufacturer.</div>
     </div>
 
   </div>
 
-</div><!-- /wrapper -->
+</div><!-- /main-container -->
 
 <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -1298,5 +1211,42 @@
   }
 </script>
 
+<script src="../tool-kit.js"></script>
+<script>
+
+function lkRun(){
+  const D=TK.v('lk-D')/1000,L=TK.v('lk-L')/1000,dh=TK.v('lk-dh')/1000,z=TK.v('lk-z'),tb=TK.v('lk-tb')/1000,n=TK.v('lk-n'),rhob=TK.v('lk-rhob'),rhop=TK.v('lk-rhop'),eta=TK.v('lk-eta'),
+        Qreq=TK.v('lk-Qreq'),dP=TK.v('lk-dP')*1000,dt=TK.v('lk-dt')/1000,ds=TK.v('lk-ds')/1000,Ns=Math.max(1,TK.v('lk-Ns')),Cd=TK.v('lk-Cd'),T=TK.v('lk-T');
+  const hb=(D-dh)/2, V=Math.PI/4*(D*D-dh*dh)*L - z*tb*hb*L, Q=V*n*60*eta*rhob, vtip=Math.PI*D*n/60;
+  const Patm=TK.Patm, rho0=TK.rhoAir(0), vmax=Math.sqrt(1.4*287.05*(T+273.15)), Apath=L*dt+2*hb*ds;
+  const leak=p=>{const rm=TK.rhoAir(T,Patm+p/2);let vg=Math.sqrt(2*(p/Ns)/rm);const ch=vg>vmax;vg=Math.min(vg,vmax);const m=2*Cd*Apath*vg*rm, mt=2*Cd*L*dt*vg*rm;
+    const co=V*n/60*(p/Patm+eta*rhob/rhop)*TK.rhoAir(T)/rho0*3600;return {clr:m/rho0*3600,tip:mt/rho0*3600,side:(m-mt)/rho0*3600,co,tot:m/rho0*3600+co,ch};};
+  const r=leak(dP);
+  TK.set('lk-kpis',TK.kpi('Swept volume',TK.fmt(V*1000,2),'L/rev')+TK.kpi('Throughput',TK.fmt(Q,0),'kg/h')+TK.kpi('Tip speed',TK.fmt(vtip,2),'m/s',vtip>0.6?'bad':'ok')+
+    TK.kpi('Clearance leakage',TK.fmt(r.clr,1),'Nm³/h')+TK.kpi('Carry-over leakage',TK.fmt(r.co,1),'Nm³/h')+TK.kpi('Total air leakage',TK.fmt(r.tot,1),'Nm³/h')+
+    (Qreq>0?TK.kpi('Speed for required rate',TK.fmt(Qreq/(V*60*eta*rhob),1),'rpm'):''));
+  let m='';
+  if(vtip>0.6) m+=TK.msg(`Tip speed ${TK.fmt(vtip,2)} m/s is above about 0.6 m/s: pockets may not fill and blade-tip wear rises. Consider a larger valve at lower speed.`,'w');
+  if(r.ch) m+=TK.msg('Gap flow is choked (sonic). Leakage shown is the choked value.','w');
+  if(dP>100000) m+=TK.msg('ΔP above 1 bar: check the valve rating; standard RALs are usually rated around 1–1.5 bar g.','w');
+  m+=TK.msg(`Leakage as a share of throughput: ${TK.fmt(r.tot*1.293/Math.max(Q,1)*100,1)} % by mass. For a pressure conveying line, add the leakage to the blower flow.`,'i');
+  TK.set('lk-msgs',m);
+  TK.set('lk-tbl',TK.table(['Leak path','Nm³/h','% of total'],[['Tip clearance',r.tip,r.tip/r.tot*100],['Side clearances',r.side,r.side/r.tot*100],['Carry-over (pockets)',r.co,r.co/r.tot*100],['<b>Total</b>',r.tot,100]]));
+  const pts=[];for(let p=5;p<=150;p+=5){const q=leak(p*1000);pts.push([p,q.clr,q.co,q.tot]);}
+  TK.chart('lk-ch1',[{pts:pts.map(p=>[p[0],p[3]]),color:'#2c3e50',label:'Total'},{pts:pts.map(p=>[p[0],p[1]]),color:'#2c6fbb',label:'Clearance',dash:'6 4'},{pts:pts.map(p=>[p[0],p[2]]),color:'#c0392b',label:'Carry-over',dash:'3 3'}],
+   {xlab:'Pressure difference across valve (kPa)',ylab:'Leakage (Nm³/h)',marks:[{x:dP/1000,y:r.tot,label:'duty'}]});
+}
+function drRun(){
+  const D=TK.v('dr-D')/1000,L=TK.v('dr-L')/1000,dh=TK.v('dr-dh')/1000,n=TK.v('dr-n'),rhob=TK.v('dr-rhob'),head=TK.v('dr-head'),c=TK.v('dr-c'),phi=TK.v('dr-phi')*Math.PI/180,Tf=TK.v('dr-Tf'),SF=TK.v('dr-SF'),etad=TK.v('dr-etad');
+  const hb=(D-dh)/2, K=0.4, muw=0.4, Dh=4*(L*D)/(2*(L+D));
+  const sv=rhob*TK.g*Dh/(4*muw*K)*(1-Math.exp(-4*muw*K*head/Dh)), tau=c+sv*Math.tan(phi), rm=(D+dh)/4, Tsh=tau*L*hb*rm, Tdes=(Tsh+Tf)*SF, P=Tdes*(2*Math.PI*n/60)/etad;
+  const typ=[[0.16,0.37],[0.2,0.55],[0.25,0.75],[0.3,1.1],[0.35,1.5],[0.4,2.2],[0.5,3.0],[9,4.0]].find(r=>D<=r[0]+1e-6)[1];
+  TK.set('dr-kpis',TK.kpi('Inlet stress σ<sub>v</sub>',TK.fmt(sv/1000,2),'kPa')+TK.kpi('Product shear stress τ',TK.fmt(tau/1000,2),'kPa')+TK.kpi('Shear torque',TK.fmt(Tsh,1),'N·m')+
+    TK.kpi('Running torque (× SF)',TK.fmt(Tdes,0),'N·m')+TK.kpi('Power from torque',TK.fmt(P/1000,2),'kW')+TK.kpi('Typical installed motor',TK.fmt(typ,2),'kW','ok')+TK.kpi('Output speed / torque at typical motor',TK.fmt(n,0)+' rpm / '+TK.fmt(typ*1000*etad/(2*Math.PI*n/60),0),'N·m'));
+  TK.set('dr-msgs',TK.msg('Running torque covers product shear and friction only. Motors are normally sized for breakaway torque and particles trapped at the blade tip, so the installed motor is usually several times larger: use the typical value (rule of thumb by rotor size) or the supplier rating.','i'));
+}
+TK.bind(lkRun,'#panel-leakcalc'); TK.bind(drRun,'#panel-drivecalc');
+
+</script>
 </body>
 </html>

@@ -6,178 +6,259 @@
   <title>Unit Conversions</title>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+  <link rel="stylesheet" href="../Notes-styles.css" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f4; color: #333; }
-
-    /* ── TOP NAV ── */
-    .top-navbar {
-      position: fixed; top: 0; width: 100%;
-      background-color: #222; color: #fff;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 20px; z-index: 1000;
-    }
-    .navbar-left { font-size: 20px; font-weight: bold; }
-    .navbar-right button {
-      background: #444; color: white; border: none;
-      padding: 8px 14px; margin-left: 10px; cursor: pointer; font-size: 14px;
-      border-radius: 4px;
-    }
-    .navbar-right button:hover { background-color: #666; }
-
-    /* ── LAYOUT ── */
+    /* Units converter — page layout */
     .main-container {
-      max-width: 1400px;
-      margin: 76px auto 40px auto;
-      padding: 20px;
+      background: transparent;
+      box-shadow: none;
+      max-width: 920px;
+      padding: 16px 16px 48px;
     }
 
-    /* ── TAB BAR ── */
-    .tab-bar {
-      display: flex; flex-wrap: wrap; gap: 4px;
-      margin-bottom: 20px; border-bottom: 2px solid #ccc;
+    .page-intro {
+      background: var(--panel);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
     }
-    .tab-bar button {
-      background: #eeeeee; color: #444; border: 1px solid #ccc;
-      border-bottom: none; padding: 8px 16px; cursor: pointer;
-      font-size: 13px; border-radius: 6px 6px 0 0;
-      font-family: 'Segoe UI', sans-serif; transition: background 0.2s;
+
+    .page-intro h1 {
+      font-size: 1.35rem;
+      color: var(--text-strong);
+      margin: 0 0 6px;
+      font-weight: 700;
     }
-    .tab-bar button:hover { background: #dddddd; }
-    .tab-bar button.active { background: #ffffff; color: #222; font-weight: bold; border-bottom: 2px solid #fff; margin-bottom: -2px; }
 
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    .page-intro p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-dim);
+      max-width: 44rem;
+      line-height: 1.5;
+    }
 
-    /* ── CONVERTER CARD ── */
+    /* Sticky compact category chips */
+    .tab-bar.units-tabs {
+      position: sticky;
+      top: calc(var(--nav-h) - 2px);
+      z-index: 50;
+      gap: 6px;
+      padding: 10px 0 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+      background: linear-gradient(to bottom, var(--bg) 70%, transparent);
+    }
+
+    .tab-bar.units-tabs button {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      background: var(--panel);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 0;
+    }
+
+    .tab-bar.units-tabs button.active {
+      background: var(--nav);
+      color: #fff;
+      border-color: var(--nav);
+      margin-bottom: 0;
+      border-bottom: 1px solid var(--nav);
+    }
+
+    .tab-bar.units-tabs button:hover:not(.active) {
+      background: #ecece8;
+    }
+
     .conv-card {
-      background: #fff;
-      border: 1px solid #ddd;
-      border-radius: 10px;
-      padding: 24px 28px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      padding: 22px 24px 26px;
+      border-color: var(--border-soft);
     }
+
     .conv-card h2 {
-      font-size: 17px; font-weight: 700; color: #222;
-      margin-bottom: 6px; padding-bottom: 10px;
-      border-bottom: 2px solid #eee;
+      font-size: 1.15rem;
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 4px;
     }
+
     .conv-card .subtitle {
-      font-size: 12px; color: #888; margin-bottom: 20px; margin-top: 4px;
+      margin-bottom: 20px;
+      line-height: 1.45;
     }
 
-    /* ── DROPDOWN ROW ── */
-    .conv-controls {
-      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-      margin-bottom: 24px;
+    /* From / To unit row */
+    .unit-pickers {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 16px;
     }
-    .conv-controls label { font-size: 13px; color: #555; font-weight: 600; }
-    .unit-select {
-      background: #f2f2f2; border: 1px solid #ccc; border-radius: 6px;
-      padding: 8px 12px; font-size: 13px; font-family: inherit;
-      color: #222; cursor: pointer; min-width: 160px;
-      appearance: none; -webkit-appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 10px center;
-      padding-right: 30px;
+
+    .unit-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
     }
-    .unit-select:focus { outline: none; border-color: #888; }
+
+    .unit-field span {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .unit-pickers .unit-select {
+      width: 100%;
+      min-width: 0;
+      background-color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 32px 10px 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
     .swap-btn {
-      background: #f2f2f2; border: 1px solid #ccc; border-radius: 6px;
-      padding: 8px 14px; cursor: pointer; font-size: 16px; color: #444;
-      transition: background 0.15s;
-    }
-    .swap-btn:hover { background: #ddd; }
-
-    /* ── INPUT / OUTPUT ── */
-    .conv-io {
-      display: grid; grid-template-columns: 1fr auto 1fr; gap: 0;
-      align-items: stretch; border: 1px solid #ccc; border-radius: 10px; overflow: hidden;
-    }
-    .io-box {
-      display: flex; flex-direction: column;
-    }
-    .io-box .io-label {
-      background: #f2f2f2; padding: 8px 16px;
-      font-size: 11px; font-weight: 700; color: #555;
-      text-transform: uppercase; letter-spacing: 0.8px;
-      border-bottom: 1px solid #ddd;
-    }
-    .io-box input {
-      border: none; outline: none; padding: 18px 16px;
-      font-size: 28px; font-weight: 300; color: #222;
-      font-family: 'Segoe UI', sans-serif; background: #fff; width: 100%;
-    }
-    .io-box input[readonly] {
-      background: #fafff8; color: #2d6a2d; font-weight: 400;
-    }
-    .io-box .io-unit {
-      padding: 0 16px 14px; font-size: 12px; color: #999;
-      font-weight: 600; letter-spacing: 0.5px;
-    }
-    .io-divider {
-      display: flex; align-items: center; justify-content: center;
-      background: #f2f2f2; border-left: 1px solid #ddd; border-right: 1px solid #ddd;
-      padding: 0 16px; font-size: 20px; color: #aaa; font-weight: 300;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-bottom: 1px;
+      box-shadow: var(--shadow-sm);
     }
 
-    /* ── REFERENCE TABLE ── */
+    .swap-btn:hover {
+      background: var(--panel3);
+      border-color: #999;
+    }
+
+    /* Value panels */
+    .value-stage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .value-panel {
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      background: #fafaf8;
+      padding: 14px 16px 16px;
+      min-width: 0;
+    }
+
+    .value-panel.is-result {
+      background: #f3f7f3;
+      border-color: #c5d6c5;
+    }
+
+    .value-panel .io-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .value-panel.is-result .io-label {
+      color: var(--green);
+    }
+
+    .value-panel input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 600;
+      color: var(--text-strong);
+      padding: 0;
+      font-family: var(--font);
+      border-radius: 0;
+    }
+
+    .value-panel input[readonly] {
+      background: transparent;
+      color: var(--green);
+    }
+
+    .value-panel .io-unit {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-dim);
+    }
+
+    .formula-box,
+    .warn-box {
+      margin-top: 16px;
+    }
+
     .ref-toggle {
-      margin-top: 20px; display: flex; align-items: center; gap: 8px;
-      cursor: pointer; font-size: 13px; color: #0066cc; user-select: none;
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-link);
+      user-select: none;
+      padding: 8px 0;
     }
-    .ref-toggle:hover { color: #004499; }
-    .ref-table-wrap { display: none; margin-top: 12px; overflow-x: auto; }
-    .ref-table-wrap.open { display: block; }
+
+    .ref-toggle:hover {
+      color: #004499;
+    }
+
+    .ref-table-wrap {
+      display: none;
+      margin-top: 4px;
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+    }
+
+    .ref-table-wrap.open {
+      display: block;
+    }
 
     table.ref-table {
-      width: 100%; border-collapse: collapse; font-size: 12.5px;
-      box-shadow: 0 0 4px rgba(0,0,0,0.06);
-    }
-    table.ref-table th {
-      background: #f2f2f2; color: #222; font-weight: 700;
-      padding: 7px 12px; text-align: left; border: 1px solid #ccc;
-    }
-    table.ref-table td {
-      padding: 6px 12px; border: 1px solid #ddd; color: #333;
-    }
-    table.ref-table tr:nth-child(even) td { background: #fafafa; }
-    table.ref-table td:first-child { font-weight: 600; color: #0066cc; }
-
-    /* ── FORMULA BOX ── */
-    .formula-box {
-      background: #f9f9f9; border-left: 4px solid #aaa;
-      border-radius: 0 4px 4px 0; padding: 10px 14px;
-      font-size: 12.5px; color: #444; margin-top: 16px;
-      font-family: 'Courier New', monospace;
+      margin: 0;
+      box-shadow: none;
+      border-radius: 0;
+      font-size: 12.5px;
     }
 
-    /* ── GRID OF CARDS ── */
-    .conv-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-      gap: 20px;
+    table.ref-table td:first-child {
+      font-weight: 600;
+      color: var(--text-strong);
     }
 
-    @media (max-width: 500px) {
-      .conv-grid { grid-template-columns: 1fr; }
-      .conv-io { grid-template-columns: 1fr; }
-      .io-divider { border: none; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; padding: 10px; }
-    }
+    @media (max-width: 640px) {
+      .unit-pickers,
+      .value-stage {
+        grid-template-columns: 1fr;
+      }
 
-    /* ── SECTION HEADER ── */
-    .section-header {
-      font-size: 13px; font-weight: 700; color: #888;
-      text-transform: uppercase; letter-spacing: 1.5px;
-      margin: 28px 0 14px; padding-bottom: 6px;
-      border-bottom: 1px solid #e0e0e0;
-    }
-    .section-header:first-child { margin-top: 0; }
-
-    /* ── WARN BOX ── */
-    .warn-box {
-      background: #fff8f2; border-left: 4px solid #b85c00;
-      border-radius: 0 4px 4px 0; padding: 10px 14px;
-      font-size: 12.5px; color: #444; margin-top: 12px;
+      .swap-btn {
+        justify-self: center;
+        transform: rotate(90deg);
+      }
     }
   </style>
 </head>
@@ -192,7 +273,12 @@
 
 <div class="main-container">
 
-  <div class="tab-bar">
+  <header class="page-intro">
+    <h1>Unit conversions</h1>
+    <p>Engineering unit converter for pressure, flow, torque, density, and related quantities used in mechanical design and powder handling.</p>
+  </header>
+
+  <div class="tab-bar units-tabs">
     <button class="active" onclick="showTab('pressure',this)">Pressure</button>
     <button onclick="showTab('length',this)">Length</button>
     <button onclick="showTab('area',this)">Area</button>
@@ -404,7 +490,7 @@ const UNITS = {
     refRows: [
       ['1 atm','101.325 kPa','14.696 psi','760 mmHg','1.0332 kg/cm²'],
       ['1 bar','100 kPa','14.504 psi','750.06 mmHg','1.0197 kg/cm²'],
-      ['1 psi','6.895 kPa','0.0689 bar','51.715 mmHg','70.31 mmH₂O'],
+      ['1 psi','6.895 kPa','0.0689 bar','51.715 mmHg','703.07 mmH₂O'],
       ['1 MPa','10 bar','145.04 psi','1000 kPa','—'],
     ],
     refHeaders: ['Unit','= kPa equiv.','= psi','= mmHg','= kg/cm²'],
@@ -530,7 +616,7 @@ const UNITS = {
       { label: 'bar',   sym: 'bar',   toBase: 1e5,       fromBase: 1e-5 },
     ],
     refRows: [
-      ['1 MPa','1 N/mm²','145.04 psi','0.1 kgf/mm²','10 bar'],
+      ['1 MPa','1 N/mm²','145.04 psi','0.102 kgf/mm²','10 bar'],
       ['1 GPa','1000 MPa','145038 psi','10.197 kgf/mm²'],
       ['1 psi','6.895 kPa','0.006895 MPa','0.0703 kgf/cm²'],
       ['1 ksi','6.895 MPa','1000 psi','70.3 kgf/cm²'],
@@ -663,7 +749,8 @@ const UNITS = {
     ],
     refRows: [
       ['Water','1000 kg/m³','1 g/cm³','62.43 lb/ft³','8.34 lb/gal'],
-      ['Air (STP)','1.225 kg/m³','0.001225 g/cm³','0.0765 lb/ft³'],
+      ['Air (0 °C, 1 atm — STP)','1.293 kg/m³','0.001293 g/cm³','0.0807 lb/ft³'],
+      ['Air (15 °C, 1 atm — ISA)','1.225 kg/m³','0.001225 g/cm³','0.0765 lb/ft³'],
       ['Steel','7850 kg/m³','7.85 g/cm³','490 lb/ft³'],
       ['Aluminium','2700 kg/m³','2.7 g/cm³','168.6 lb/ft³'],
     ],
@@ -741,7 +828,7 @@ const UNITS = {
       ['1 revolution','360°','2π rad','400 gon'],
     ],
     refHeaders: ['Angle','Degrees','Radians','Gradians / Notes'],
-    extraNote: 'Hopper half-angle of friction: typically 15°–30° (0.26–0.52 rad). Screw helix angle: typically 17°–20° for bulk handling.',
+    extraNote: 'Hopper half-angle (from vertical) for mass flow comes from the Jenike chart using the wall friction angle — typically 10°–30° for conical hoppers. Standard-pitch screw (pitch = diameter) helix angle at the flight tip ≈ 17.7°.',
   },
 
 };
@@ -789,52 +876,77 @@ function buildWidget(key, containerId) {
     return +parseFloat(v.toPrecision(8)) + '';
   }
 
-  // DOM
+  // DOM — unit pickers
   const fromSel = makeSelect(fromIdx, e => { fromIdx = +e.target.value; refreshLabels(); doConvert(); });
   const toSel   = makeSelect(toIdx,   e => { toIdx   = +e.target.value; refreshLabels(); doConvert(); });
 
   const swapBtn = document.createElement('button');
-  swapBtn.className = 'swap-btn'; swapBtn.title = 'Swap units'; swapBtn.textContent = '⇄';
+  swapBtn.type = 'button';
+  swapBtn.className = 'swap-btn';
+  swapBtn.title = 'Swap units';
+  swapBtn.setAttribute('aria-label', 'Swap units');
+  swapBtn.textContent = '⇄';
   swapBtn.onclick = () => {
     const tmp = fromIdx; fromIdx = toIdx; toIdx = tmp;
     fromSel.value = fromIdx; toSel.value = toIdx;
     refreshLabels();
-    // swap values
     const tmp2 = inputEl.value; inputEl.value = outputEl.value; outputEl.value = tmp2;
     doConvert();
   };
 
-  const controls = document.createElement('div');
-  controls.className = 'conv-controls';
-  const lbl1 = document.createElement('label'); lbl1.textContent = 'From:';
-  const lbl2 = document.createElement('label'); lbl2.textContent = 'To:';
-  controls.append(lbl1, fromSel, swapBtn, lbl2, toSel);
+  const pickers = document.createElement('div');
+  pickers.className = 'unit-pickers';
 
-  // IO
-  const ioWrap = document.createElement('div');
-  ioWrap.className = 'conv-io';
+  const fromField = document.createElement('div');
+  fromField.className = 'unit-field';
+  const fromCap = document.createElement('span');
+  fromCap.textContent = 'From';
+  fromField.append(fromCap, fromSel);
 
-  const fromBox  = document.createElement('div'); fromBox.className = 'io-box';
-  const fromLbl  = document.createElement('div'); fromLbl.className = 'io-label'; fromLbl.textContent = 'Input';
-  const inputEl  = document.createElement('input'); inputEl.type = 'number'; inputEl.placeholder = '0';
+  const toField = document.createElement('div');
+  toField.className = 'unit-field';
+  const toCap = document.createElement('span');
+  toCap.textContent = 'To';
+  toField.append(toCap, toSel);
+
+  pickers.append(fromField, swapBtn, toField);
+
+  // Value panels
+  const stage = document.createElement('div');
+  stage.className = 'value-stage';
+
+  const fromBox = document.createElement('div');
+  fromBox.className = 'value-panel';
+  const fromLbl = document.createElement('div');
+  fromLbl.className = 'io-label';
+  fromLbl.textContent = 'Input';
+  const inputEl = document.createElement('input');
+  inputEl.type = 'number';
+  inputEl.placeholder = 'Enter value';
+  inputEl.inputMode = 'decimal';
   inputEl.addEventListener('input', doConvert);
-  const fromUnit = document.createElement('div'); fromUnit.className = 'io-unit';
+  const fromUnit = document.createElement('div');
+  fromUnit.className = 'io-unit';
   fromBox.append(fromLbl, inputEl, fromUnit);
 
-  const divider = document.createElement('div');
-  divider.className = 'io-divider'; divider.textContent = '=';
-
-  const toBox   = document.createElement('div'); toBox.className = 'io-box';
-  const toLbl   = document.createElement('div'); toLbl.className = 'io-label'; toLbl.textContent = 'Result';
-  const outputEl= document.createElement('input'); outputEl.type = 'number'; outputEl.readOnly = true;
-  const toUnit  = document.createElement('div'); toUnit.className = 'io-unit';
+  const toBox = document.createElement('div');
+  toBox.className = 'value-panel is-result';
+  const toLbl = document.createElement('div');
+  toLbl.className = 'io-label';
+  toLbl.textContent = 'Result';
+  const outputEl = document.createElement('input');
+  outputEl.type = 'text';
+  outputEl.readOnly = true;
+  outputEl.placeholder = '—';
+  const toUnit = document.createElement('div');
+  toUnit.className = 'io-unit';
   toBox.append(toLbl, outputEl, toUnit);
 
-  ioWrap.append(fromBox, divider, toBox);
+  stage.append(fromBox, toBox);
 
   function refreshLabels() {
     fromUnit.textContent = def.units[fromIdx].sym;
-    toUnit.textContent   = def.units[toIdx].sym;
+    toUnit.textContent = def.units[toIdx].sym;
   }
   refreshLabels();
 
@@ -844,20 +956,19 @@ function buildWidget(key, containerId) {
     outputEl.value = fmt(convert(val, fromIdx, toIdx));
   }
 
-  container.append(controls, ioWrap);
+  container.append(pickers, stage);
 
-  // Extra note
   if (def.extraNote) {
     const nb = document.createElement('div');
-    nb.className = 'formula-box'; nb.textContent = def.extraNote;
+    nb.className = 'formula-box';
+    nb.textContent = def.extraNote;
     container.appendChild(nb);
   }
 
-  // Reference table toggle
   if (def.refRows) {
     const toggle = document.createElement('div');
     toggle.className = 'ref-toggle';
-    toggle.innerHTML = '▶ Show reference table';
+    toggle.innerHTML = 'Show reference table';
     const tableWrap = document.createElement('div');
     tableWrap.className = 'ref-table-wrap';
 
@@ -865,14 +976,21 @@ function buildWidget(key, containerId) {
     tbl.className = 'ref-table';
     const thead = document.createElement('thead');
     const hRow = document.createElement('tr');
-    def.refHeaders.forEach(h => { const th = document.createElement('th'); th.textContent = h; hRow.appendChild(th); });
-    thead.appendChild(hRow); tbl.appendChild(thead);
+    def.refHeaders.forEach(h => {
+      const th = document.createElement('th');
+      th.textContent = h;
+      hRow.appendChild(th);
+    });
+    thead.appendChild(hRow);
+    tbl.appendChild(thead);
 
     const tbody = document.createElement('tbody');
     def.refRows.forEach(row => {
       const tr = document.createElement('tr');
-      row.forEach((cell, ci) => {
-        const td = document.createElement('td'); td.textContent = cell; tr.appendChild(td);
+      row.forEach(cell => {
+        const td = document.createElement('td');
+        td.textContent = cell;
+        tr.appendChild(td);
       });
       tbody.appendChild(tr);
     });
@@ -881,13 +999,12 @@ function buildWidget(key, containerId) {
 
     toggle.onclick = () => {
       const open = tableWrap.classList.toggle('open');
-      toggle.innerHTML = (open ? '▼' : '▶') + ' ' + (open ? 'Hide' : 'Show') + ' reference table';
+      toggle.textContent = (open ? 'Hide' : 'Show') + ' reference table';
     };
 
     container.append(toggle, tableWrap);
   }
 }
-
 // ── TAB SWITCHING ─────────────────────────────────────────────────
 function showTab(id, btn) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));

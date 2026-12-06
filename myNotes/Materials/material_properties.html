@@ -4,101 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Physical & Chemical Properties of Industrial Materials</title>
-    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+  <link rel="stylesheet" href="../Notes-styles.css" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: sans-serif; background-color: #f4f4f4; }
-
-    .top-navbar {
-      position: fixed; top: 0; width: 100%;
-      background-color: #222; color: #fff;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 20px; z-index: 1000;
-    }
-    .navbar-left { font-size: 20px; font-weight: bold; }
-    .navbar-right button {
-      background: #444; color: white; border: none;
-      padding: 8px 14px; margin-left: 10px; cursor: pointer; font-size: 14px;
-    }
-    .navbar-right button:hover { background-color: #666; }
-
+    /* Page-specific tweaks */
     .main-container {
-      max-width: 1200px;
-      margin: 80px auto 40px auto;
-      padding: 20px;
-      background-color: #ffffff;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      border-radius: 12px;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #333;
-      transition: all 0.3s ease-in-out;
+      max-width: 1800px;
     }
-    @media (max-width: 768px) { .main-container { margin: 100px 10px 20px 10px; padding: 15px; } }
-    @media (max-width: 1920px) { .main-container { max-width: 1800px; } }
-
-    .main-container h2 { color: #222; margin-bottom: 12px; }
-    .main-container h3 { margin-top: 24px; margin-bottom: 10px; color: #444; }
-    .main-container ul { padding-left: 30px; }
-    .main-container li { margin-bottom: 5px; }
-
-    .table-container-tab { max-width: 1800px; margin: auto; }
 
     table {
-      width: 100%; border-collapse: collapse;
-      background-color: white;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-      margin-bottom: 20px; border-radius: 12px; margin-left: -10px;
-    }
-    thead { color: red; }
-    th, td { border: 1px solid #ccc; padding: 6px 8px; vertical-align: top; text-align: left; font-size: 12.5px; }
-    th { background-color: #f2f2f2; font-weight: bold; white-space: nowrap; }
-    tr:nth-child(even) { background-color: #fafafa; }
-    tr:hover td { background-color: #f0f4ff; }
-    td.label { font-weight: bold; color: #222; }
-    td.center { text-align: center; }
-    td.num { text-align: right; font-family: monospace; font-size: 12px; }
-
-    /* Tabs */
-    .tab-bar {
-      display: flex; flex-wrap: wrap; gap: 4px;
-      margin-bottom: 20px; border-bottom: 2px solid #ccc;
-    }
-    .tab-bar button {
-      background: #eeeeee; color: #444; border: 1px solid #ccc;
-      border-bottom: none; padding: 8px 16px; cursor: pointer;
-      font-size: 13px; border-radius: 6px 6px 0 0;
-      font-family: 'Segoe UI', sans-serif; transition: background 0.2s;
-    }
-    .tab-bar button:hover { background: #dddddd; }
-    .tab-bar button.active { background: #ffffff; color: #222; font-weight: bold; border-bottom: 2px solid #fff; margin-bottom: -2px; }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    .note-box {
-      background: #f9f9f9; border-left: 4px solid #aaa;
-      padding: 10px 14px; border-radius: 0 4px 4px 0;
-      margin: 10px 0; font-size: 13px; color: #333;
+      font-size: 12.5px;
     }
 
-    /* Search */
-    .search-bar {
-      display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+    th,
+    td {
+      padding: 6px 8px;
     }
-    .search-bar input {
-      flex: 1; max-width: 340px; padding: 7px 11px;
-      border: 1px solid #ccc; border-radius: 4px;
-      font-size: 13px; font-family: 'Segoe UI', sans-serif;
-      outline: none;
-    }
-    .search-bar input:focus { border-color: #555; }
-    .search-bar label { font-size: 13px; color: #555; }
 
-    /* Group header rows */
-    tr.group-header td {
-      background-color: #e8e8e8 !important;
-      font-weight: bold; color: #111;
-      font-size: 12px; text-transform: uppercase; letter-spacing: .4px;
+    tr:hover td {
+      background-color: #f0f4ff;
     }
   </style>
 </head>
@@ -128,6 +53,7 @@
 
   <div class="tab-bar">
     <button class="active" onclick="showTab('physical',this)">Physical Properties</button>
+    <button onclick="showTab('density',this)">Density Quick Ref</button>
     <button onclick="showTab('chemical',this)">Chemical Resistance</button>
     <button onclick="showTab('mech',this)">Mechanical Properties</button>
     <button onclick="showTab('thermal',this)">Thermal Properties</button>
@@ -161,6 +87,34 @@
           </tr>
         </thead>
         <tbody id="physical-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ DENSITY QUICK REF ══ -->
+  <div class="tab-panel" id="tab-density">
+    <h2>Density Quick Reference</h2>
+    <ul>
+      <li>Pocket-book style densities in kg/m³, g/cm³ and lb/ft³ for weight estimates</li>
+      <li>Includes bulk / construction materials not always listed in Physical Properties</li>
+      <li>Typical values — verify with mill certs for design</li>
+    </ul>
+    <br>
+    <div class="search-bar">
+      <label>Search material:</label>
+      <input type="text" id="search-density" oninput="filterTable('density-tbody','search-density')" placeholder="e.g. steel, sand, PVC..." />
+    </div>
+    <div class="table-container-tab">
+      <table>
+        <thead>
+          <tr>
+            <th>Material</th>
+            <th>Density (kg/m³)</th>
+            <th>Density (g/cm³)</th>
+            <th>Density (lb/ft³)</th>
+          </tr>
+        </thead>
+        <tbody id="density-tbody"></tbody>
       </table>
     </div>
   </div>
@@ -297,7 +251,7 @@
     </div>
     <div class="note-box"><strong>Casting vs Wrought:</strong> Casting grades generally have higher C, Si and Mn limits than wrought equivalents to ensure castability and fluidity. Mechanical properties are typically slightly lower. Always verify chemistry against the casting standard (ASTM A216, A351, A494, A890, IS 1030, IS 6911) rather than the wrought equivalent.</div>
     <div class="note-box"><strong>L-grades (e.g. CF3, CF3M, IS 6911 02Cr grades):</strong> Low-carbon casting equivalents (C ≤ 0.03%) corresponding to 304L and 316L wrought grades. Preferred for welded castings to prevent sensitization.</div>
-    <div class="note-box"><strong>IS 216 vs IS 1030:</strong> IS 216 covers grey cast iron (flake graphite) in grades FG 150 to FG 400. IS 1030 covers carbon steel castings (Grades 1–4). IS 1865 covers spheroidal graphite (ductile) iron. IS 6911 covers stainless steel castings — directly equivalent to ASTM A351 CF grades. For Indian projects, IS 6911 castings are accepted in lieu of ASTM A351.</div>
+    <div class="note-box"><strong>IS 216 vs IS 1030:</strong> IS 216 covers grey cast iron (flake graphite) in grades FG 150, 200, 220, 260, 300, 350 and 400. It specifies mechanical properties only — the chemistry ranges shown in this page for FG grades are typical foundry practice, not limits from the standard. IS 1030 covers carbon steel castings in grades 200-400, 230-450, 280-520 and 340-570 (W = weldable variants). IS 1865 covers spheroidal graphite (ductile) iron. IS 6911 covers stainless steel castings — directly equivalent to ASTM A351 CF grades. For Indian projects, IS 6911 castings are accepted in lieu of ASTM A351.</div>
   </div>
 
   <!-- ══ MATERIAL NOTES ══ -->
@@ -306,7 +260,7 @@
 
     <h3>Ferrous Metals</h3>
     <div class="note-box"><strong>Carbon Steel (A216 WCB / A105):</strong> Most widely used; good mechanical strength but poor corrosion resistance. Requires coating or lining for corrosive service. Weldable with E6013/E7018. Subject to general corrosion in water and acid. Max service temp approx 425°C (higher with alloy steel grades).</div>
-    <div class="note-box"><strong>Cast Iron (Grey / Ductile):</strong> Good compressive strength and damping; brittle in tension. Grey CI not suitable for shock loads. Ductile (SG) iron preferred for valves and pumps. Not weldable by conventional methods without preheat.</div>
+    <div class="note-box"><strong>Cast Iron (Grey / Ductile):</strong> Good compressive strength and damping; brittle in tension. Grey CI not suitable for shock loads. Ductile (SG) iron preferred for valves and pumps. Repair welding only, with Ni electrodes and preheat; not for pressure-retaining welds.</div>
 
     <h3>Stainless Steels</h3>
     <div class="note-box"><strong>SS 304 / 304L:</strong> General-purpose austenitic SS. Good corrosion resistance in mildly corrosive environments. Susceptible to chloride pitting and stress corrosion cracking (SCC). 304L preferred for welding (low carbon prevents sensitization).</div>
@@ -387,18 +341,18 @@ const physicalData = [
   ["IS 216 Gr FG 400","7.30","1150–1250","470","85","Yes (ferromagnetic)","—","0.26"],
   // --- IS 1865 SG Iron ---
   ["GROUP","IS 1865 Spheroidal Graphite (Ductile) Iron"],
-  ["IS 1865 Gr SG 370/17","7.10","1140–1200","510","55","Yes (ferromagnetic)","—","0.27"],
-  ["IS 1865 Gr SG 420/12","7.10","1140–1200","510","55","Yes (ferromagnetic)","—","0.27"],
+  ["IS 1865 Gr SG 400/18","7.10","1140–1200","510","55","Yes (ferromagnetic)","—","0.27"],
+  ["IS 1865 Gr SG 450/10","7.10","1140–1200","510","55","Yes (ferromagnetic)","—","0.27"],
   ["IS 1865 Gr SG 500/7","7.10","1140–1200","500","55","Yes (ferromagnetic)","—","0.28"],
   ["IS 1865 Gr SG 600/3","7.10","1140–1200","500","55","Yes (ferromagnetic)","—","0.28"],
   ["IS 1865 Gr SG 700/2","7.10","1140–1200","490","55","Yes (ferromagnetic)","—","0.28"],
   ["IS 1865 Gr SG 800/2","7.10","1140–1200","490","55","Yes (ferromagnetic)","—","0.28"],
   // --- IS 1030 CS Castings ---
   ["GROUP","IS 1030 Carbon Steel Castings"],
-  ["IS 1030 Gr 1 (230-450)","7.82","1430–1540","490","18","Yes (ferromagnetic)","BCC (ferrite)","0.29"],
-  ["IS 1030 Gr 2 (280-520)","7.83","1420–1530","490","18","Yes (ferromagnetic)","BCC (ferrite)","0.29"],
-  ["IS 1030 Gr 3 (340-570)","7.84","1415–1530","488","19","Yes (ferromagnetic)","BCC (ferrite)","0.29"],
-  ["IS 1030 Gr 4 (400-600)","7.85","1410–1520","488","20","Yes (ferromagnetic)","BCC (ferrite+pearlite)","0.29"],
+  ["IS 1030 Gr 230-450","7.82","1430–1540","490","18","Yes (ferromagnetic)","BCC (ferrite)","0.29"],
+  ["IS 1030 Gr 280-520","7.83","1420–1530","490","18","Yes (ferromagnetic)","BCC (ferrite)","0.29"],
+  ["IS 1030 Gr 340-570","7.84","1415–1530","488","19","Yes (ferromagnetic)","BCC (ferrite)","0.29"],
+  ["IS 1030 Gr 200-400","7.85","1430–1540","490","18","Yes (ferromagnetic)","BCC (ferrite)","0.29"],
   // --- IS 2062 Structural Steel ---
   ["GROUP","IS 2062 Structural / Plate Steel"],
   ["IS 2062 Gr E250 (Fe 410)","7.85","1425–1540","490","18","Yes (ferromagnetic)","BCC","0.29"],
@@ -487,18 +441,18 @@ const chemData = [
   ["IS 216 Gr FG 400","P","P","P","P","P","M","P","P","G","300"],
   // IS 1865 SG Iron
   ["GROUP","IS 1865 Spheroidal Graphite (Ductile) Iron"],
-  ["IS 1865 Gr SG 370/17","P","P","P","P","P","M","P","P","G","300"],
-  ["IS 1865 Gr SG 420/12","P","P","P","P","P","M","P","P","G","300"],
+  ["IS 1865 Gr SG 400/18","P","P","P","P","P","M","P","P","G","300"],
+  ["IS 1865 Gr SG 450/10","P","P","P","P","P","M","P","P","G","300"],
   ["IS 1865 Gr SG 500/7","P","P","P","P","P","M","P","P","G","300"],
   ["IS 1865 Gr SG 600/3","P","P","P","P","P","M","P","P","G","300"],
   ["IS 1865 Gr SG 700/2","P","P","P","P","P","M","P","P","G","300"],
   ["IS 1865 Gr SG 800/2","P","P","P","P","P","M","P","P","G","300"],
   // IS 1030 CS Castings
   ["GROUP","IS 1030 Carbon Steel Castings"],
-  ["IS 1030 Gr 1 (230-450)","P","M","P","P","P","G","P","P","G","400"],
-  ["IS 1030 Gr 2 (280-520)","P","M","P","P","P","G","P","P","G","425"],
-  ["IS 1030 Gr 3 (340-570)","P","M","P","P","P","G","P","P","G","425"],
-  ["IS 1030 Gr 4 (400-600)","P","M","P","P","P","G","P","P","G","425"],
+  ["IS 1030 Gr 230-450","P","M","P","P","P","G","P","P","G","400"],
+  ["IS 1030 Gr 280-520","P","M","P","P","P","G","P","P","G","425"],
+  ["IS 1030 Gr 340-570","P","M","P","P","P","G","P","P","G","425"],
+  ["IS 1030 Gr 200-400","P","M","P","P","P","G","P","P","G","425"],
   // IS 2062 Structural Steel
   ["GROUP","IS 2062 Structural / Plate Steel"],
   ["IS 2062 Gr E250 (Fe 410)","P","M","P","P","P","G","P","P","G","400"],
@@ -509,12 +463,12 @@ const chemData = [
   ["GROUP","IS 6911 Stainless Steel Castings"],
   ["IS 6911 — 04Cr19Ni10 (CF8 equiv.)","M","P","P","P","G","G","M (SCC risk)","G","G","870"],
   ["IS 6911 — 02Cr19Ni10 (CF3 equiv.)","M","P","P","P","G","G","M (SCC risk)","G","G","870"],
-  ["IS 6911 — 04Cr17Ni12Mo2 (CF8M equiv.)","G","P","M","P","G","G","G","G","G","870"],
-  ["IS 6911 — 02Cr17Ni12Mo2 (CF3M equiv.)","G","P","M","P","G","G","G","G","G","870"],
+  ["IS 6911 — 04Cr17Ni12Mo2 (CF8M equiv.)","G","P","M","P","G","G","M (pitting in stagnant seawater)","G","G","870"],
+  ["IS 6911 — 02Cr17Ni12Mo2 (CF3M equiv.)","G","P","M","P","G","G","M (pitting in stagnant seawater)","G","G","870"],
   ["IS 6911 — 04Cr25Ni20 (CK20 equiv.)","M","P","M","P","G","G","M","G","G","1100"],
   ["GROUP", "Austenitic Stainless Steels"],
   ["SS 304 / 304L","M","P","P","P","G","G","M (SCC risk)","G","G","870"],
-  ["SS 316 / 316L","G","P","M","P","G","G","G","G","G","870"],
+  ["SS 316 / 316L","G","P","M","P","G","G","M (pitting in stagnant seawater)","G","G","870"],
   ["SS 317L","G","M","G","P","G","G","G","G","G","870"],
   ["SS 310 / 310S","M","P","M","P","G","G","M","G","G","1100"],
   ["SS 321","M","P","P","P","G","G","M","G","G","870"],
@@ -575,18 +529,18 @@ const mechData = [
   ["IS 216 Gr FG 400","400 min","—","—","220–280 HB","140–175","—","Very low (<1 J)"],
   // IS 1865 SG Iron
   ["GROUP","IS 1865 Spheroidal Graphite (Ductile) Iron"],
-  ["IS 1865 Gr SG 370/17","370","230","17","≤160 HB","165–175","65",">17 J (Charpy)"],
-  ["IS 1865 Gr SG 420/12","420","270","12","140–200 HB","165–175","65",">14 J (Charpy)"],
+  ["IS 1865 Gr SG 400/18","400","250","18","130–175 HB","165–175","65",">17 J (Charpy)"],
+  ["IS 1865 Gr SG 450/10","450","310","10","160–210 HB","165–175","65",">14 J (Charpy)"],
   ["IS 1865 Gr SG 500/7","500","320","7","170–230 HB","168–178","66","~7 J (Charpy)"],
   ["IS 1865 Gr SG 600/3","600","370","3","190–270 HB","168–178","66","~3 J (Charpy)"],
   ["IS 1865 Gr SG 700/2","700","420","2","225–305 HB","170","67","~2 J (Charpy)"],
   ["IS 1865 Gr SG 800/2","800","480","2","245–335 HB","170","67","~2 J (Charpy)"],
   // IS 1030 CS Castings
   ["GROUP","IS 1030 Carbon Steel Castings"],
-  ["IS 1030 Gr 1 (230-450)","450","230","22","≤180 HB","200","80","~27 J (Charpy)"],
-  ["IS 1030 Gr 2 (280-520)","520","280","20","≤197 HB","200","80","~27 J (Charpy)"],
-  ["IS 1030 Gr 3 (340-570)","570","340","18","≤207 HB","202","80","~27 J (Charpy)"],
-  ["IS 1030 Gr 4 (400-600)","600","400","15","≤217 HB","205","81","~20 J (Charpy)"],
+  ["IS 1030 Gr 230-450","450","230","22","≤180 HB","200","80","~27 J (Charpy)"],
+  ["IS 1030 Gr 280-520","520","280","20","≤197 HB","200","80","~27 J (Charpy)"],
+  ["IS 1030 Gr 340-570","570","340","18","≤207 HB","202","80","~27 J (Charpy)"],
+  ["IS 1030 Gr 200-400","400","200","25","≤160 HB","200","80","~27 J (Charpy)"],
   // IS 2062 Structural Steel
   ["GROUP","IS 2062 Structural / Plate Steel"],
   ["IS 2062 Gr E250 (Fe 410)","410","250","23","≤180 HB","200","80","~27 J @ 0°C"],
@@ -651,18 +605,18 @@ const thermalData = [
   ["IS 216 Gr FG 400","40–45","10.5–12.0","300","-10","470","12.0"],
   // IS 1865 SG Iron
   ["GROUP","IS 1865 Spheroidal Graphite (Ductile) Iron"],
-  ["IS 1865 Gr SG 370/17","36","11.5","300","-20","510","10.1"],
-  ["IS 1865 Gr SG 420/12","36","11.5","300","-20","510","10.1"],
+  ["IS 1865 Gr SG 400/18","36","11.5","300","-20","510","10.1"],
+  ["IS 1865 Gr SG 450/10","36","11.5","300","-20","510","10.1"],
   ["IS 1865 Gr SG 500/7","35","11.8","300","-20","500","9.9"],
   ["IS 1865 Gr SG 600/3","33","12.0","300","-20","500","9.6"],
   ["IS 1865 Gr SG 700/2","32","12.0","300","-20","490","9.3"],
   ["IS 1865 Gr SG 800/2","30","12.0","300","-20","490","9.0"],
   // IS 1030 CS Castings
   ["GROUP","IS 1030 Carbon Steel Castings"],
-  ["IS 1030 Gr 1 (230-450)","50","12.0","400","-40","490","13.5"],
-  ["IS 1030 Gr 2 (280-520)","50","12.0","425","-40","490","13.5"],
-  ["IS 1030 Gr 3 (340-570)","49","12.0","425","-40","488","13.3"],
-  ["IS 1030 Gr 4 (400-600)","48","12.0","425","-30","488","13.0"],
+  ["IS 1030 Gr 230-450","50","12.0","400","-40","490","13.5"],
+  ["IS 1030 Gr 280-520","50","12.0","425","-40","490","13.5"],
+  ["IS 1030 Gr 340-570","49","12.0","425","-40","488","13.3"],
+  ["IS 1030 Gr 200-400","48","12.0","425","-30","488","13.0"],
   // IS 2062 Structural Steel
   ["GROUP","IS 2062 Structural / Plate Steel"],
   ["IS 2062 Gr E250 (Fe 410)","50","12.0","400","-20","490","13.5"],
@@ -754,6 +708,25 @@ buildTable(physicalData, 'physical-tbody', 8, (row, tr) => {
   tr.innerHTML = `<td class="label">${row[0]}</td><td class="num">${row[1]}</td><td class="num">${row[2]}</td><td class="num">${row[3]}</td><td class="num">${row[4]}</td><td>${row[5]}</td><td>${row[6]}</td><td class="num">${row[7]}</td>`;
 });
 
+// Density quick ref (kg/m³)
+const densityData = [
+  ["Mild steel / CS",7850],["Stainless steel (approx)",8000],["Cast iron",7250],["Wrought iron",7700],
+  ["Aluminium",2700],["Copper",8960],["Brass",8500],["Bronze",8800],["Lead",11340],["Zinc",7140],
+  ["Tin",7300],["Nickel",8900],["Titanium",4500],["Magnesium",1740],["Concrete",2400],
+  ["Brick",1800],["Glass",2500],["Wood (softwood avg)",500],["Wood (hardwood avg)",750],
+  ["Water (4°C)",1000],["Sea water",1025],["Ice",917],["Oil (lubricating avg)",900],
+  ["PVC",1400],["HDPE",950],["Nylon",1140],["Rubber (approx)",1200],["PTFE",2200],
+  ["Cement",1440],["Sand (dry)",1600],["Coal (approx)",1400],["Coke",500],
+];
+(function fillDensity() {
+  const tbody = document.getElementById('density-tbody');
+  densityData.forEach(([name, kg]) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="label">${name}</td><td class="num">${kg}</td><td class="num">${(kg/1000).toFixed(2)}</td><td class="num">${(kg*0.062428).toFixed(1)}</td>`;
+    tbody.appendChild(tr);
+  });
+})();
+
 // Chemical
 buildTable(chemData, 'chemical-tbody', 11, (row, tr) => {
   tr.innerHTML = `<td class="label">${row[0]}</td>${[row[1],row[2],row[3],row[4],row[5],row[6],row[7],row[8],row[9]].map(v => `<td class="center">${ratingBadge(v)}</td>`).join('')}<td class="num">${row[10]}</td>`;
@@ -784,12 +757,12 @@ const compositionData = [
   // ── Ferrous / Carbon Steels ──────────────────────────────────────────────────
   ["GROUP","Carbon & Low Alloy Steels"],
   ["Carbon Steel (A105 / A216 WCB)","—","≤0.30","—","—","—","≤0.90","≤0.35","P ≤0.04, S ≤0.045","A216 Gr WCB","J03002","Direct casting grade. WCB is the standard pressure casting equiv. of A105 forging."],
-  ["Carbon Steel (A216 WCC — higher strength)","—","≤0.25","—","—","—","≤1.20","≤0.60","P ≤0.04, S ≤0.045","A216 Gr WCC","J02503","Higher Mn for improved toughness vs WCB. Used for low-temp applications."],
+  ["Carbon Steel (A216 WCC — higher strength)","—","≤0.25","—","—","—","≤1.20","≤0.60","P ≤0.04, S ≤0.045","A216 Gr WCC","J02503","Higher Mn, lower C than WCB for better weldability and strength. For low-temperature service use ASTM A352 LCB / LCC instead."],
   ["Alloy Steel (A182 F11 / Cr-Mo)","—","0.05–0.15","1.00–1.50","—","0.44–0.65","0.30–0.60","0.50–1.00","—","A217 Gr WC6","J12072","1.25Cr–0.5Mo casting grade. High-temp service up to 540°C."],
   ["Alloy Steel (A182 F22 / 2.25Cr-Mo)","—","0.05–0.15","2.00–2.50","—","0.90–1.10","0.30–0.60","≤0.50","—","A217 Gr WC9","J21890","2.25Cr–1Mo casting grade. High-temp / hydrogen service."],
   ["Alloy Steel (A182 F91 / 9Cr-Mo)","K90901","0.08–0.12","8.00–9.50","≤0.40","0.85–1.05","0.30–0.60","≤0.50","V 0.18–0.25, Nb 0.06–0.10","A217 Gr C12A","J84090","Modified 9Cr-1Mo (Grade 91). Creep-resistant; power generation."],
   ["Ductile (SG) Iron","—","3.0–4.0","—","—","—","0.10–0.80","1.0–2.8","Mg 0.03–0.06","ASTM A395 / A536","F32800","Nodular graphite; no direct wrought equivalent. Valve bodies, pump casings."],
-  ["Grey Cast Iron","—","3.0–3.5","—","—","—","0.5–1.0","1.0–3.0","—","ASTM A48 Class 30/40","F10004 / F10008","Flake graphite. Brittle; limited pressure service. Not weldable."],
+  ["Grey Cast Iron","—","3.0–3.5","—","—","—","0.5–1.0","1.0–3.0","—","ASTM A48 Class 30/40","F10004 / F10008","Flake graphite. Brittle; limited pressure service. Weldable only for repairs (Ni electrodes, preheat) — not for pressure parts."],
   ["Hardox 400 (wear plate)","—","≤0.32","≤1.4","≤1.0","≤0.6","≤1.6","≤0.7","B ≤0.005","No standard casting equiv.","—","Hardox is a quench & tempered wear plate. Hi-Chrome iron casting used instead for wear service."],
 
   // ── IS 216 Cast Iron Grades ───────────────────────────────────────────────────
@@ -803,8 +776,8 @@ const compositionData = [
 
   // ── IS 1865 Spheroidal Graphite (SG) Iron ─────────────────────────────────────
   ["GROUP","IS 1865 — Indian Standard Spheroidal Graphite (Ductile) Iron Grades"],
-  ["IS 1865 Gr SG 370/17","—","3.4–3.8","—","—","—","≤0.30","1.8–2.8","Mg 0.03–0.06, P ≤0.08, S ≤0.02, Fe Balance","IS 1865 Gr SG 370/17","—","Ferritic SG iron. UTS 370 N/mm², 17% elongation. Excellent toughness/ductility. Equiv. ASTM A536 Gr 60-40-18, ISO 1083 Gr 350-22."],
-  ["IS 1865 Gr SG 420/12","—","3.4–3.8","—","—","—","≤0.40","1.8–2.8","Mg 0.03–0.06, P ≤0.08, S ≤0.02, Fe Balance","IS 1865 Gr SG 420/12","—","Ferritic-pearlitic SG iron. UTS 420 N/mm², 12% elongation. General engineering: valve bodies, pump casings. Equiv. ASTM A536 Gr 65-45-12, ISO 1083 Gr 400-15."],
+  ["IS 1865 Gr SG 400/18","—","3.4–3.8","—","—","—","≤0.30","1.8–2.8","Mg 0.03–0.06, P ≤0.08, S ≤0.02, Fe Balance","IS 1865 Gr SG 400/18","—","Ferritic SG iron. UTS 400 N/mm², 18% elongation. Excellent toughness/ductility. Equiv. ASTM A536 Gr 60-40-18, ISO 1083 Gr 400-18. (Old IS 1865 designation: SG 370/17.)"],
+  ["IS 1865 Gr SG 450/10","—","3.4–3.8","—","—","—","≤0.40","1.8–2.8","Mg 0.03–0.06, P ≤0.08, S ≤0.02, Fe Balance","IS 1865 Gr SG 450/10","—","Ferritic-pearlitic SG iron. UTS 450 N/mm², 10% elongation. General engineering: valve bodies, pump casings. Equiv. ASTM A536 Gr 65-45-12, ISO 1083 Gr 450-10. (Old IS 1865 designation: SG 420/12.)"],
   ["IS 1865 Gr SG 500/7","—","3.3–3.7","—","—","—","0.30–0.65","1.8–2.8","Mg 0.03–0.06, P ≤0.08, S ≤0.02, Fe Balance","IS 1865 Gr SG 500/7","—","Pearlitic SG iron. UTS 500 N/mm², 7% elongation. Higher strength; crankshafts, gears, pressure housings. Equiv. ASTM A536 Gr 80-55-06, ISO 1083 Gr 500-7."],
   ["IS 1865 Gr SG 600/3","—","3.3–3.7","—","—","—","0.50–0.80","1.8–2.8","Mg 0.03–0.06, P ≤0.08, S ≤0.02, Fe Balance","IS 1865 Gr SG 600/3","—","Pearlitic SG iron. UTS 600 N/mm², 3% elongation. High strength applications: hydraulic cylinders, high-pressure valves. Equiv. ASTM A536 Gr 100-70-03."],
   ["IS 1865 Gr SG 700/2","—","3.2–3.6","—","—","—","0.60–0.90","1.8–2.8","Mg 0.03–0.06, P ≤0.08, S ≤0.02, small Mn-Mo additions","IS 1865 Gr SG 700/2","—","Pearlitic/martensitic SG iron. UTS 700 N/mm², 2% elongation. Wear + strength combination. Equiv. ASTM A536 Gr 120-90-02, ISO 1083 Gr 700-2."],
@@ -819,10 +792,10 @@ const compositionData = [
 
   // ── IS 210 / IS 1030 (Indian Carbon Steel Castings) ────────────────────────────
   ["GROUP","IS 1030 — Indian Standard Carbon Steel Castings for General Engineering"],
-  ["IS 1030 Gr 1 (Grade 230-450)","—","≤0.25","—","—","—","≤1.20","≤0.60","P ≤0.05, S ≤0.05, Fe Balance","IS 1030 Gr 1","—","Indian equiv. of ASTM A216 WCA. Low-strength carbon steel casting. Non-pressure general service."],
-  ["IS 1030 Gr 2 (Grade 280-520)","—","≤0.30","—","—","—","≤1.20","≤0.60","P ≤0.05, S ≤0.05, Fe Balance","IS 1030 Gr 2","—","Indian equiv. of ASTM A216 WCB. General pressure service: valve bodies, pump casings, fittings. Most commonly specified Indian casting grade."],
-  ["IS 1030 Gr 3 (Grade 340-570)","—","≤0.35","—","—","—","≤1.20","≤0.60","P ≤0.05, S ≤0.05, Fe Balance","IS 1030 Gr 3","—","Higher strength CS casting. Indian equiv. of ASTM A216 WCC. High-strength pressure service."],
-  ["IS 1030 Gr 4 (Grade 400-600)","—","≤0.40","—","—","—","≤1.20","≤0.60","P ≤0.05, S ≤0.05, Fe Balance","IS 1030 Gr 4","—","Highest strength IS 1030 grade. Used for special high-strength casting applications where toughness requirements are not critical."],
+  ["IS 1030 Gr 230-450","—","≤0.25","—","—","—","≤1.20","≤0.60","P ≤0.05, S ≤0.05, Fe Balance","IS 1030 Gr 230-450","—","Indian equiv. of ASTM A216 WCA. Low-strength carbon steel casting. Non-pressure general service."],
+  ["IS 1030 Gr 280-520","—","≤0.30","—","—","—","≤1.20","≤0.60","P ≤0.05, S ≤0.05, Fe Balance","IS 1030 Gr 280-520","—","Indian equiv. of ASTM A216 WCB. General pressure service: valve bodies, pump casings, fittings. Most commonly specified Indian casting grade."],
+  ["IS 1030 Gr 340-570","—","≤0.35","—","—","—","≤1.20","≤0.60","P ≤0.05, S ≤0.05, Fe Balance","IS 1030 Gr 340-570","—","Higher strength CS casting. Indian equiv. of ASTM A216 WCC. High-strength pressure service."],
+  ["IS 1030 Gr 200-400","—","≤0.25","—","—","—","≤1.00","≤0.60","P ≤0.04, S ≤0.04, Fe Balance","IS 1030 Gr 200-400","—","Lowest-strength IS 1030 grade; W-suffix grades (e.g. 200-400W) have controlled C/CE for weldability. IS 1030:1998 grades: 200-400, 230-450, 280-520, 340-570 (+W)."],
 
   // ── IS 6911 Stainless Steel Castings ────────────────────────────────────────────
   ["GROUP","IS 6911 — Indian Standard Stainless Steel Castings"],

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bar & Sheet Weights</title>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+  <link rel="stylesheet" href="../Notes-styles.css" />
+  <style>
+    .main-container { max-width: 1400px; }
+    .page-note {
+      font-size: 12.5px; color: var(--text-dim); margin: 0 0 16px;
+      padding: 10px 14px; background: var(--panel2); border-left: 4px solid #888;
+      border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+    }
+    .filter-row {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 14px;
+    }
+    .filter-row label {
+      display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 4px;
+    }
+    .filter-row input, .filter-row select {
+      padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-xs);
+      font-family: var(--font); font-size: 13px; min-width: 140px; background: #fff;
+    }
+    .filter-row input:focus, .filter-row select:focus {
+      outline: none; border-color: #888; box-shadow: 0 0 0 2px rgba(0,0,0,0.08);
+    }
+    .section-h {
+      font-size: 12px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 1.2px;
+      margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #e0e0e0;
+    }
+    .section-h:first-child { margin-top: 0; }
+    .calc-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; margin-bottom: 16px;
+    }
+    .calc-card {
+      background: var(--panel2); border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm); padding: 14px 16px;
+    }
+    .calc-card .k { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .calc-card .v { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--text-strong); margin-top: 4px; }
+    .calc-card .u { font-size: 11px; color: var(--text-dim); }
+    table.filterable tbody tr.hidden { display: none; }
+
+    .dim-diagram {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      margin: 0 0 16px; align-items: stretch;
+    }
+    .dim-card {
+      background: #fafafa; border: 1px solid #ddd; border-radius: 8px;
+      padding: 10px 12px 8px; flex: 1 1 260px; max-width: 720px;
+    }
+    .dim-card.wide { flex: 1 1 100%; max-width: 920px; }
+    .dim-card img {
+      display: block; width: 100%; height: auto; max-height: 480px;
+      object-fit: contain; background: #fff; border-radius: 4px;
+    }
+    .dim-card .cap {
+      font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.4;
+    }
+    .dim-card .cap strong { color: #222; }
+    .ref-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; margin: 0 0 16px;
+    }
+    .ref-gallery .tile {
+      background: #fafafa; border: 1px solid #ddd; border-radius: 8px;
+      padding: 8px; text-align: center;
+    }
+    .ref-gallery .tile img {
+      width: 100%; height: auto; max-height: 260px; object-fit: contain;
+      background: #fff; border-radius: 4px; display: block;
+    }
+    .ref-gallery .tile .cap {
+      font-size: 11px; color: #555; margin-top: 6px; line-height: 1.35;
+    }
+    .ref-gallery .tile .cap strong { color: #222; }
+
+</style>
+</head>
+<body>
+<nav class="top-navbar">
+  <div class="navbar-left">Bar & Sheet Weights</div>
+  <div class="navbar-right">
+    <button onclick='location.href = "../secret.html"'>Home</button>
+  </div>
+</nav>
+<div class="main-container">
+  <p class="page-note">Reference tables from Mini-Tech Pocket Book (Vikas Y. Tawade). Theoretical values — verify against current standards / mill catalogs for critical work.</p>
+
+  <div class="tab-bar">
+    <button class="active" onclick="showTab('round',this)">Round Bar</button>
+    <button onclick="showTab('flat',this)">Flat Bar</button>
+    <button onclick="showTab('hex',this)">Hex Bar</button>
+    <button onclick="showTab('swg',this)">SWG Sheet</button>
+    <button onclick="showTab('glossary',this)">Terminology &amp; Formulae</button>
+  </div>
+
+  <div class="tab-panel" id="tab-glossary"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>Linear mass</b>: Mass per metre length of a bar or section, from cross-section area × density.</div><div style="margin:0 0 9px"><b>Across flats (A/F)</b>: The distance between two parallel faces of a hexagon; the size used for hex bars and spanners.</div><div style="margin:0 0 9px"><b>SWG</b>: Standard Wire Gauge: an old British number scale for sheet and wire thickness. A higher gauge number is a thinner sheet.</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>d</b></td><td>Round bar diameter</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>w × t</b></td><td>Flat bar width × thickness</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>A/F (s)</b></td><td>Hexagon size across flats</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>A/C</b></td><td>Across corners = 1.1547 × A/F</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>ρ</b></td><td>Density: mild steel 7850, stainless 8000 kg/m³</td><td style="white-space:nowrap">kg/m³</td></tr><tr><td style="white-space:nowrap"><b>W</b></td><td>Mass per metre</td><td style="white-space:nowrap">kg/m</td></tr><tr><td style="white-space:nowrap"><b>L</b></td><td>Length</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>SWG</b></td><td>British Standard (Imperial) Wire Gauge number for sheet thickness</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>MS / SS</b></td><td>Mild steel / stainless steel</td><td style="white-space:nowrap">–</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">Mass per metre (W = A × ρ, A in mm²)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>Round: W = (π/4) d² ρ / 10⁶ = 0.006165 d²</code> (MS); <code>0.006283 d²</code> (SS)</li><li style="margin-bottom:6px"><code>Flat: W = w t ρ / 10⁶ = 0.00785 w t</code> (MS); <code>0.00800 w t</code> (SS)</li><li style="margin-bottom:6px"><code>Hex: A = (√3/2) s² = 0.8660 s²</code> → <code>W = 0.006798 s²</code> (MS); <code>0.00694 s²</code> (SS)</li><li style="margin-bottom:6px"><code>Total mass = W × L</code></li></ol></div><div class="tk-sub">Sheet</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>Sheet mass [kg/m²] = t [mm] × ρ / 1000 = 7.85 t</code> (MS)</li><li style="margin-bottom:6px">SWG → mm from the gauge table (e.g. 10 SWG = 3.25 mm, 16 SWG = 1.63 mm)</li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">Densities are nominal; actual bar stock tolerances (h11/h9 for bright bar, ±% for hot-rolled) change the mass by a few per cent.</div></div></div></div>
+  <div class="tab-panel active" id="tab-round">
+    <div class="section-h">Round Bar Weight Calculator</div>
+<div class="dim-diagram"><div class="dim-card"><div class="sketch" data-sketch="round"></div><div class="cap"><strong>Round bar:</strong> diameter d, length L</div></div></div>
+
+    
+    <div class="filter-row">
+      <div><label for="roundDia">Diameter (mm)</label><input id="roundDia" type="number" min="1" step="0.5" oninput="calcRound()" /></div>
+      <div><label for="roundLen">Length (m)</label><input id="roundLen" type="number" min="0.1" step="0.1" oninput="calcRound()" /></div>
+    </div>
+    <div class="calc-grid" id="roundCalc"></div>
+    <div class="section-h">Common sizes</div>
+    <table><thead><tr><th>Ø (mm)</th><th>MS kg/m</th><th>SS kg/m</th></tr></thead><tbody id="roundBody"></tbody></table>
+  </div>
+
+  <div class="tab-panel" id="tab-flat">
+    <div class="section-h">Flat Bar Weight Calculator</div>
+<div class="dim-diagram"><div class="dim-card"><div class="sketch" data-sketch="flat"></div><div class="cap"><strong>Flat bar:</strong> width w × thickness t</div></div></div>
+
+    
+    <div class="filter-row">
+      <div><label for="flatW">Width (mm)</label><input id="flatW" type="number" min="1" oninput="calcFlat()" /></div>
+      <div><label for="flatT">Thickness (mm)</label><input id="flatT" type="number" min="0.5" step="0.5" oninput="calcFlat()" /></div>
+      <div><label for="flatLen">Length (m)</label><input id="flatLen" type="number" min="0.1" step="0.1" oninput="calcFlat()" /></div>
+    </div>
+    <div class="calc-grid" id="flatCalc"></div>
+    <div class="note-box" style="margin-top:12px">MS: <code>W = w × t × 0.00785</code> kg/m &nbsp;|&nbsp; SS: <code>× 0.00800</code> (w, t in mm)</div>
+  </div>
+
+  <div class="tab-panel" id="tab-hex">
+    <div class="section-h">Hex Bar Weight Calculator</div>
+<div class="dim-diagram"><div class="dim-card"><div class="sketch" data-sketch="hex"></div><div class="cap"><strong>Hex bar:</strong> size is across flats (A/F); across corners = 1.155 × A/F</div></div></div>
+
+    
+    <div class="filter-row">
+      <div><label for="hexAF">A/F (mm)</label><input id="hexAF" type="number" min="1" oninput="calcHex()" /></div>
+      <div><label for="hexLen">Length (m)</label><input id="hexLen" type="number" min="0.1" step="0.1" oninput="calcHex()" /></div>
+    </div>
+    <div class="calc-grid" id="hexCalc"></div>
+  </div>
+
+  <div class="tab-panel" id="tab-swg">
+    <div class="section-h">Black Sheet — SWG to mm</div>
+    <table><thead><tr><th>SWG</th><th>Thickness (mm)</th><th>Thickness (inch)</th></tr></thead><tbody id="swgBody"></tbody></table>
+  </div>
+
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyAnM5WNhE7bZ0pX8eLnLYeR1XM2G6oPAdU",
+    authDomain: "personal-workspace-d39d0.firebaseapp.com",
+    projectId: "personal-workspace-d39d0",
+    appId: "1:452604878835:web:58eca163a927aa6d16fc86"
+  };
+  const auth = getAuth(initializeApp(firebaseConfig));
+  onAuthStateChanged(auth, (user) => {
+    if (!user) window.location.href = "../login.html";
+  });
+</script>
+
+<script>
+
+function showTab(id, btn) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-bar button").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  btn.classList.add("active");
+}
+function filterTable(tableId, q) {
+  q = (q || "").trim().toLowerCase();
+  document.querySelectorAll("#" + tableId + " tbody tr").forEach(tr => {
+    tr.classList.toggle("hidden", q && !tr.textContent.toLowerCase().includes(q));
+  });
+}
+function cards(el, items) {
+  el.innerHTML = items.map(([k,v,u]) =>
+    `<div class="calc-card"><div class="k">${k}</div><div class="v">${v}</div><div class="u">${u||""}</div></div>`
+  ).join("");
+}
+
+
+const RHO_SS = 8000;
+const ROUNDS = [3,4,5,6,8,10,12,14,15,16,18,20,22,25,28,30,32,36,38,40,45,50,55,60,65,70,75,80,90,100];
+const SWG = [
+  [10,3.251],[11,2.946],[12,2.642],[13,2.337],[14,2.032],[15,1.829],[16,1.626],
+  [17,1.422],[18,1.219],[19,1.067],[20,0.914],[21,0.813],[22,0.711],[23,0.610],
+  [24,0.559],[25,0.508],[26,0.457],[27,0.417],[28,0.376],[30,0.315],[32,0.274],
+];
+function calcRound() {
+  const d = +document.getElementById("roundDia").value || 0;
+  const L = +document.getElementById("roundLen").value || 0;
+  const ms = d*d*0.006165, ss = d*d*RHO_SS*Math.PI/4/1e6;
+  if(!(d&&L))return cards(document.getElementById("roundCalc"),[["MS weight / m","—","kg/m"],["SS weight / m","—","kg/m"],["MS total","—","kg"],["SS total","—","kg"]]);
+  cards(document.getElementById("roundCalc"), [
+    ["MS weight / m", ms.toFixed(3), "kg/m"],["SS weight / m", ss.toFixed(3), "kg/m"],
+    ["MS total", (ms*L).toFixed(2), "kg"],["SS total", (ss*L).toFixed(2), "kg"],
+  ]);
+}
+function calcFlat() {
+  const w = +document.getElementById("flatW").value || 0;
+  const t = +document.getElementById("flatT").value || 0;
+  const L = +document.getElementById("flatLen").value || 0;
+  const ms = w*t*0.00785, ss = w*t*0.00800;
+  if(!(w&&t&&L))return cards(document.getElementById("flatCalc"),[["MS weight / m","—","kg/m"],["SS weight / m","—","kg/m"],["MS total","—","kg"],["SS total","—","kg"]]);
+  cards(document.getElementById("flatCalc"), [
+    ["MS weight / m", ms.toFixed(3), "kg/m"],["SS weight / m", ss.toFixed(3), "kg/m"],
+    ["MS total", (ms*L).toFixed(2), "kg"],["SS total", (ss*L).toFixed(2), "kg"],
+  ]);
+}
+function calcHex() {
+  const s = +document.getElementById("hexAF").value || 0;
+  const L = +document.getElementById("hexLen").value || 0;
+  const ms = s*s*0.006798, ss = s*s*0.00694;
+  if(!(s&&L))return cards(document.getElementById("hexCalc"),[["MS weight / m","—","kg/m"],["SS weight / m","—","kg/m"],["MS total","—","kg"],["SS total","—","kg"]]);
+  cards(document.getElementById("hexCalc"), [
+    ["MS weight / m", ms.toFixed(3), "kg/m"],["SS weight / m", ss.toFixed(3), "kg/m"],
+    ["MS total", (ms*L).toFixed(2), "kg"],["SS total", (ss*L).toFixed(2), "kg"],
+  ]);
+}
+document.getElementById("roundBody").innerHTML = ROUNDS.map(d => {
+  const ms = d*d*0.006165, ss = d*d*RHO_SS*Math.PI/4/1e6;
+  return `<tr><td>${d}</td><td>${ms.toFixed(3)}</td><td>${ss.toFixed(3)}</td></tr>`;
+}).join("");
+document.getElementById("swgBody").innerHTML = SWG.map(([g,mm]) =>
+  `<tr><td>${g}</td><td>${mm.toFixed(3)}</td><td>${(mm/25.4).toFixed(4)}</td></tr>`).join("");
+calcRound(); calcFlat(); calcHex();
+
+</script>
+<script src="../diagrams/sketches.js"></script>
+<script src="../tool-kit.js"></script>
+</body>
+</html>

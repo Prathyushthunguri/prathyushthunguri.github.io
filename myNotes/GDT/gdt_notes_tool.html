@@ -6,60 +6,20 @@
 <title>GD&T Reference — ASME Y14.5-2018</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+<link rel="stylesheet" href="../Notes-styles.css" />
 <style>
-/* ── RIECO Internal Tool Design Language ── */
-* { box-sizing: border-box; margin: 0; padding: 0; }
 
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f4f4f4;
-  color: #333;
-  font-size: 14px;
-  line-height: 1.6;
-  min-height: 100vh;
-}
-
-/* ── Top Navbar ── */
-.top-navbar {
-  position: fixed;
-  top: 0;
-  width: 100%;
-  background-color: #222;
-  color: #fff;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 20px;
-  z-index: 1000;
-}
-
-.navbar-left {
-  font-size: 20px;
-  font-weight: bold;
-}
-
-.navbar-right button {
-  background: #444;
-  color: white;
-  border: none;
-  padding: 8px 14px;
-  margin-left: 10px;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.navbar-right button:hover {
-  background-color: #666;
-}
-
-/* ── Layout ── */
+  /* Step 3 chrome alignment */
+  .btn-primary { background: #222; color: #fff; }
+  .btn-primary:hover { background: #444; }
+  .card-title { border-bottom-color: #222; color: #222; }
+/* Sidebar layout + GD&T interactive UI */
 .layout {
   display: flex;
   min-height: calc(100vh - 48px);
   margin-top: 48px;
 }
 
-/* ── Sidebar ── */
 .sidebar {
   width: 210px; min-width: 210px;
   background: #ffffff;
@@ -91,17 +51,15 @@ body {
   user-select: none;
 }
 .nav-item:hover { background: #f0f0f0; color: #222; }
-.nav-item.active { background: #fff0f0; color: #cc0000; border-left-color: #cc0000; font-weight: 600; }
+.nav-item.active { background: #f0f0f0; color: #222; border-left-color: #222; font-weight: 600; }
 .nav-sym { font-size: 15px; width: 20px; text-align: center; }
 
-/* ── Main content ── */
 .main {
   flex: 1;
   padding: 24px 28px;
   max-width: 1200px;
 }
 
-/* ── Search ── */
 .search-wrap { margin-bottom: 20px; }
 .search-box { position: relative; }
 .search-icon {
@@ -110,16 +68,11 @@ body {
 }
 .search-input {
   width: 100%;
-  background: #fff; border: 1px solid #ccc; color: #333;
+  max-width: none;
   padding: 9px 14px 9px 36px;
-  border-radius: 4px;
-  font-family: 'Segoe UI', sans-serif; font-size: 13px; outline: none;
-  transition: border-color 0.2s;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
 }
-.search-input:focus { border-color: #cc0000; }
+.search-input:focus { border-color: #222; }
 
-/* ── Category tabs (styled like tab-bar) ── */
 .cat-tabs {
   display: flex; gap: 4px; flex-wrap: wrap;
   margin-bottom: 18px; border-bottom: 2px solid #ccc;
@@ -130,28 +83,24 @@ body {
   border: 1px solid #ccc; border-bottom: none;
   color: #444; background: #eeeeee;
   transition: background 0.2s;
-  font-family: 'Segoe UI', sans-serif;
+  font-family: var(--font);
 }
 .cat-tab:hover { background: #dddddd; }
 .cat-tab.active {
-  background: #ffffff; color: #cc0000; font-weight: bold;
+  background: #ffffff; color: #222; font-weight: bold;
   border-bottom: 2px solid #fff; margin-bottom: -2px;
 }
 
-/* ── Cards ── */
 .cards-grid { display: grid; gap: 12px; }
 
 .card {
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 8px;
   overflow: hidden;
   transition: box-shadow 0.2s, border-color 0.2s;
   cursor: pointer;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  padding: 0;
 }
 .card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.12); border-color: #bbb; }
-.card.expanded { border-color: #cc0000; box-shadow: 0 2px 8px rgba(204,0,0,0.1); }
+.card.expanded { border-color: #222; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
 .card-header {
   display: flex; align-items: center; gap: 14px; padding: 12px 16px;
@@ -161,7 +110,7 @@ body {
   display: flex; align-items: center; justify-content: center;
   background: #f9f9f9; border-radius: 6px;
   border: 1px solid #ddd; flex-shrink: 0;
-  font-family: 'Segoe UI', sans-serif; color: #222;
+  color: #222;
 }
 .card-info { flex: 1; min-width: 0; }
 .card-name { font-size: 14px; font-weight: 600; color: #222; margin-bottom: 2px; }
@@ -171,7 +120,6 @@ body {
 .badge {
   display: inline-block; padding: 1px 7px; border-radius: 3px;
   font-size: 11px; font-weight: bold; white-space: nowrap; border: 1px solid #ccc;
-  font-family: 'Segoe UI', sans-serif;
 }
 .badge-form     { background: #eaf4ea; color: #2d6a2d; border-color: #b0d4b0; }
 .badge-orient   { background: #eaf0fb; color: #1a4a8a; border-color: #b0c8ec; }
@@ -215,17 +163,6 @@ body {
 }
 .rule-box + .rule-box { margin-top: 6px; }
 
-.note-box {
-  background: #f9f9f9; border-left: 4px solid #aaa;
-  padding: 10px 14px; border-radius: 0 4px 4px 0;
-  font-size: 12.5px; color: #444; margin-top: 10px; line-height: 1.6;
-}
-
-.warn-box {
-  background: #fff8f2; border-left: 4px solid #b85c00;
-  padding: 10px 14px; border-radius: 0 4px 4px 0;
-  font-size: 12.5px; color: #333; margin-top: 10px; line-height: 1.6;
-}
 .warn-box strong { color: #b85c00; }
 
 .zone-vis {
@@ -241,23 +178,20 @@ body {
   background: #f0f0f0; border: 1px solid #ddd; border-radius: 3px; color: #666;
 }
 
-/* ── Page titles ── */
 .page { display: none; }
 .page.active { display: block; }
 .page-title { font-size: 20px; font-weight: bold; margin-bottom: 4px; color: #222; }
 .page-sub { font-size: 12px; color: #888; margin-bottom: 20px; }
 
-/* ── Rules page ── */
 .rule-item {
   background: #fff; border: 1px solid #ddd; border-radius: 6px;
   padding: 14px 16px; margin-bottom: 12px;
   box-shadow: 0 1px 3px rgba(0,0,0,0.06);
 }
-.rule-num { font-size: 11px; color: #cc0000; margin-bottom: 5px; font-weight: 600; letter-spacing: 0.3px; }
+.rule-num { font-size: 11px; color: #222; margin-bottom: 5px; font-weight: 600; letter-spacing: 0.3px; }
 .rule-title { font-size: 14px; font-weight: 600; margin-bottom: 7px; color: #222; }
 .rule-body { font-size: 13px; color: #555; line-height: 1.65; }
 
-/* ── Tables (shared) ── */
 .mod-table, .it-table, .fits-table {
   width: 100%; border-collapse: collapse; font-size: 13px;
   background: #fff; box-shadow: 0 0 8px rgba(0,0,0,0.08);
@@ -266,7 +200,7 @@ body {
 .mod-table th, .it-table th, .fits-table th {
   background: #f2f2f2; padding: 9px 12px; text-align: left;
   font-weight: bold; border-bottom: 1px solid #ccc;
-  color: #cc0000; font-size: 12px; letter-spacing: 0.3px;
+  color: #222; font-size: 12px; letter-spacing: 0.3px;
 }
 .mod-table td, .it-table td, .fits-table td {
   padding: 8px 12px; border: 1px solid #ccc; vertical-align: top; color: #333;
@@ -276,14 +210,13 @@ body {
 .fits-table tr:nth-child(even) td { background: #fafafa; }
 .mod-table tr:hover td,
 .it-table tr:hover td,
-.fits-table tr:hover td { background: #fff5f5; }
-.mod-sym-cell { font-size: 18px; text-align: center; color: #cc0000; font-weight: bold; }
-.it-table td:first-child { font-weight: bold; color: #cc0000; }
-.it-table td:nth-child(2) { font-family: 'Courier New', monospace; font-size: 12px; color: #1a4a8a; }
+.fits-table tr:hover td { background: #f5f5f5; }
+.mod-sym-cell { font-size: 18px; text-align: center; color: #222; font-weight: bold; }
+.it-table td:first-child { font-weight: bold; color: #222; }
+.it-table td:nth-child(2) { font-family: var(--font-mono); font-size: 12px; color: #1a4a8a; }
 .fits-table td:first-child { font-weight: bold; color: #1a4a8a; }
-.fits-table td:nth-child(2) { font-size: 12px; color: #888; font-family: 'Courier New', monospace; }
+.fits-table td:nth-child(2) { font-size: 12px; color: #888; font-family: var(--font-mono); }
 
-/* ── Fit type colouring ── */
 .fit-cl { color: #2d6a2d !important; font-weight: 600; }
 .fit-tr { color: #7a6000 !important; font-weight: 600; }
 .fit-in { color: #9b2c2c !important; font-weight: 600; }
@@ -292,7 +225,6 @@ body {
 .fit-badge-tr { background: #fefce8; color: #7a6000; border-color: #ddd09a; }
 .fit-badge-in { background: #fdecea; color: #9b2c2c; border-color: #f0b8b8; }
 
-/* ── Fit filter tabs ── */
 .fit-filter-tabs {
   display: flex; gap: 4px; flex-wrap: wrap;
   margin-bottom: 16px; border-bottom: 2px solid #ccc;
@@ -304,12 +236,11 @@ body {
   color: #444; background: #eeeeee; transition: background 0.2s;
 }
 .fit-tab:hover { background: #dddddd; }
-.fit-tab.active-all { background: #ffffff; color: #cc0000; font-weight: bold; border-bottom: 2px solid #fff; margin-bottom: -2px; }
+.fit-tab.active-all { background: #ffffff; color: #222; font-weight: bold; border-bottom: 2px solid #fff; margin-bottom: -2px; }
 .fit-tab.active-cl  { background: #ffffff; color: #2d6a2d; font-weight: bold; border-bottom: 2px solid #fff; margin-bottom: -2px; }
 .fit-tab.active-tr  { background: #ffffff; color: #7a6000; font-weight: bold; border-bottom: 2px solid #fff; margin-bottom: -2px; }
 .fit-tab.active-in  { background: #ffffff; color: #9b2c2c; font-weight: bold; border-bottom: 2px solid #fff; margin-bottom: -2px; }
 
-/* ── Zone grid ── */
 .zone-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr));
   gap: 12px; margin-top: 0;
@@ -322,7 +253,6 @@ body {
 .zone-card-name { font-size: 12px; font-weight: 600; margin-bottom: 8px; color: #222; }
 .zone-card svg { max-width: 100%; }
 
-/* ── FCF Builder ── */
 .fcf-builder {
   background: #fff; border: 1px solid #ddd; border-radius: 8px;
   padding: 20px; margin-bottom: 20px;
@@ -337,7 +267,7 @@ body {
 .fcf-cell {
   border: 2px solid #222; padding: 4px 12px; min-width: 36px;
   text-align: center; color: #111;
-  font-family: 'Courier New', monospace; font-size: 18px;
+  font-family: var(--font-mono); font-size: 18px;
   min-height: 40px; display: flex; align-items: center; justify-content: center;
 }
 .fcf-cell + .fcf-cell { border-left: none; }
@@ -349,36 +279,32 @@ body {
 .form-select, .form-input {
   background: #fff; border: 1px solid #ccc; color: #333;
   padding: 6px 10px; border-radius: 4px;
-  font-family: 'Segoe UI', sans-serif; font-size: 13px; outline: none;
+  font-family: var(--font); font-size: 13px; outline: none;
 }
-.form-select:focus, .form-input:focus { border-color: #cc0000; }
+.form-select:focus, .form-input:focus { border-color: #222; }
 
-/* ── Scrollbar ── */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: #f4f4f4; }
 ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
 
-/* ── No results ── */
 .no-results { text-align: center; padding: 50px 20px; color: #aaa; font-size: 14px; }
 
-/* ── Limits & Fits ── */
 .lf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
 @media(max-width:640px){ .lf-grid{ grid-template-columns:1fr; } }
 .lf-card {
   background: #fff; border: 1px solid #ddd; border-radius: 8px;
   padding: 14px 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.07);
 }
-.lf-card-title { font-size: 13px; font-weight: 700; color: #cc0000; margin-bottom: 8px; }
+.lf-card-title { font-size: 13px; font-weight: 700; color: #222; margin-bottom: 8px; }
 .lf-card-body { font-size: 13px; color: #444; line-height: 1.65; }
 .lf-card.full { grid-column: 1/-1; }
 .lf-formula {
-  font-family: 'Courier New', monospace;
+  font-family: var(--font-mono);
   background: #f0f4ff; border: 1px solid #c0cce8; border-radius: 3px;
   padding: 6px 12px; font-size: 13px; color: #1a4a8a;
   margin: 8px 0; display: inline-block;
 }
 
-/* ── Calculator ── */
 .calc-box {
   background: #fff; border: 1px solid #ddd; border-radius: 8px;
   padding: 20px; margin-bottom: 18px;
@@ -398,12 +324,12 @@ body {
   box-shadow: 0 1px 2px rgba(0,0,0,0.04);
 }
 .calc-cell-label { font-size: 10px; color: #999; letter-spacing: 0.5px; margin-bottom: 3px; font-weight: 600; }
-.calc-cell-value { font-size: 14px; font-family: 'Courier New', monospace; font-weight: bold; color: #222; }
-.calc-cell.highlight { border-color: #cc0000; border-left: 3px solid #cc0000; }
-.calc-cell.highlight .calc-cell-value { color: #cc0000; }
+.calc-cell-value { font-size: 14px; font-family: var(--font-mono); font-weight: bold; color: #222; }
+.calc-cell.highlight { border-color: #222; border-left: 3px solid #222222; }
+.calc-cell.highlight .calc-cell-value { color: #222; }
 .calc-steps {
   margin-top: 14px; font-size: 12.5px; color: #555; line-height: 1.9;
-  font-family: 'Courier New', monospace;
+  font-family: var(--font-mono);
   background: #f9f9f9; border: 1px solid #ddd; border-radius: 4px; padding: 12px 14px;
 }
 .calc-fit-badge {
@@ -411,15 +337,14 @@ body {
   font-size: 13px; font-weight: bold; margin-bottom: 10px; border: 1px solid;
 }
 
-/* ── Glossary ── */
 .def-item {
   background: #fff; border: 1px solid #ddd; border-radius: 6px;
   padding: 12px 14px; margin-bottom: 8px;
   box-shadow: 0 1px 3px rgba(0,0,0,0.05);
 }
-.def-term { font-size: 13px; font-weight: bold; color: #cc0000; margin-bottom: 4px; }
+.def-term { font-size: 13px; font-weight: bold; color: #222; margin-bottom: 4px; }
 .def-text { font-size: 13px; color: #444; line-height: 1.65; }
-.def-ref { font-size: 11px; color: #999; margin-top: 4px; font-family: 'Courier New', monospace; }
+.def-ref { font-size: 11px; color: #999; margin-top: 4px; font-family: var(--font-mono); }
 </style>
 </head>
 <body>
@@ -1216,9 +1141,9 @@ const ZONE_SVGS = {
       <line x1="20" y1="55" x2="140" y2="55" stroke="#2d6a2d" stroke-width="2" stroke-dasharray="4,2"/>
       <path d="M30,35 C50,30 70,40 90,33 C110,26 130,38 140,32" stroke="#1a4a8a" stroke-width="1.5" fill="none"/>
       <text x="80" y="70" text-anchor="middle" fill="#999" font-size="9" font-family="Segoe UI">tol zone width = t</text>
-      <line x1="145" y1="25" x2="145" y2="55" stroke="#cc0000" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)"/>
-      <text x="152" y="43" fill="#cc0000" font-size="9" font-family="Segoe UI">t</text>
-      <defs><marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#cc0000"/></marker></defs>
+      <line x1="145" y1="25" x2="145" y2="55" stroke="#333333" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)"/>
+      <text x="152" y="43" fill="#333333" font-size="9" font-family="Segoe UI">t</text>
+      <defs><marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#333333"/></marker></defs>
     </svg>`
   },
   'two-parallel-planes': {
@@ -1230,8 +1155,8 @@ const ZONE_SVGS = {
       <rect x="20" y="18" width="120" height="47" fill="#2d6a2d" opacity="0.08"/>
       <path d="M25,18 C45,25 65,20 85,28 C105,36 125,22 135,30" stroke="#1a4a8a" stroke-width="1.5" fill="none"/>
       <text x="80" y="85" text-anchor="middle" fill="#999" font-size="9" font-family="Segoe UI">zone between 2 planes</text>
-      <line x1="145" y1="15" x2="145" y2="68" stroke="#cc0000" stroke-width="1"/>
-      <text x="150" y="45" fill="#cc0000" font-size="9" font-family="Segoe UI">t</text>
+      <line x1="145" y1="15" x2="145" y2="68" stroke="#333333" stroke-width="1"/>
+      <text x="150" y="45" fill="#333333" font-size="9" font-family="Segoe UI">t</text>
     </svg>`
   },
   'two-concentric-circles': {
@@ -1242,9 +1167,9 @@ const ZONE_SVGS = {
       <circle cx="80" cy="48" r="20" stroke="#2d6a2d" stroke-width="2" fill="none" stroke-dasharray="4,2"/>
       <circle cx="80" cy="48" r="25" stroke="#1a4a8a" stroke-width="1.5" fill="none" stroke-dasharray="2,1"/>
       <text x="80" y="90" text-anchor="middle" fill="#999" font-size="9" font-family="Segoe UI">annular zone width = t</text>
-      <line x1="80" y1="18" x2="110" y2="18" stroke="#cc0000" stroke-width="1"/>
-      <line x1="80" y1="28" x2="110" y2="28" stroke="#cc0000" stroke-width="1"/>
-      <text x="112" y="24" fill="#cc0000" font-size="9" font-family="Segoe UI">t</text>
+      <line x1="80" y1="18" x2="110" y2="18" stroke="#333333" stroke-width="1"/>
+      <line x1="80" y1="28" x2="110" y2="28" stroke="#333333" stroke-width="1"/>
+      <text x="112" y="24" fill="#333333" font-size="9" font-family="Segoe UI">t</text>
     </svg>`
   },
   'two-coaxial-cylinders': {
@@ -1271,9 +1196,9 @@ const ZONE_SVGS = {
       <line x1="102" y1="20" x2="102" y2="72" stroke="#5a1a8a" stroke-width="1.5" stroke-dasharray="4,2"/>
       <ellipse cx="80" cy="72" rx="22" ry="7" stroke="#5a1a8a" stroke-width="1.5" fill="none" stroke-dasharray="4,2"/>
       <ellipse cx="80" cy="72" rx="22" ry="7" stroke="#5a1a8a" stroke-width="1" fill="#5a1a8a" fill-opacity="0.06"/>
-      <line x1="80" y1="14" x2="80" y2="79" stroke="#cc0000" stroke-width="1" stroke-dasharray="3,2"/>
-      <circle cx="80" cy="46" r="2" fill="#cc0000"/>
-      <text x="104" y="47" fill="#cc0000" font-size="9" font-family="Segoe UI">⌀t</text>
+      <line x1="80" y1="14" x2="80" y2="79" stroke="#333333" stroke-width="1" stroke-dasharray="3,2"/>
+      <circle cx="80" cy="46" r="2" fill="#333333"/>
+      <text x="104" y="47" fill="#333333" font-size="9" font-family="Segoe UI">⌀t</text>
       <text x="80" y="95" text-anchor="middle" fill="#999" font-size="9" font-family="Segoe UI">cylindrical zone dia = t</text>
     </svg>`
   },
@@ -1304,13 +1229,13 @@ const ZONE_SVGS = {
     name: 'Annular Zone (Per Cross-Section)',
     chars: ['Circular Runout'],
     svg: `<svg viewBox="0 0 160 100" width="160" height="100">
-      <line x1="80" y1="10" x2="80" y2="85" stroke="#cc0000" stroke-width="1" stroke-dasharray="4,2"/>
+      <line x1="80" y1="10" x2="80" y2="85" stroke="#333333" stroke-width="1" stroke-dasharray="4,2"/>
       <ellipse cx="80" cy="50" rx="32" ry="9" stroke="#9b2c2c" stroke-width="2" fill="none" stroke-dasharray="4,2"/>
       <ellipse cx="80" cy="50" rx="22" ry="6" stroke="#9b2c2c" stroke-width="2" fill="none" stroke-dasharray="4,2"/>
       <ellipse cx="80" cy="50" rx="27" ry="7.5" stroke="#1a4a8a" stroke-width="1" fill="none" stroke-dasharray="2,1"/>
       <text x="80" y="92" text-anchor="middle" fill="#999" font-size="9" font-family="Segoe UI">FIM = runout at this section</text>
-      <line x1="112" y1="41" x2="112" y2="59" stroke="#cc0000" stroke-width="1"/>
-      <text x="115" y="52" fill="#cc0000" font-size="9" font-family="Segoe UI">t</text>
+      <line x1="112" y1="41" x2="112" y2="59" stroke="#333333" stroke-width="1"/>
+      <text x="115" y="52" fill="#333333" font-size="9" font-family="Segoe UI">t</text>
     </svg>`
   },
 };

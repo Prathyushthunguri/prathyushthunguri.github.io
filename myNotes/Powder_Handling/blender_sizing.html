@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blender Sizing</title>
+  <link rel="stylesheet" href="../Notes-styles.css" />
+  <style>.main-container{max-width:1400px} .page-note{font-size:12.5px;color:#666;margin:0 0 16px;padding:10px 14px;background:#f9f9f9;border-left:4px solid #888;border-radius:0 4px 4px 0}</style>
+</head>
+<body>
+<nav class="top-navbar">
+  <div class="navbar-left">Blender Sizing</div>
+  <div class="navbar-right">
+    <button onclick='location.href = "../secret.html"'>Home</button>
+  </div>
+</nav>
+<div class="main-container">
+  <p class="page-note">Batch blender sizing: working and total volume, trough size, speed and a first power estimate for ribbon, paddle, plough-share and tumble blenders.</p>
+<div class="tk-tabs" data-group="main"><button class="active" data-pane="calc">Calculator</button><button data-pane="docs">Terminology &amp; Formulae</button></div><div class="tk-pane active" data-group="main" data-pane="calc"><div class="tk-wrap"><div><div class="tk-card"><h3>Inputs</h3><div class="tk-f"><label for="type">Blender type</label><select id="type" class="wide"><option value="ribbon" selected>Ribbon (horizontal U-trough)</option><option value="paddle">Paddle (single shaft, U-trough)</option><option value="plough">Plough share / high-speed (Froude mixer)</option><option value="tumble">Tumble: double cone / V</option></select></div><div class="tk-sub">Batch</div><div class="tk-f"><label for="m">Batch mass</label><input id="m" type="number" step="any" value=""/><span class="u">kg</span></div><div class="tk-f"><label for="rhob">Bulk density</label><input id="rhob" type="number" step="any" value=""/><span class="u">kg/m³</span></div><div class="tk-f"><label for="fill">Working fill (0 = typical)</label><input id="fill" type="number" step="any" value="" data-opt="0"/><span class="u">%</span></div><div class="tk-sub">Geometry & speed</div><div class="tk-f"><label for="LD">Trough length / width <span style="font-weight:400;color:#888">(blank = 2.0)</span></label><input id="LD" type="number" step="any" value="" data-opt="2.0"/><span class="u">–</span></div><div class="tk-f"><label for="vt">Tip speed (0 = typical)</label><input id="vt" type="number" step="any" value="" data-opt="0"/><span class="u">m/s</span></div><div class="tk-f"><label for="Fr">Froude number (plough) <span style="font-weight:400;color:#888">(blank = 4)</span></label><input id="Fr" type="number" step="any" value="" data-opt="4"/><span class="u">–</span></div><div class="tk-f"><label for="ncf">Tumble speed / critical speed <span style="font-weight:400;color:#888">(blank = 0.4)</span></label><input id="ncf" type="number" step="any" value="" data-opt="0.4"/><span class="u">–</span></div><div class="tk-f"><label for="eta">Drive efficiency <span style="font-weight:400;color:#888">(blank = 0.9)</span></label><input id="eta" type="number" step="any" value="" data-opt="0.9"/><span class="u">–</span></div></div></div><div><div class="tk-card"><h3>Results</h3><div class="tk-res" id="kpis"></div><div id="msgs" style="margin-top:10px"></div></div><div class="tk-card"><h3>Typical ranges by type</h3><div id="tbl"></div></div></div></div></div><div class="tk-pane" data-group="main" data-pane="docs"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>Working volume</b>: The volume of product actually loaded for blending, normally 40–70 % of the gross volume depending on the blender type.</div><div style="margin:0 0 9px"><b>Froude number (Fr)</b>: The ratio of centrifugal to gravity forces at the blade tip, Fr = ω²R/g. It decides the mixing regime: below 1 is gentle tumbling, above 1 throws material into a fluidised zone.</div><div style="margin:0 0 9px"><b>Ribbon blender</b>: A U-trough with inner and outer helical ribbons that move material in opposite directions. Low Froude, good for free-flowing powders.</div><div style="margin:0 0 9px"><b>Ploughshare (paddle) blender</b>: Plough-shaped tools at high speed fluidise the product (Fr > 1). Faster blending and good for adding liquids, but higher power.</div><div style="margin:0 0 9px"><b>Bulk density</b>: The mass of the powder divided by the volume it occupies including the voids. It converts batch mass to the volume the blender must hold.</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>m</b></td><td>Batch mass</td><td style="white-space:nowrap">kg</td></tr><tr><td style="white-space:nowrap"><b>ρ<sub>b</sub></b></td><td>Bulk density</td><td style="white-space:nowrap">kg/m³</td></tr><tr><td style="white-space:nowrap"><b>V<sub>w</sub></b></td><td>Working volume (the batch)</td><td style="white-space:nowrap">m³</td></tr><tr><td style="white-space:nowrap"><b>V<sub>t</sub></b></td><td>Total (gross) blender volume</td><td style="white-space:nowrap">m³</td></tr><tr><td style="white-space:nowrap"><b>Fill</b></td><td>Working volume as % of total volume</td><td style="white-space:nowrap">%</td></tr><tr><td style="white-space:nowrap"><b>D, L</b></td><td>Trough width (agitator swept diameter) and length</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>v<sub>tip</sub></b></td><td>Agitator tip speed</td><td style="white-space:nowrap">m/s</td></tr><tr><td style="white-space:nowrap"><b>Fr</b></td><td>Froude number = centrifugal / gravity acceleration at the tip</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>n<sub>c</sub></b></td><td>Critical speed of a tumble blender (material pinned to wall)</td><td style="white-space:nowrap">rpm</td></tr><tr><td style="white-space:nowrap"><b>P</b></td><td>Drive power (rule of thumb)</td><td style="white-space:nowrap">kW</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">Volumes</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>V<sub>w</sub> = m / ρ<sub>b</sub></code></li><li style="margin-bottom:6px"><code>V<sub>t</sub> = V<sub>w</sub> / fill</code></li></ol></div><div class="tk-sub">U-trough geometry</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>V<sub>t</sub> = L D² (π/8 + 0.5)</code> (semicircular bottom + straight sides 0.5 D)</li><li style="margin-bottom:6px"><code>D = [V<sub>t</sub> / ((L/D)(π/8 + 0.5))]<sup>1/3</sup></code></li></ol></div><div class="tk-sub">Speed</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>n = 60 v<sub>tip</sub> / (π D)</code> (ribbon, paddle)</li><li style="margin-bottom:6px"><code>Fr = ω² R / g</code> → <code>n = (60/2π) √(Fr g / R)</code> (plough share, R = D/2)</li><li style="margin-bottom:6px"><code>n<sub>c</sub> = 42.3 / √D</code>, <code>n = (0.3–0.5) n<sub>c</sub></code> (tumble; D ≈ (1.6 V<sub>t</sub>)<sup>1/3</sup>)</li></ol></div><div class="tk-sub">Power (rule of thumb)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>P = k V<sub>w</sub><sup>0.85</sup> (ρ<sub>b</sub>/600)</code>; k = 8 (ribbon), 6 (paddle), 25 (plough), 1.5 (tumble) kW per m³ at 1 m³</li><li style="margin-bottom:6px">Motor = next IEC size ≥ P / η</li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">Typical ranges: ribbon fill 40–70 %, tip 1.2–2.2 m/s, 10–20 min; paddle 25–100 %, 1.5–3 m/s, 2–5 min; plough 30–70 %, Fr 3–6, 1–3 min; tumble 30–60 %, 30–50 % of n<sub>c</sub>, 10–20 min. Power figures are fitted to typical catalogue ratings; cohesive or wet products need more.</div></div></div></div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyAnM5WNhE7bZ0pX8eLnLYeR1XM2G6oPAdU",
+    authDomain: "personal-workspace-d39d0.firebaseapp.com",
+    projectId: "personal-workspace-d39d0",
+    appId: "1:452604878835:web:58eca163a927aa6d16fc86"
+  };
+  const auth = getAuth(initializeApp(firebaseConfig));
+  onAuthStateChanged(auth, (user) => {
+    if (!user) window.location.href = "../login.html";
+  });
+</script>
+<script src="../tool-kit.js"></script>
+<script>
+
+const IEC=[0.37,0.55,0.75,1.1,1.5,2.2,3,4,5.5,7.5,11,15,18.5,22,30,37,45,55,75,90,110,132,160];
+const T={ribbon:{fill:[40,70,60],vt:[1.2,2.2,1.8],k:8,time:'10–20 min',note:'Gentle, good for dry powders; slow discharge of last 1–2 %.'},
+ paddle:{fill:[25,100,60],vt:[1.5,3,2.5],k:6,time:'2–5 min',note:'Gentler than ribbon, tolerant of fill level, good for fragile products.'},
+ plough:{fill:[30,70,50],vt:[3,8,0],k:25,time:'1–3 min',note:'Mechanically fluidised (Fr > 1); add choppers to break lumps or disperse liquids.'},
+ tumble:{fill:[30,60,50],vt:[0,0,0],k:1.5,time:'10–20 min',note:'No shear; fragile or free-flowing products. Segregation risk with very different sizes.'}};
+function run(){
+  const ty=TK.s('type'),t=T[ty],m=TK.v('m'),rhob=TK.v('rhob'),LD=TK.v('LD'),Fr=TK.v('Fr'),ncf=TK.v('ncf'),eta=TK.v('eta');
+  let fill=TK.v('fill'); if(!(fill>0)) fill=t.fill[2]; let vt=TK.v('vt'); if(!(vt>0)) vt=t.vt[2];
+  const Vw=m/rhob, Vt=Vw/(fill/100);
+  let D,L,n,dims='';
+  if(ty!=='tumble'){ D=Math.cbrt(Vt/(LD*(Math.PI/8+0.5))); L=LD*D;
+    n= ty==='plough' ? Math.sqrt(Fr*TK.g/(D/2))*60/(2*Math.PI) : vt/(Math.PI*D)*60;
+    if(ty==='plough') vt=Math.PI*D*n/60; dims=TK.fmt(D*1000,0)+' W × '+TK.fmt(L*1000,0)+' L'; }
+  else { D=Math.cbrt(Vt*1.6); n=ncf*42.3/Math.sqrt(D); vt=Math.PI*D*n/60; dims='Ø ≈ '+TK.fmt(D*1000,0); }
+  const P=t.k*Vw*Math.pow(Math.max(Vw,0.05),-0.15)*(rhob/600), mot=IEC.find(x=>x>=P/eta)||NaN;
+  TK.set('kpis',TK.kpi('Working volume',TK.fmt(Vw*1000,0),'L')+TK.kpi('Total volume',TK.fmt(Vt*1000,0),'L')+TK.kpi('Size (approx.)',dims,'mm')+
+    TK.kpi('Speed',TK.fmt(n,1),'rpm')+TK.kpi('Tip speed',TK.fmt(vt,2),'m/s')+(ty==='plough'?TK.kpi('Froude number',TK.fmt(Fr,1),''):'')+
+    TK.kpi('Power (rule of thumb)',TK.fmt(P,1),'kW')+TK.kpi('Motor (IEC)',TK.fmt(mot,1),'kW')+TK.kpi('Typical mixing time',t.time,''));
+  let msg=''; if(fill<t.fill[0]||fill>t.fill[1]) msg+=TK.msg(`Fill ${fill} % is outside the usual ${t.fill[0]}–${t.fill[1]} % for this type: mixing quality or time suffers.`,'w');
+  if((ty==='ribbon'||ty==='paddle')&&(vt<t.vt[0]||vt>t.vt[1])) msg+=TK.msg(`Tip speed outside the usual ${t.vt[0]}–${t.vt[1]} m/s.`,'w');
+  if(ty==='plough'&&Fr<1) msg+=TK.msg('Froude number below 1: the bed is not fluidised and this behaves like a slow paddle mixer.','w');
+  msg+=TK.msg(t.note,'i'); TK.set('msgs',msg);
+  TK.set('tbl',TK.table(['Type','Working fill','Tip speed / speed','Mixing time','Power (kW/m³ working)'],[
+    ['Ribbon','40–70 %','1.2–2.2 m/s','10–20 min','≈ 5–10'],['Paddle','25–100 %','1.5–3 m/s','2–5 min','≈ 4–8'],['Plough share','30–70 %','Fr ≈ 3–6','1–3 min','≈ 15–30'],['Tumble (double cone / V)','30–60 %','30–50 % of n<sub>c</sub>','10–20 min','≈ 1–2']]));
+}
+TK.bind(run);
+
+</script>
+</body>
+</html>

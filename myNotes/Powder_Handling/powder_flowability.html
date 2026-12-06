@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Powder Flowability</title>
+  <link rel="stylesheet" href="../Notes-styles.css" />
+  <style>.main-container{max-width:1400px} .page-note{font-size:12.5px;color:#666;margin:0 0 16px;padding:10px 14px;background:#f9f9f9;border-left:4px solid #888;border-radius:0 4px 4px 0}</style>
+</head>
+<body>
+<nav class="top-navbar">
+  <div class="navbar-left">Powder Flowability</div>
+  <div class="navbar-right">
+    <button onclick='location.href = "../secret.html"'>Home</button>
+  </div>
+</nav>
+<div class="main-container">
+  <p class="page-note">Screening of powder flow: Carr index, Hausner ratio, angle of repose (USP &lt;1174&gt;), Jenike ffc and Geldart group, with handling hints.</p>
+<div class="tk-tabs" data-group="main"><button class="active" data-pane="calc">Calculator</button><button data-pane="docs">Terminology &amp; Formulae</button></div><div class="tk-pane active" data-group="main" data-pane="calc"><div class="tk-wrap"><div><div class="tk-card"><h3>Inputs</h3><div class="tk-sub">Densities (USP &lt;616&gt;)</div><div class="tk-f"><label for="rb">Bulk (poured) density</label><input id="rb" type="number" step="any" value=""/><span class="u">kg/m³</span></div><div class="tk-f"><label for="rt">Tapped density</label><input id="rt" type="number" step="any" value=""/><span class="u">kg/m³</span></div><div class="tk-sub">Angle of repose</div><div class="tk-f"><label for="aor">Angle of repose (0 = not tested)</label><input id="aor" type="number" step="any" value="" data-opt="0"/><span class="u">°</span></div><div class="tk-sub">Shear cell (optional)</div><div class="tk-f"><label for="s1">Major consolidation stress σ<sub>1</sub></label><input id="s1" type="number" step="any" value=""/><span class="u">kPa</span></div><div class="tk-f"><label for="fc">Unconfined yield strength f<sub>c</sub> (0 = not tested)</label><input id="fc" type="number" step="any" value="" data-opt="0"/><span class="u">kPa</span></div><div class="tk-sub">Particles</div><div class="tk-f"><label for="x">Mean particle size</label><input id="x" type="number" step="any" value=""/><span class="u">µm</span></div><div class="tk-f"><label for="rhop">Particle density</label><input id="rhop" type="number" step="any" value=""/><span class="u">kg/m³</span></div></div></div><div><div class="tk-card"><h3>Results</h3><div class="tk-res" id="kpis"></div><div id="msgs" style="margin-top:10px"></div></div><div class="tk-card"><h3>Classification scales</h3><div id="tbl"></div></div></div></div></div><div class="tk-pane" data-group="main" data-pane="docs"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>Bulk density (aerated / poured)</b>: The density of a powder poured loosely into a container, with no consolidation.</div><div style="margin:0 0 9px"><b>Tapped density</b>: The density after a set number of taps, when the particles have packed more closely.</div><div style="margin:0 0 9px"><b>Hausner ratio</b>: Tapped density divided by bulk density. Below about 1.25 the powder flows freely; above about 1.4 it is cohesive.</div><div style="margin:0 0 9px"><b>Carr compressibility index</b>: (Tapped − bulk) / tapped density × 100 %. A different form of the same information as the Hausner ratio.</div><div style="margin:0 0 9px"><b>Angle of repose</b>: The steepest angle at which a poured heap of powder stays stable. Lower angles mean better flow.</div><div style="margin:0 0 9px"><b>Cohesion</b>: Attraction between particles (moisture, fines, electrostatics, fat) that makes a powder resist flow and form arches.</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>ρ<sub>bulk</sub></b></td><td>Poured (aerated) bulk density</td><td style="white-space:nowrap">kg/m³</td></tr><tr><td style="white-space:nowrap"><b>ρ<sub>tapped</sub></b></td><td>Density after tapping to constant volume (USP &lt;616&gt;)</td><td style="white-space:nowrap">kg/m³</td></tr><tr><td style="white-space:nowrap"><b>CI</b></td><td>Carr (compressibility) index</td><td style="white-space:nowrap">%</td></tr><tr><td style="white-space:nowrap"><b>HR</b></td><td>Hausner ratio</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>AoR</b></td><td>Angle of repose of a poured heap</td><td style="white-space:nowrap">°</td></tr><tr><td style="white-space:nowrap"><b>σ<sub>1</sub>, f<sub>c</sub></b></td><td>Major consolidation stress; unconfined yield strength (shear cell)</td><td style="white-space:nowrap">kPa</td></tr><tr><td style="white-space:nowrap"><b>ff<sub>c</sub></b></td><td>Jenike flowability index</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>Geldart group</b></td><td>Fluidisation behaviour class: C cohesive, A aeratable, B sand-like, D spoutable</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>x, ρ<sub>p</sub></b></td><td>Mean particle size; particle density</td><td style="white-space:nowrap">µm; kg/m³</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">Density-based indices</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>CI = 100 (ρ<sub>tapped</sub> − ρ<sub>bulk</sub>) / ρ<sub>tapped</sub></code></li><li style="margin-bottom:6px"><code>HR = ρ<sub>tapped</sub> / ρ<sub>bulk</sub></code></li><li style="margin-bottom:6px"><code>HR = 100 / (100 − CI)</code> (the two are equivalent)</li></ol></div><div class="tk-sub">Shear cell</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>ff<sub>c</sub> = σ<sub>1</sub> / f<sub>c</sub></code>: &lt; 1 not flowing, 1–2 very cohesive, 2–4 cohesive, 4–10 easy-flowing, &gt; 10 free-flowing</li></ol></div><div class="tk-sub">Geldart group (air, ambient)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px">C if x &lt; about 20 µm</li><li style="margin-bottom:6px">A/B boundary: <code>(ρ<sub>p</sub> − ρ<sub>g</sub>) x ≈ 225</code> (ρ in g/cm³, x in µm)</li><li style="margin-bottom:6px">B/D boundary: <code>(ρ<sub>p</sub> − ρ<sub>g</sub>) x² ≈ 10⁶</code></li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">USP &lt;1174&gt; scale — Carr ≤ 10 excellent, 11–15 good, 16–20 fair, 21–25 passable, 26–31 poor, 32–37 very poor, &gt; 38 very, very poor; Hausner 1.00–1.11, 1.12–1.18, 1.19–1.25, 1.26–1.34, 1.35–1.45, 1.46–1.59, &gt; 1.60; angle of repose 25–30, 31–35, 36–40, 41–45, 46–55, 56–65, &gt; 66°. Shear testing: ASTM D6773 / D7891.</div></div></div></div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyAnM5WNhE7bZ0pX8eLnLYeR1XM2G6oPAdU",
+    authDomain: "personal-workspace-d39d0.firebaseapp.com",
+    projectId: "personal-workspace-d39d0",
+    appId: "1:452604878835:web:58eca163a927aa6d16fc86"
+  };
+  const auth = getAuth(initializeApp(firebaseConfig));
+  onAuthStateChanged(auth, (user) => {
+    if (!user) window.location.href = "../login.html";
+  });
+</script>
+<script src="../tool-kit.js"></script>
+<script>
+
+const CL=['Excellent','Good','Fair','Passable','Poor','Very poor','Very, very poor'];
+const ciC=ci=>ci<=10?0:ci<=15?1:ci<=20?2:ci<=25?3:ci<=31?4:ci<=37?5:6;
+const hrC=h=>h<=1.11?0:h<=1.18?1:h<=1.25?2:h<=1.34?3:h<=1.45?4:h<=1.59?5:6;
+const aoC=a=>a<=30?0:a<=35?1:a<=40?2:a<=45?3:a<=55?4:a<=65?5:6;
+const col=i=>i<=1?'ok':i>=4?'bad':'';
+function run(){
+  const rb=TK.v('rb'),rt=TK.v('rt'),aor=TK.v('aor'),s1=TK.v('s1'),fc=TK.v('fc'),x=TK.v('x'),rhop=TK.v('rhop');
+  const ci=100*(rt-rb)/rt, hr=rt/rb, c1=ciC(ci), c2=hrC(hr);
+  let k=TK.kpi('Carr index',TK.fmt(ci,1),'% – '+CL[c1],col(c1))+TK.kpi('Hausner ratio',TK.fmt(hr,2),' – '+CL[c2],col(c2));
+  let worst=Math.max(c1,c2);
+  if(aor>0){const c3=aoC(aor);worst=Math.max(worst,c3);k+=TK.kpi('Angle of repose',TK.fmt(aor,0),'° – '+CL[c3],col(c3));}
+  let ffcTxt=null;
+  if(fc>0){const ffc=s1/fc; ffcTxt=ffc<1?'Not flowing':ffc<2?'Very cohesive':ffc<4?'Cohesive':ffc<10?'Easy-flowing':'Free-flowing';
+    k+=TK.kpi('ff<sub>c</sub> (Jenike)',TK.fmt(ffc,1),' – '+ffcTxt,ffc>=4?'ok':ffc<2?'bad':'');}
+  const dr=(rhop-1.2)/1000; let g;
+  if(x<20) g='C'; else if(dr*x<225) g='A'; else if(dr*x*x<1e6) g='B'; else g='D';
+  if(x>=20&&x<30&&g==='A') g='A (near C)';
+  k+=TK.kpi('Geldart group',g,'');
+  TK.set('kpis',k);
+  const adv={C:'Cohesive: channels instead of fluidising. Expect arching and ratholing; use mass-flow hoppers, vibratory or mechanical aids, screw/belt feeders; dense-phase conveying possible with care.',
+   A:'Aeratable: fluidises smoothly and holds air a long time. Flushing through rotary valves and feeders is a risk; allow de-aeration time. Good for dense phase.',
+   B:'Sand-like: bubbles readily, de-aerates fast. Free-flowing; dilute phase works well; RALs fill well.',
+   D:'Coarse/spoutable: high air demand to fluidise; dilute phase at higher velocity or plug flow.'};
+  let m=TK.msg('<b>Geldart '+g[0]+'</b>: '+adv[g[0]],'i');
+  if(worst>=4||(fc>0&&s1/fc<4)) m+=TK.msg('Poor flow expected: design hoppers for mass flow from shear-cell data, check arching outlet size, and avoid flat-bottom bins.','w');
+  if(c1!==c2) m+=TK.msg('Carr and Hausner classes differ slightly at the band edges; they use the same two densities.','i');
+  TK.set('msgs',m);
+  TK.set('tbl',TK.table(['Flow character','Carr index (%)','Hausner ratio','Angle of repose (°)'],[[CL[0],'≤ 10','1.00–1.11','25–30'],[CL[1],'11–15','1.12–1.18','31–35'],[CL[2],'16–20','1.19–1.25','36–40'],[CL[3],'21–25','1.26–1.34','41–45'],[CL[4],'26–31','1.35–1.45','46–55'],[CL[5],'32–37','1.46–1.59','56–65'],[CL[6],'&gt; 38','&gt; 1.60','&gt; 66']]));
+}
+TK.bind(run);
+
+</script>
+</body>
+</html>

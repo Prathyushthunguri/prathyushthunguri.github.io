@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flanges — B16.5 #150 / BS-10</title>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+  <link rel="stylesheet" href="../Notes-styles.css" />
+  <style>
+    .main-container { max-width: 1400px; }
+    .page-note {
+      font-size: 12.5px; color: var(--text-dim); margin: 0 0 16px;
+      padding: 10px 14px; background: var(--panel2); border-left: 4px solid #888;
+      border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+    }
+    .filter-row {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 14px;
+    }
+    .filter-row label {
+      display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 4px;
+    }
+    .filter-row input, .filter-row select {
+      padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-xs);
+      font-family: var(--font); font-size: 13px; min-width: 140px; background: #fff;
+    }
+    .filter-row input:focus, .filter-row select:focus {
+      outline: none; border-color: #888; box-shadow: 0 0 0 2px rgba(0,0,0,0.08);
+    }
+    .section-h {
+      font-size: 12px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 1.2px;
+      margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #e0e0e0;
+    }
+    .section-h:first-child { margin-top: 0; }
+    .formula-list { font-size: 13.5px; line-height: 1.75; color: #444; padding-left: 18px; }
+    .formula-list li { margin-bottom: 6px; }
+    .formula-list code {
+      font-family: var(--font-mono); background: #f2f2f2; padding: 1px 6px;
+      border-radius: 3px; font-size: 12.5px;
+    }
+    table.filterable tbody tr.hidden { display: none; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+
+
+    .dim-diagram {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      margin: 0 0 16px; align-items: stretch;
+    }
+    .dim-card {
+      background: #fafafa; border: 1px solid #ddd; border-radius: 8px;
+      padding: 10px 12px 8px; flex: 1 1 260px; max-width: 720px;
+    }
+    .dim-card.wide { flex: 1 1 100%; max-width: 920px; }
+    .dim-card img {
+      display: block; width: 100%; height: auto; max-height: 480px;
+      object-fit: contain; background: #fff; border-radius: 4px;
+    }
+    .dim-card .cap {
+      font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.4;
+    }
+    .dim-card .cap strong { color: #222; }
+    .ref-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; margin: 0 0 16px;
+    }
+    .ref-gallery .tile {
+      background: #fafafa; border: 1px solid #ddd; border-radius: 8px;
+      padding: 8px; text-align: center;
+    }
+    .ref-gallery .tile img {
+      width: 100%; height: auto; max-height: 260px; object-fit: contain;
+      background: #fff; border-radius: 4px; display: block;
+    }
+    .ref-gallery .tile .cap {
+      font-size: 11px; color: #555; margin-top: 6px; line-height: 1.35;
+    }
+    .ref-gallery .tile .cap strong { color: #222; }
+
+</style>
+</head>
+<body>
+<nav class="top-navbar">
+  <div class="navbar-left">Flanges</div>
+  <div class="navbar-right">
+    <button onclick='location.href = "../secret.html"'>Home</button>
+  </div>
+</nav>
+<div class="main-container">
+  <p class="page-note">Reference tables from Mini-Tech Pocket Book (Vikas Y. Tawade). Theoretical values — verify against current standards / catalogs for critical work.</p>
+
+  <div class="tab-bar">
+    <button class="active" onclick="showTab('a150',this)">ANSI B16.5 #150</button>
+    <button onclick="showTab('bs10',this)">BS-10 Table</button>
+    <button onclick="showTab('a300',this)">ASME B16.5 #300</button>
+    <button onclick="showTab('en',this)">EN 1092-1 PN10 / PN16</button>
+    <button onclick="showTab('find',this)">Lookup &amp; compare</button>
+    <button onclick="showTab('glossary',this)">Terminology &amp; Formulae</button>
+  </div>
+
+  <div class="tab-panel" id="tab-glossary"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>Pressure class / PN</b>: The pressure rating group of a flange. ASME uses Class 150, 300 and so on; EN uses PN 10, 16 and so on. The allowable pressure falls as temperature rises.</div><div style="margin:0 0 9px"><b>Pitch circle diameter (PCD)</b>: The diameter of the circle through the centres of the bolt holes.</div><div style="margin:0 0 9px"><b>Raised face (RF) and flat face (FF)</b>: A raised face concentrates gasket stress on a ring inside the bolts; a flat face is used against cast iron or plastic flanges.</div><div style="margin:0 0 9px"><b>Weld-neck, slip-on and blind flanges</b>: A weld-neck flange has a tapered hub butt-welded to the pipe; a slip-on flange slides over the pipe and is fillet-welded; a blind flange closes the end.</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>OD</b></td><td>Flange outside diameter</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>BC / PCD</b></td><td>Bolt circle (pitch circle) diameter</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>n</b></td><td>Number of bolts</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>Hole Ø</b></td><td>Bolt hole diameter</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>t</b></td><td>Flange thickness</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>X</b></td><td>Hub diameter at the base</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>Class 150 / 300</b></td><td>ASME B16.5 pressure class (rating depends on material group and temperature)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>PN 10 / 16</b></td><td>EN 1092-1 nominal pressure (bar at 20 °C for the reference material)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>RF / FF</b></td><td>Raised face / flat face</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>WN / SO / BL</b></td><td>Weld-neck / slip-on / blind flange</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>Table D / E</b></td><td>BS 10 flange tables (withdrawn, still found on older plant)</td><td style="white-space:nowrap">–</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">Geometry</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>Bolt pitch (chord) = PCD × sin(180°/n)</code></li><li style="margin-bottom:6px"><code>Arc spacing = π PCD / n</code></li><li style="margin-bottom:6px"><code>Gasket seating ID ≈ pipe ID; OD up to the inside of the bolts</code></li><li style="margin-bottom:6px">ASME bolt holes = bolt + 3 mm (⅛") up to 1¾" bolts</li></ol></div><div class="tk-sub">Compatibility check (Lookup tab)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px">Two drillings are bolt-compatible when PCD differs by ≤ 2 mm and the bolt count is equal; face type, bolt size and rating must still be checked</li><li style="margin-bottom:6px"><code>Approximate equivalence: Class 150 ≈ PN 20, Class 300 ≈ PN 50</code> (ratings, not drillings)</li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">Sources: ASME B16.5, EN 1092-1. Pressure–temperature ratings: ASME B16.5 Table 2 / EN 1092-1 Annex G.</div></div></div></div>
+  <div class="tab-panel active" id="tab-a150">
+    <div class="section-h">ANSI B16.5 Class 150 — weld-neck / slip-on dimensions (mm)</div>
+<div class="dim-diagram"><div class="dim-card wide"><div class="sketch" data-sketch="flange"></div><div class="cap"><strong>Flange:</strong> OD, bolt circle (BC / PCD), hole Ø, thickness t, hub X</div></div></div>
+
+
+    <div class="filter-row"><div><label>Filter NPS</label><input type="search" placeholder="e.g. 6" oninput="filterTable('f150', this.value)" /></div></div>
+    <table id="f150" class="filterable">
+      <thead>
+        <tr><th>NPS</th><th>DN</th><th>OD</th><th>BC (PCD)</th><th>Thk t</th><th>Hub OD X</th><th>Bolts</th><th>Bolt size</th><th>Hole Ø</th></tr>
+      </thead>
+      <tbody id="f150Body"></tbody>
+    </table>
+  </div>
+
+  <div class="tab-panel" id="tab-bs10">
+    <div class="section-h">BS-10 Flange Table D / E (common) — mm</div>
+<div class="dim-diagram"><div class="dim-card wide"><div class="sketch" data-sketch="flange"></div><div class="cap"><strong>BS 10 flange:</strong> OD, PCD, thickness, bolt count and hole Ø (same layout)</div></div></div>
+
+
+    <div class="filter-row"><div><label>Filter</label><input type="search" placeholder="e.g. 100" oninput="filterTable('bs10', this.value)" /></div></div>
+    <table id="bs10" class="filterable">
+      <thead>
+        <tr><th>NB</th><th>Table</th><th>OD</th><th>PCD</th><th>Thk</th><th>Bolts</th><th>Bolt dia</th><th>Hole Ø</th></tr>
+      </thead>
+      <tbody id="bs10Body"></tbody>
+    </table>
+  </div>
+
+
+  <div class="tab-panel" id="tab-a300">
+    <div class="section-h">ASME B16.5 Class 300 — mm (converted from inch)</div>
+    <div class="filter-row"><div><label>Filter NPS</label><input type="search" placeholder="e.g. 6" oninput="filterTable('f300', this.value)" /></div></div>
+    <table id="f300" class="filterable"><thead><tr><th>NPS</th><th>DN</th><th>OD</th><th>BC (PCD)</th><th>Bolts</th><th>Bolt size</th><th>Hole Ø</th></tr></thead><tbody id="f300Body"></tbody></table>
+    <p style="font-size:12.5px;color:#555;margin-top:10px">Thickness and hub dimensions depend on flange type (WN, SO, blind); take them from B16.5 or the supplier.</p>
+  </div>
+
+  <div class="tab-panel" id="tab-en">
+    <div class="section-h">EN 1092-1 PN10 and PN16 — drilling (mm)</div>
+    <div class="filter-row"><div><label>Filter DN</label><input type="search" placeholder="e.g. 100" oninput="filterTable('fen', this.value)" /></div></div>
+    <table id="fen" class="filterable"><thead><tr><th>DN</th><th>Pipe OD</th><th>PN</th><th>OD</th><th>PCD</th><th>Bolts</th><th>Bolt</th><th>Hole Ø</th></tr></thead><tbody id="fenBody"></tbody></table>
+    <p style="font-size:12.5px;color:#555;margin-top:10px">PN10 and PN16 drilling are identical up to DN150. Thickness depends on flange type (01 plate, 05 blind, 11 weld-neck); check EN 1092-1 tables. Pipe OD is ISO series (EN 10220 / 10216).</p>
+  </div>
+
+  <div class="tab-panel" id="tab-find">
+    <div class="section-h">Lookup &amp; compare by size</div>
+    <div class="filter-row"><div><label for="fdn">Nominal size</label><select id="fdn" onchange="lookup()"></select></div></div>
+    <div id="findOut"></div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyAnM5WNhE7bZ0pX8eLnLYeR1XM2G6oPAdU",
+    authDomain: "personal-workspace-d39d0.firebaseapp.com",
+    projectId: "personal-workspace-d39d0",
+    appId: "1:452604878835:web:58eca163a927aa6d16fc86"
+  };
+  const auth = getAuth(initializeApp(firebaseConfig));
+  onAuthStateChanged(auth, (user) => {
+    if (!user) window.location.href = "../login.html";
+  });
+</script>
+
+<script>
+
+function showTab(id, btn) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-bar button").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  btn.classList.add("active");
+}
+function filterTable(tableId, q) {
+  q = (q || "").trim().toLowerCase();
+  document.querySelectorAll("#" + tableId + " tbody tr").forEach(tr => {
+    tr.classList.toggle("hidden", q && !tr.textContent.toLowerCase().includes(q));
+  });
+}
+
+
+const F150 = [
+  // NPS DN OD BC t X n bolt hole
+  ["1/2",15,89,60.3,11.2,30.2,4,"1/2\"",15.9],
+  ["3/4",20,98,69.9,12.7,38.1,4,"1/2\"",15.9],
+  ["1",25,108,79.4,14.3,49.2,4,"1/2\"",15.9],
+  ["1-1/4",32,117,88.9,15.9,58.7,4,"1/2\"",15.9],
+  ["1-1/2",40,127,98.4,17.5,65.1,4,"1/2\"",15.9],
+  ["2",50,152,120.7,19.1,77.8,4,"5/8\"",19.1],
+  ["2-1/2",65,178,139.7,22.3,90.5,4,"5/8\"",19.1],
+  ["3",80,191,152.4,23.9,108.0,4,"5/8\"",19.1],
+  ["4",100,229,190.5,23.9,134.9,8,"5/8\"",19.1],
+  ["5",125,254,215.9,23.9,155.6,8,"3/4\"",22.2],
+  ["6",150,279,241.3,25.4,182.6,8,"3/4\"",22.2],
+  ["8",200,343,298.5,28.6,238.1,8,"3/4\"",22.2],
+  ["10",250,406,362.0,30.2,285.8,12,"7/8\"",25.4],
+  ["12",300,483,431.8,31.8,342.9,12,"7/8\"",25.4],
+  ["14",350,533,476.3,35.0,400.1,12,"1\"",28.6],
+  ["16",400,597,539.8,36.6,457.2,16,"1\"",28.6],
+  ["18",450,635,577.9,39.7,514.4,16,"1-1/8\"",31.8],
+  ["20",500,698,635.0,42.9,571.5,20,"1-1/8\"",31.8],
+  ["24",600,813,749.3,47.7,678.0,20,"1-1/4\"",34.9],
+];
+const BS10 = [
+  [15,"D",95,67,13,4,12,14],[20,"D",105,73,14,4,12,14],[25,"D",115,83,14,4,12,14],
+  [32,"D",140,98,16,4,16,18],[40,"D",150,105,16,4,16,18],[50,"D",165,127,18,4,16,18],
+  [65,"D",185,146,18,4,16,18],[80,"D",200,165,20,4,16,18],[100,"D",220,178,22,8,16,18],
+  [125,"D",250,210,22,8,16,18],[150,"D",285,235,24,8,20,22],[200,"D",340,292,26,8,20,22],
+  [15,"E",95,67,13,4,12,14],[25,"E",115,83,16,4,12,14],[40,"E",150,114,16,4,16,18],
+  [50,"E",165,127,18,4,16,18],[80,"E",200,165,20,4,16,18],[100,"E",220,191,24,8,16,18],
+  [150,"E",285,241,26,8,20,22],[200,"E",340,298,28,8,20,22],[250,"E",405,356,30,12,22,24],
+  [300,"E",455,406,32,12,22,24],
+];
+document.getElementById("f150Body").innerHTML = F150.map(r => `<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+document.getElementById("bs10Body").innerHTML = BS10.map(r => `<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+
+const F300 = [
+  ["1/2",15,95.3,66.7,4,"1/2\"",15.9],["3/4",20,117.3,82.6,4,"5/8\"",19.1],["1",25,123.8,88.9,4,"5/8\"",19.1],["1-1/4",32,133.4,98.4,4,"5/8\"",19.1],
+  ["1-1/2",40,155.6,114.3,4,"3/4\"",22.2],["2",50,165.1,127.0,8,"5/8\"",19.1],["2-1/2",65,190.5,149.2,8,"3/4\"",22.2],["3",80,209.6,168.3,8,"3/4\"",22.2],
+  ["4",100,254.0,200.0,8,"3/4\"",22.2],["5",125,279.4,235.0,8,"3/4\"",22.2],["6",150,317.5,269.9,12,"3/4\"",22.2],["8",200,381.0,330.2,12,"7/8\"",25.4],
+  ["10",250,444.5,387.4,16,"1\"",28.6],["12",300,520.7,450.8,16,"1-1/8\"",31.8],["14",350,584.2,514.4,20,"1-1/8\"",31.8],["16",400,647.7,571.5,20,"1-1/4\"",34.9],
+  ["18",450,711.2,628.6,24,"1-1/4\"",34.9],["20",500,774.7,685.8,24,"1-1/4\"",34.9],["24",600,914.4,812.8,24,"1-1/2\"",41.3]];
+// DN, pipe OD, PN10 [OD,PCD,n,bolt], PN16 [OD,PCD,n,bolt]
+const HOLE={M12:14,M16:18,M20:22,M24:26,M27:30,M30:33,M33:36};
+const EN = [
+  [15,21.3,[95,65,4,"M12"],[95,65,4,"M12"]],[20,26.9,[105,75,4,"M12"],[105,75,4,"M12"]],[25,33.7,[115,85,4,"M12"],[115,85,4,"M12"]],
+  [32,42.4,[140,100,4,"M16"],[140,100,4,"M16"]],[40,48.3,[150,110,4,"M16"],[150,110,4,"M16"]],[50,60.3,[165,125,4,"M16"],[165,125,4,"M16"]],
+  [65,76.1,[185,145,8,"M16"],[185,145,8,"M16"]],[80,88.9,[200,160,8,"M16"],[200,160,8,"M16"]],[100,114.3,[220,180,8,"M16"],[220,180,8,"M16"]],
+  [125,139.7,[250,210,8,"M16"],[250,210,8,"M16"]],[150,168.3,[285,240,8,"M20"],[285,240,8,"M20"]],[200,219.1,[340,295,8,"M20"],[340,295,12,"M20"]],
+  [250,273,[395,350,12,"M20"],[405,355,12,"M24"]],[300,323.9,[445,400,12,"M20"],[460,410,12,"M24"]],[350,355.6,[505,460,16,"M20"],[520,470,16,"M24"]],
+  [400,406.4,[565,515,16,"M24"],[580,525,16,"M27"]],[450,457,[615,565,20,"M24"],[640,585,20,"M27"]],[500,508,[670,620,20,"M24"],[715,650,20,"M30"]],
+  [600,610,[780,725,20,"M27"],[840,770,20,"M33"]]];
+document.getElementById("f300Body").innerHTML = F300.map(r => `<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+document.getElementById("fenBody").innerHTML = EN.flatMap(r => [[r[0],r[1],"PN10",...r[2],HOLE[r[2][3]]],[r[0],r[1],"PN16",...r[3],HOLE[r[3][3]]]]).map(r => `<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+const dnSel=document.getElementById("fdn"); dnSel.innerHTML=EN.map(r=>{const a=F150.find(x=>x[1]===r[0]);return `<option value="${r[0]}"${r[0]===100?" selected":""}>DN ${r[0]}${a?" / NPS "+a[0]:""}</option>`;}).join("");
+function lookup(){
+  const dn=+dnSel.value, e=EN.find(r=>r[0]===dn), a=F150.find(r=>r[1]===dn), b=F300.find(r=>r[1]===dn);
+  const rows=[];
+  if(a) rows.push(["ASME B16.5 Class 150",a[2],a[3],a[6],a[7],a[8]]);
+  if(b) rows.push(["ASME B16.5 Class 300",b[2],b[3],b[4],b[5],b[6]]);
+  if(e){ rows.push(["EN 1092-1 PN10",...e[2],HOLE[e[2][3]]]); rows.push(["EN 1092-1 PN16",...e[3],HOLE[e[3][3]]]); }
+  const near=(x,y)=>Math.abs(x[2]-y[2])<=2&&x[3]===y[3];
+  let notes=[]; for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++) if(near(rows[i],rows[j])) notes.push(`${rows[i][0]} and ${rows[j][0]} have the same PCD and bolt count: bolt-hole compatible (check bolt size, face type and pressure rating).`);
+  if(!notes.length) notes.push("No two drillings match at this size: ASME and EN flanges cannot be bolted together without an adapter or dual-drilled flange.");
+  document.getElementById("findOut").innerHTML=`<table><thead><tr><th>Standard</th><th>OD</th><th>PCD</th><th>Bolts</th><th>Bolt</th><th>Hole Ø</th></tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`+
+    `<p style="font-size:12.5px;color:#555;margin-top:10px">Pipe OD: ISO ${e?e[1]:"–"} mm${a?`, ASME NPS ${a[0]}`:""}. ${notes.join(" ")}</p>`;
+}
+lookup();
+
+</script>
+<script src="../diagrams/sketches.js"></script>
+<script src="../tool-kit.js"></script>
+</body>
+</html>

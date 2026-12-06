@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Standard Sieve Sizes</title>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+  <link rel="stylesheet" href="../Notes-styles.css" />
+  <style>
+    .main-container { max-width: 1400px; }
+    .page-note {
+      font-size: 12.5px; color: var(--text-dim); margin: 0 0 16px;
+      padding: 10px 14px; background: var(--panel2); border-left: 4px solid #888;
+      border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+    }
+    .filter-row {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 14px;
+    }
+    .filter-row label {
+      display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 4px;
+    }
+    .filter-row input, .filter-row select {
+      padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-xs);
+      font-family: var(--font); font-size: 13px; min-width: 140px; background: #fff;
+    }
+    .filter-row input:focus, .filter-row select:focus {
+      outline: none; border-color: #888; box-shadow: 0 0 0 2px rgba(0,0,0,0.08);
+    }
+    .section-h {
+      font-size: 12px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 1.2px;
+      margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #e0e0e0;
+    }
+    .section-h:first-child { margin-top: 0; }
+    .formula-list { font-size: 13.5px; line-height: 1.75; color: #444; padding-left: 18px; }
+    .formula-list li { margin-bottom: 6px; }
+    .formula-list code {
+      font-family: var(--font-mono); background: #f2f2f2; padding: 1px 6px;
+      border-radius: 3px; font-size: 12.5px;
+    }
+    table.filterable tbody tr.hidden { display: none; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<nav class="top-navbar">
+  <div class="navbar-left">Sieve Sizes</div>
+  <div class="navbar-right">
+    <button onclick='location.href = "../secret.html"'>Home</button>
+  </div>
+</nav>
+<div class="main-container">
+<div class="tk-tabs" data-group="ref"><button class="active" data-pane="calc">Reference</button><button data-pane="docs">Terminology &amp; Formulae</button></div><div class="tk-pane active" data-group="ref" data-pane="calc">
+  <p class="page-note">Reference tables from Mini-Tech Pocket Book (Vikas Y. Tawade). Theoretical values — verify against current standards / catalogs for critical work.</p>
+
+  <div class="section-h">Standard Sieve / Mesh Sizes</div>
+  <div class="filter-row"><div><label>Filter</label><input type="search" placeholder="e.g. 200 or 75" oninput="filterTable('sieveTable', this.value)" /></div></div>
+  <table id="sieveTable" class="filterable">
+    <thead><tr><th>ASTM E11 No.</th><th>Tyler mesh</th><th>Opening (mm)</th><th>Opening (µm)</th><th>Opening (inch)</th></tr></thead>
+    <tbody id="sieveBody"></tbody>
+  </table>
+
+</div><div class="tk-pane" data-group="ref" data-pane="docs"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>Mesh number</b>: The number of wire openings per linear inch of the screen. A higher mesh means a smaller opening.</div><div style="margin:0 0 9px"><b>Aperture</b>: The clear opening between wires, in mm or µm. It is the size that actually decides what passes.</div><div style="margin:0 0 9px"><b>Particle size distribution</b>: The share of a powder by weight passing each sieve, usually reported as D10, D50 and D90.</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>Mesh (M)</b></td><td>Number of openings per linear inch</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>ASTM E11 No.</b></td><td>US standard sieve designation</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>Tyler mesh</b></td><td>Tyler equivalent designation</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>w</b></td><td>Aperture (opening) width</td><td style="white-space:nowrap">mm / µm</td></tr><tr><td style="white-space:nowrap"><b>d<sub>w</sub></b></td><td>Wire diameter</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>Open area</b></td><td>Fraction of the cloth area that is open</td><td style="white-space:nowrap">%</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">Relations</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>w = 25.4 / M − d<sub>w</sub></code> (mm)</li><li style="margin-bottom:6px"><code>Open area = [w / (w + d<sub>w</sub>)]² × 100 %</code></li><li style="margin-bottom:6px"><code>µm = mm × 1000</code>; <code>inch = mm / 25.4</code></li><li style="margin-bottom:6px">ASTM E11 / ISO 565 apertures follow the ⁴√2 (≈ 1.189) series: each sieve opening ≈ 1.19 × the next finer one; Tyler uses √2 steps for its main series</li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">Sieve size ≠ particle size distribution mean: report d<sub>10</sub>, d<sub>50</sub>, d<sub>90</sub> from the cumulative passing curve.</div></div></div></div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyAnM5WNhE7bZ0pX8eLnLYeR1XM2G6oPAdU",
+    authDomain: "personal-workspace-d39d0.firebaseapp.com",
+    projectId: "personal-workspace-d39d0",
+    appId: "1:452604878835:web:58eca163a927aa6d16fc86"
+  };
+  const auth = getAuth(initializeApp(firebaseConfig));
+  onAuthStateChanged(auth, (user) => {
+    if (!user) window.location.href = "../login.html";
+  });
+</script>
+
+<script>
+
+function showTab(id, btn) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-bar button").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  btn.classList.add("active");
+}
+function filterTable(tableId, q) {
+  q = (q || "").trim().toLowerCase();
+  document.querySelectorAll("#" + tableId + " tbody tr").forEach(tr => {
+    tr.classList.toggle("hidden", q && !tr.textContent.toLowerCase().includes(q));
+  });
+}
+
+
+const SIEVE = [
+  ["3-1/2","3-1/2",5.60,5600,0.223],["4","4",4.75,4750,0.187],["5","5",4.00,4000,0.157],
+  ["6","6",3.35,3350,0.132],["7","7",2.80,2800,0.110],["8","8",2.36,2360,0.0937],
+  ["10","9",2.00,2000,0.0787],["12","10",1.70,1700,0.0661],["14","12",1.40,1400,0.0555],
+  ["16","14",1.18,1180,0.0469],["18","16",1.00,1000,0.0394],["20","20",0.850,850,0.0331],
+  ["25","24",0.710,710,0.0278],["30","28",0.600,600,0.0234],["35","32",0.500,500,0.0197],
+  ["40","35",0.425,425,0.0165],["45","42",0.355,355,0.0139],["50","48",0.300,300,0.0117],
+  ["60","60",0.250,250,0.0098],["70","65",0.212,212,0.0083],["80","80",0.180,180,0.0070],
+  ["100","100",0.150,150,0.0059],["120","115",0.125,125,0.0049],["140","150",0.106,106,0.0041],
+  ["170","170",0.090,90,0.0035],["200","200",0.075,75,0.0029],["230","250",0.063,63,0.0025],
+  ["270","270",0.053,53,0.0021],["325","325",0.045,45,0.0017],["400","400",0.038,38,0.0015],
+];
+document.getElementById("sieveBody").innerHTML = SIEVE.map(r => `<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+
+</script>
+<script src="../tool-kit.js"></script>
+</body>
+</html>

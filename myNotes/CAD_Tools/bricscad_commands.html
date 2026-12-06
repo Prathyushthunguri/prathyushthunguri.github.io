@@ -6,64 +6,27 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
 <title>CAD Command Reference</title>
+<link rel="stylesheet" href="../Notes-styles.css" />
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --bg:#f4f4f4; --panel:#ffffff; --panel2:#f9f9f9; --border:#cccccc;
-  --accent:#cc0000; --accent2:#b85c00; --accent3:#1a6496;
-  --text:#333333; --text-dim:#666666;
-  --green:#2d6a2d; --green-bg:#eaf4ea; --red:#cc0000; --red-bg:#fdecea; --warn-bg:#fff8f2;
-  --font-body:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
-  --font-mono:'Courier New',Courier,monospace;
-  --brics:#1a5fa8;
-}
-body { background:var(--bg); color:var(--text); font-family:var(--font-body); min-height:100vh; }
 
-.top-navbar {
-  position:fixed; top:0; width:100%; background:#222; color:#fff;
-  display:flex; justify-content:space-between; align-items:center;
-  padding:12px 20px; z-index:1000; box-shadow:0 2px 6px rgba(0,0,0,0.3);
+  /* Step 3 chrome alignment */
+  .btn-primary { background: #222; color: #fff; }
+  .btn-primary:hover { background: #444; }
+  .card-title { border-bottom-color: #222; color: #222; }
+:root {
+  --accent:#222222; --accent2:#b85c00; --accent3:#555555;
+  --font-body:var(--font);
+  --brics:#222222;
 }
-.navbar-left { font-size:18px; font-weight:bold; display:flex; align-items:center; gap:10px; }
 .navbar-left .bc-badge {
-  background:#1a5fa8; color:#fff; font-size:11px; font-weight:700;
+  background:#222222; color:#fff; font-size:11px; font-weight:700;
   padding:3px 8px; border-radius:3px; letter-spacing:1px;
 }
-.navbar-right button {
-  background:#444; color:#fff; border:none; padding:7px 14px;
-  cursor:pointer; font-size:13px; border-radius:3px;
-}
-.navbar-right button:hover { background:#1a5fa8; }
+.navbar-right button:hover { background:#666; }
+.container { max-width:1280px; }
 
-.container {
-  max-width:1280px; margin:72px auto 40px; padding:20px;
-  background:#fff; box-shadow:0 4px 12px rgba(0,0,0,0.1); border-radius:12px;
-}
-@media(max-width:768px){.container{margin:80px 10px 20px;padding:15px;}}
-
-.tabs { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:20px; border-bottom:2px solid #ccc; padding:0; }
-.tab-btn {
-  background:#eee; color:#444; border:1px solid #ccc; border-bottom:none;
-  padding:8px 14px; cursor:pointer; font-size:13px; border-radius:6px 6px 0 0;
-  font-family:var(--font-body); transition:background .2s;
-}
-.tab-btn:hover:not(.active){background:#ddd;color:#222;}
-.tab-btn.active{background:#fff;color:#222;font-weight:bold;border-bottom:2px solid #fff;margin-bottom:-2px;}
-
-.tab-panel{display:none;}
-.tab-panel.active{display:block;animation:fadeIn .25s ease;}
+.tab-panel.active{animation:fadeIn .25s ease;}
 @keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
-
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
-.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
-@media(max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr;}}
-
-.card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:20px;box-shadow:0 2px 6px rgba(0,0,0,0.06);}
-.card-title{
-  font-size:13px;font-weight:bold;color:#222;margin-bottom:16px;padding-bottom:10px;
-  border-bottom:2px solid var(--accent);display:flex;align-items:center;gap:8px;
-  text-transform:uppercase;letter-spacing:.5px;
-}
 
 .section-label{
   font-size:12px;font-weight:bold;color:#444;text-transform:uppercase;letter-spacing:1px;
@@ -71,15 +34,8 @@ body { background:var(--bg); color:var(--text); font-family:var(--font-body); mi
   border-bottom:1px solid #ddd;padding-bottom:6px;
 }
 
-/* Search */
-.search-bar { display:flex; gap:10px; margin-bottom:16px; }
-.search-bar input {
-  flex:1; padding:10px 14px; border:1px solid #ccc; border-radius:4px;
-  font-size:14px; font-family:var(--font-body); outline:none;
-}
-.search-bar input:focus { border-color:var(--brics); box-shadow:0 0 0 2px rgba(26,95,168,0.1); }
+.search-bar input:focus { border-color:#888; box-shadow:0 0 0 2px rgba(0,0,0,0.08); }
 
-/* Filter bar */
 .filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
 .filter-btn{
   padding:5px 14px;font-size:12px;font-weight:600;border-radius:20px;
@@ -89,7 +45,6 @@ body { background:var(--bg); color:var(--text); font-family:var(--font-body); mi
 .filter-btn:hover{border-color:#999;}
 .filter-btn.active-f{background:#222;color:#fff;border-color:#222;}
 
-/* Command cards grid */
 .cmd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}
 .cmd-card{
   background:#fafafa;border:1px solid var(--border);border-radius:6px;
@@ -97,7 +52,7 @@ body { background:var(--bg); color:var(--text); font-family:var(--font-body); mi
   box-shadow:0 1px 4px rgba(0,0,0,0.06);
 }
 .cmd-card:hover{border-color:#999;transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.12);}
-.cmd-card.selected{border-color:var(--brics);background:#f0f6ff;border-left:4px solid var(--brics);}
+.cmd-card.selected{border-color:var(--brics);background:#f5f5f5;border-left:4px solid var(--brics);}
 .cmd-card .cc-cmd{
   font-family:var(--font-mono);font-size:15px;font-weight:700;color:var(--brics);
   margin-bottom:4px;letter-spacing:.5px;
@@ -114,8 +69,7 @@ body { background:var(--bg); color:var(--text); font-family:var(--font-body); mi
 }
 .cmd-card.selected .cc-check{display:grid;}
 
-/* Category colors */
-.cat-draw{background:#e8f4fd;color:#1a6496;border-color:#b8d8ee;}
+.cat-draw{background:#f5f5f5;color:#1a6496;border-color:#b8d8ee;}
 .cat-modify{background:#fdecea;color:#9b2c2c;border-color:#f0b8b8;}
 .cat-dim{background:#fefce8;color:#7a6000;border-color:#ddd09a;}
 .cat-layer{background:var(--green-bg);color:var(--green);border-color:#b0d4b0;}
@@ -124,14 +78,12 @@ body { background:var(--bg); color:var(--text); font-family:var(--font-body); mi
 .cat-3d{background:#fff8f2;color:#7a3500;border-color:#f0c8a0;}
 .cat-inquiry{background:#f0fff4;color:#1a4d2e;border-color:#a0d4b4;}
 .cat-settings{background:#f5f5f5;color:#555;border-color:#bbb;}
-.cat-lisp{background:#1a5fa8;color:#fff;border-color:#1a5fa8;}
+.cat-lisp{background:#222222;color:#fff;border-color:#222222;}
 
-/* Detail panel */
 #cmdDetail{margin-top:20px;display:none;}
 .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
 @media(max-width:900px){.detail-grid{grid-template-columns:1fr;}}
 
-/* Prompt sequence */
 .prompt-seq{margin-top:14px;}
 .prompt-step{
   display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;
@@ -152,16 +104,14 @@ body { background:var(--bg); color:var(--text); font-family:var(--font-body); mi
 }
 .step-tip{font-size:11px;color:var(--text-dim);margin-top:4px;font-style:italic;}
 
-/* Option pills */
 .option-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
 .opt-pill{
   padding:3px 10px;border-radius:3px;font-size:11px;font-weight:700;
-  background:#e8f4fd;color:#1a6496;border:1px solid #b8d8ee;
+  background:#f5f5f5;color:#444;border:1px solid #ccc;
   font-family:var(--font-mono);cursor:default;
 }
 .opt-pill.key{background:#222;color:#fff;border-color:#222;}
 
-/* Sysvar table */
 .sysvar-table{border-collapse:collapse;width:100%;font-size:13px;margin-top:10px;}
 .sysvar-table th{background:#f2f2f2;font-weight:bold;color:var(--accent);padding:7px 10px;border:1px solid #ccc;text-align:left;}
 .sysvar-table td{border:1px solid #ccc;padding:6px 10px;}
@@ -169,7 +119,6 @@ body { background:var(--bg); color:var(--text); font-family:var(--font-body); mi
 .sysvar-table .sv-name{font-family:var(--font-mono);color:var(--brics);font-weight:700;}
 .sysvar-table .sv-val{font-family:var(--font-mono);color:var(--accent2);}
 
-/* Quick ref table */
 .qref-table{border-collapse:collapse;width:100%;font-size:13px;}
 .qref-table th{background:#222;color:#fff;padding:8px 12px;border:1px solid #444;text-align:left;font-size:12px;}
 .qref-table td{border:1px solid #ddd;padding:7px 12px;}
@@ -177,7 +126,6 @@ body { background:var(--bg); color:var(--text); font-family:var(--font-body); mi
 .qref-table .cmd-mono{font-family:var(--font-mono);color:var(--brics);font-weight:700;font-size:14px;}
 .qref-table .alias-mono{font-family:var(--font-mono);color:var(--accent2);font-size:12px;}
 
-/* Workflow steps (tutorial tab) */
 .wf-step{
   padding:16px 18px;border-radius:6px;border:1px solid var(--border);
   background:#fafafa;margin-bottom:12px;border-left:4px solid var(--brics);
@@ -190,24 +138,21 @@ body { background:var(--bg); color:var(--text); font-family:var(--font-body); mi
   padding:2px 10px;font-family:var(--font-mono);font-size:13px;margin:2px 0;
 }
 
-/* Formula / tip box */
 .tip-box{
   background:#f2f2f2;border:1px solid #ddd;border-left:4px solid var(--brics);
   border-radius:0 4px 4px 0;padding:10px 14px;font-size:13px;
   color:var(--brics);margin-bottom:12px;font-family:var(--font-mono);line-height:1.8;
 }
 
-.field{margin-bottom:14px;}
-.field label{display:block;margin-bottom:5px;font-size:12px;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:.5px;}
+.field label{color:var(--text-dim);text-transform:uppercase;letter-spacing:.5px;}
 .field select,.field input{
-  width:100%;background:#fff;border:1px solid #ccc;color:var(--text);
-  font-family:var(--font-mono);font-size:14px;padding:8px 10px;border-radius:4px;outline:none;
+  width:100%;font-family:var(--font-mono);font-size:14px;padding:8px 10px;
 }
 .field select:focus,.field input:focus{border-color:var(--brics);}
 
-.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 22px;font-family:var(--font-body);font-size:13px;font-weight:600;border:none;cursor:pointer;border-radius:4px;transition:all .2s;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 22px;font-size:13px;font-weight:600;}
 .btn-primary{background:var(--brics);color:#fff;}
-.btn-primary:hover{background:#155090;}
+.btn-primary:hover{background:#444;}
 .btn-secondary{background:#eee;color:#444;border:1px solid #ccc;}
 .btn-secondary:hover{background:#ddd;}
 
@@ -236,8 +181,9 @@ body { background:var(--bg); color:var(--text); font-family:var(--font-body); mi
     <button class="tab-btn" onclick="switchTab('quickref')">② Quick Reference</button>
     <button class="tab-btn" onclick="switchTab('workflows')">③ Workflows</button>
     <button class="tab-btn" onclick="switchTab('sysvars')">④ System Variables</button>
-    <button class="tab-btn" onclick="switchTab('shortcuts')">⑤ Shortcuts & Aliases</button>
-    <button class="tab-btn" onclick="switchTab('tips')">⑥ Tips & Best Practices</button>
+    <button class="tab-btn" onclick="switchTab('dimvars')">⑤ Dim Variables</button>
+    <button class="tab-btn" onclick="switchTab('shortcuts')">⑥ Shortcuts & Aliases</button>
+    <button class="tab-btn" onclick="switchTab('tips')">⑦ Tips & Best Practices</button>
   </div>
 
   <!-- ══════════════════════════════════════════════════════
@@ -330,7 +276,34 @@ body { background:var(--bg); color:var(--text); font-family:var(--font-body); mi
   </div>
 
   <!-- ══════════════════════════════════════════════════════
-       TAB 5 — SHORTCUTS & ALIASES
+       TAB 5 — DIM VARIABLES (pocket-book defaults)
+  ════════════════════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-dimvars">
+    <div class="section-label">AutoCAD / BricsCAD Dimension Variables — Pocket-Book Defaults</div>
+    <div class="tip-box">Type the variable name at the command prompt, or use DIMSTYLE → Modify. Values scale with <strong>DIMSCALE</strong> for plot size.</div>
+    <div class="search-bar">
+      <input type="text" id="dimvarSearch" placeholder="🔍  Filter dim variables…" oninput="filterDimvars()">
+    </div>
+    <div style="overflow-x:auto;margin-top:4px;">
+      <table class="sysvar-table" id="dimvarTable">
+        <thead>
+          <tr><th>Variable</th><th>Typical value</th><th>Meaning</th></tr>
+        </thead>
+        <tbody id="dimvarBody"></tbody>
+      </table>
+    </div>
+    <div class="section-label" style="margin-top:24px;">Tolerance &amp; Display Notes</div>
+    <ul style="font-size:13.5px;line-height:1.8;color:#444;padding-left:20px;">
+      <li><code>DIMTOL = ON</code>, <code>DIMTP / DIMTM</code> — plus/minus tolerances</li>
+      <li><code>DIMLIM = ON</code> — limit dimensions (upper/lower)</li>
+      <li><code>DIMTAD = ON</code> — text above dimension line</li>
+      <li><code>DIMALT = ON</code>, <code>DIMALTF = 25.4</code> — alternate units (inch ↔ mm)</li>
+      <li><code>DIMCEN</code> — centre mark size (negative = centre lines)</li>
+    </ul>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       TAB 6 — SHORTCUTS & ALIASES
   ════════════════════════════════════════════════════════ -->
   <div class="tab-panel" id="tab-shortcuts">
     <div class="grid-2" style="margin-bottom:24px;">
@@ -418,7 +391,7 @@ body { background:var(--bg); color:var(--text); font-family:var(--font-body); mi
   </div>
 
   <!-- ══════════════════════════════════════════════════════
-       TAB 6 — TIPS & BEST PRACTICES
+       TAB 7 — TIPS & BEST PRACTICES
   ════════════════════════════════════════════════════════ -->
   <div class="tab-panel" id="tab-tips">
     <div class="grid-2">
@@ -1885,6 +1858,42 @@ function switchTab(id) {
   document.getElementById('tab-'+id).classList.add('active');
 }
 
+const DIMVARS = [
+  ["DIMSCALE","As per drawing scale","Overall dimension scale factor"],
+  ["DIMEXE","2","Extension line beyond dim line"],
+  ["DIMEXO","2","Extension line offset from origin"],
+  ["DIMTXT","2.5","Dimension text height"],
+  ["DIMASZ","2.5","Arrow size"],
+  ["DIMDLI","10","Dimension line spacing (baseline)"],
+  ["DIMGAP","1","Gap between text and dim line"],
+  ["DIMLFAC","1","Linear scale factor"],
+  ["DIMZIN","8","Suppress leading/trailing zeros"],
+  ["DIMTOL","ON / OFF","Toggle tolerance display"],
+  ["DIMTP","0.1","Plus tolerance"],
+  ["DIMTM","0.1","Minus tolerance"],
+  ["DIMLIM","OFF","Limits format vs ±"],
+  ["DIMTAD","ON","Text above dimension line"],
+  ["DIMTIH","OFF","Text inside horizontal"],
+  ["DIMTOH","OFF","Text outside horizontal"],
+  ["DIMALT","OFF","Alternate units"],
+  ["DIMALTF","25.4","Alternate scale (in→mm)"],
+  ["DIMALTD","2","Alternate decimal places"],
+  ["DIMPOST","MM","Primary unit suffix"],
+  ["DIMAPOST","INCH","Alternate unit suffix"],
+  ["DIMCEN","2 or −2","Centre mark / centre line"],
+];
+function renderDimvars(filter="") {
+  const q = filter.toLowerCase();
+  document.getElementById("dimvarBody").innerHTML = DIMVARS
+    .filter(r => !q || r.join(" ").toLowerCase().includes(q))
+    .map(r => `<tr><td class="sv-name">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`)
+    .join("");
+}
+function filterDimvars() {
+  renderDimvars(document.getElementById("dimvarSearch").value);
+}
+renderDimvars();
+
 // ── TAB 1: COMMAND LIBRARY ──
 const catColors = {draw:'cat-draw',modify:'cat-modify',dim:'cat-dim',layer:'cat-layer',block:'cat-block',view:'cat-view','3d':'cat-3d',inquiry:'cat-inquiry',settings:'cat-settings',lisp:'cat-lisp'};
 let activeLibCat = 'all';
@@ -1985,7 +1994,7 @@ function selectCmd(id) {
         </ul>
         <div class="card-title" style="font-size:12px;margin-top:16px;border-color:var(--accent3);">🔗 Related Commands</div>
         <div class="option-row">
-          ${c.related.map(r => `<span class="opt-pill" style="cursor:pointer;background:#e8f4fd;color:#1a5fa8;border-color:#b8d8ee;" onclick="findAndSelect('${r}')">${r}</span>`).join('')}
+          ${c.related.map(r => `<span class="opt-pill" style="cursor:pointer;background:#f5f5f5;color:#222222;border-color:#b8d8ee;" onclick="findAndSelect('${r}')">${r}</span>`).join('')}
         </div>
       </div>
     </div>
@@ -2125,7 +2134,7 @@ function renderTips() {
   `).join('');
 
   document.getElementById('mistakesContent').innerHTML = mistakes.map(m => `
-    <div style="margin-bottom:12px;padding:10px 14px;border-radius:4px;border-left:3px solid var(--accent);background:#fff5f5;">
+    <div style="margin-bottom:12px;padding:10px 14px;border-radius:4px;border-left:3px solid var(--accent);background:#f5f5f5;">
       <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:4px;">✗ ${m.title}</div>
       <div style="font-size:12px;color:var(--text-dim);line-height:1.7;">${m.fix}</div>
     </div>

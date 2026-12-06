@@ -1191,3 +1191,165 @@ body {
 body.lightbox-open {
     overflow: hidden;
 }
+
+/* ═══ Android app look ═══
+   Applies only inside the "My Engineering Guide" app: assets/js/app-shell.js
+   adds class "in-app" to <html> there. Browsers never see these rules. */
+html.in-app {
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+}
+
+.in-app body {
+    display: block;
+    font-family: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #f4f5f7;
+}
+
+/* Top app bar */
+.in-app .app-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    background: #1e1e2f;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.in-app .app-bar__title {
+    font-size: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Bottom tabs */
+.in-app .app-tabs {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 64px;
+    z-index: 900;
+    display: flex;
+    background: #1e1e2f;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.in-app .app-tabs a,
+.in-app .app-tabs button {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #aaa;
+    font: inherit;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.in-app .app-tabs i { font-size: 20px; }
+.in-app .app-tabs .is-active { color: #4caf50; }
+.in-app .app-tabs a:active,
+.in-app .app-tabs button:active { background: rgba(255, 255, 255, 0.06); }
+
+/* No text selection on app chrome */
+.in-app .app-bar,
+.in-app .app-tabs,
+.in-app .sidebar,
+.in-app .cta-button {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* The floating menu button is replaced by the More tab */
+.in-app .menu-toggle { display: none !important; }
+
+/* Sidebar becomes a drawer at every screen width */
+.in-app .sidebar {
+    width: min(280px, 86vw);
+    height: 100dvh;
+    top: 0;
+    left: 0;
+    padding-top: 24px;
+    padding-bottom: 80px;
+    transform: translateX(-105%);
+    transition: transform 0.25s ease;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.in-app .sidebar.show { transform: translateX(0); }
+
+.in-app .nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    border: none;
+    background: rgba(15, 18, 28, 0.5);
+}
+
+.in-app .nav-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+}
+
+/* Content sits between the bars */
+.in-app .content {
+    margin-left: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 72px 12px 88px;
+}
+
+/* Home: shorter photo so name and buttons show without scrolling */
+.in-app .content:has(.hero-section) { padding: 56px 0 64px; }
+.in-app .hero-image {
+    height: 28vh;
+    min-height: 170px;
+    max-height: 260px;
+}
+
+/* Native-style cards */
+.in-app .timeline-content,
+.in-app .experience-card,
+.in-app .skills-category,
+.in-app .project-card,
+.in-app .grid-item,
+.in-app .certificate-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    transition: transform 0.12s ease;
+}
+
+.in-app .skills-category { border: none; }
+
+/* Pressed feedback instead of hover */
+.in-app .cta-button:active,
+.in-app .project-card:active,
+.in-app .certificate-card:active,
+.in-app .grid-item:active {
+    transform: scale(0.98);
+}
+
+.in-app .cta-button {
+    min-height: 48px;
+    border-radius: 12px;
+}

@@ -6,104 +6,19 @@
   <title>MOC Hardness & Surface Coating Reference</title>
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+  <link rel="stylesheet" href="../Notes-styles.css" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: sans-serif; background-color: #f4f4f4; }
-
-    .top-navbar {
-      position: fixed; top: 0; width: 100%;
-      background-color: #222; color: #fff;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 20px; z-index: 1000;
-    }
-    .navbar-left { font-size: 20px; font-weight: bold; }
-    .navbar-right button {
-      background: #444; color: white; border: none;
-      padding: 8px 14px; margin-left: 10px; cursor: pointer; font-size: 14px;
-    }
-    .navbar-right button:hover { background-color: #666; }
-
-    .main-container {
-      max-width: 1200px;
-      margin: 80px auto 40px auto;
-      padding: 20px;
-      background-color: #ffffff;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      border-radius: 12px;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #333;
-      transition: all 0.3s ease-in-out;
-    }
-    @media (max-width: 768px) { .main-container { margin: 100px 10px 20px 10px; padding: 15px; } }
-    @media (max-width: 1920px) { .main-container { max-width: 1800px; } }
-
-    .main-container h2 { color: #222; margin-bottom: 12px; }
-    .main-container h3 { margin-top: 24px; margin-bottom: 10px; color: #444; }
-    .main-container ul { padding-left: 30px; }
-    .main-container li { margin-bottom: 5px; }
-
-    .table-container-tab { max-width: 1800px; margin: auto; }
-
-    table {
-      width: 100%; border-collapse: collapse;
-      background-color: white;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-      margin-bottom: 20px; border-radius: 12px; margin-left: -10px;
-    }
-    thead { color: red; }
-    th, td { border: 1px solid #ccc; padding: 5px; vertical-align: top; text-align: left; }
-    th { background-color: #f2f2f2; font-weight: bold; }
-    tr:nth-child(even) { background-color: #fafafa; }
-
-    .container_two {
-      display: flex; justify-content: space-between; padding: 20px;
-      background-color: #ffffff; max-width: 1800px; margin: 20px auto;
-      border: 1px solid #ccc; border-radius: 10px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.1); gap: 20px;
-    }
-    .column-left, .column-right {
-      flex: 1; padding: 20px; background-color: #fff;
-      border: 1px solid #ddd; border-radius: 5px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    }
-    .column-left { margin-right: 10px; }
-    .column-right { margin-left: 10px; }
-
-    .tab-bar {
-      display: flex; flex-wrap: wrap; gap: 4px;
-      margin-bottom: 20px; border-bottom: 2px solid #ccc;
-    }
-    .tab-bar button {
-      background: #eeeeee; color: #444; border: 1px solid #ccc;
-      border-bottom: none; padding: 8px 16px; cursor: pointer;
-      font-size: 13px; border-radius: 6px 6px 0 0;
-      font-family: 'Segoe UI', sans-serif; transition: background 0.2s;
-    }
-    .tab-bar button:hover { background: #dddddd; }
-    .tab-bar button.active { background: #ffffff; color: #222; font-weight: bold; border-bottom: 2px solid #fff; margin-bottom: -2px; }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    .note-box {
-      background: #f9f9f9; border-left: 4px solid #aaa;
-      padding: 12px 16px; border-radius: 0 4px 4px 0;
-      margin: 10px 0; font-size: 13px; color: #333;
-    }
-    .warn-box {
-      background: #fff8f2; border-left: 4px solid #b85c00;
-      padding: 12px 16px; border-radius: 0 4px 4px 0;
-      margin: 10px 0; font-size: 13px; color: #333;
-    }
-    .warn-box strong { color: #b85c00; }
-
+    .main-container { max-width: 1800px; }
+    th, td { padding: 5px; }
+    .warn-box strong { color: var(--warn); }
     .badge {
       display: inline-block; padding: 1px 7px; border-radius: 3px;
       font-size: 11px; font-weight: bold; white-space: nowrap; border: 1px solid #ccc;
     }
-    .bg { background: #eaf4ea; color: #2d6a2d; border-color: #b0d4b0; }
+    .bg { background: var(--green-bg); color: var(--green); border-color: #b0d4b0; }
     .bw { background: #fefce8; color: #7a6000; border-color: #ddd09a; }
-    .bb { background: #fdecea; color: #9b2c2c; border-color: #f0b8b8; }
-    .bn { background: #f0f0f0; color: #444;    border-color: #ccc; }
+    .bb { background: var(--danger-bg); color: #9b2c2c; border-color: #f0b8b8; }
+    .bn { background: #f0f0f0; color: #444; border-color: #ccc; }
   </style>
 </head>
 <body>
@@ -124,7 +39,7 @@
   <ul>
     <li>Maps each MOC to its base hardness, weld overlay hardness and applicable surface coatings</li>
     <li>Covers 15 MOCs and 12 coating / plating technologies with hardness and abrasion uplift ratings</li>
-    <li>Hardness scales: HB = Brinell &nbsp;|&nbsp; HRC = Rockwell C &nbsp;|&nbsp; HV = Vickers &nbsp;|&nbsp; Approx: 60 HRC ≈ 746 HV ≈ 697 HB</li>
+    <li>Hardness scales: HB = Brinell &nbsp;|&nbsp; HRC = Rockwell C &nbsp;|&nbsp; HV = Vickers &nbsp;|&nbsp; Approx: 60 HRC ≈ 697 HV ≈ 654 HB (ASTM E140)</li>
   </ul>
 
   <br>
@@ -196,14 +111,16 @@
           <tr><th>HRC</th><th>HB (approx)</th><th>HV (approx)</th><th>Typical Material / Context</th></tr>
         </thead>
         <tbody>
-          <tr><td>20 HRC</td><td>226 HB</td><td>240 HV</td><td>Annealed Alloy Steel</td></tr>
-          <tr><td>30 HRC</td><td>286 HB</td><td>302 HV</td><td>Carbon Steel (normalised)</td></tr>
-          <tr><td>40 HRC</td><td>371 HB</td><td>392 HV</td><td>Low Alloy Steel (Q&T)</td></tr>
-          <tr><td>50 HRC</td><td>481 HB</td><td>513 HV</td><td>Hardox 400 / Tool Steel</td></tr>
-          <tr><td>55 HRC</td><td>560 HB</td><td>595 HV</td><td>Hardox 500 / Hard Chrome</td></tr>
-          <tr><td>60 HRC</td><td>697 HB</td><td>746 HV</td><td>LH 108 Overlay / High-Cr Iron</td></tr>
-          <tr><td>65 HRC</td><td>832 HB</td><td>900 HV</td><td>HVOF WC-Co / Ni-Hard</td></tr>
-          <tr><td>68–72 HRC</td><td>&gt;900 HB</td><td>~1000 HV</td><td>HVOF / TiN / Ceramic coatings</td></tr>
+          <tr><td>HRB 80</td><td>~150 HB</td><td>~150 HV</td><td>Carbon Steel (normalised)</td></tr>
+          <tr><td>20 HRC</td><td>226 HB</td><td>238 HV</td><td>Annealed Alloy Steel</td></tr>
+          <tr><td>30 HRC</td><td>286 HB</td><td>302 HV</td><td>Alloy Steel (Q&amp;T, e.g. EN19)</td></tr>
+          <tr><td>40–44 HRC</td><td>371–409 HB</td><td>392–434 HV</td><td>Hardox 400 (370–430 HB)</td></tr>
+          <tr><td>50 HRC</td><td>481 HB</td><td>513 HV</td><td>Hardox 500 (470–530 HB)</td></tr>
+          <tr><td>55 HRC</td><td>560 HB</td><td>595 HV</td><td>Hardox 600 / Tool Steel</td></tr>
+          <tr><td>60 HRC</td><td>654 HB</td><td>697 HV</td><td>Hard-facing overlay / High-Cr Iron</td></tr>
+          <tr><td>65 HRC</td><td>739 HB</td><td>832 HV</td><td>Ni-Hard / High-Cr White Iron</td></tr>
+          <tr><td>≈ 68–70 HRC</td><td>—</td><td>850–1000 HV</td><td>Hard Chrome plating</td></tr>
+          <tr><td>&gt; 70 HRC (use HV)</td><td>—</td><td>1100–2000+ HV</td><td>HVOF WC-Co, TiN, Ceramic coatings</td></tr>
         </tbody>
       </table>
     </div>
@@ -221,7 +138,7 @@
     <div class="note-box">Avoid hex-chrome plating. Use HVOF WC-CoCr or EN+P. TiN PVD is ideal for precision components. Check galvanic compatibility of coating in service environment.</div>
 
     <h3>Duplex / Super Duplex</h3>
-    <div class="note-box">High base hardness reduces need for coating. When required, HVOF is the preferred method. Avoid processes requiring temperatures above 280°C to prevent phase transformation.</div>
+    <div class="note-box">High base hardness reduces need for coating. When required, HVOF is the preferred method. Keep service below ~280–300 °C (475 °C embrittlement). For thermal spray or welding, control heat input and avoid long holds at 600–1000 °C, where sigma phase forms.</div>
 
     <h3>Nickel Alloys (Hastelloy / Inconel)</h3>
     <div class="note-box">HVOF WC-CoCr is the preferred system. EN+P acceptable for mild service. Avoid hard chrome — galvanic and adhesion issues reported.</div>
@@ -230,7 +147,7 @@
     <div class="warn-box"><strong>Always use LH 108 or equivalent hard-facing electrodes at welded interfaces.</strong> HVOF or ceramic spray on bore surface gives outstanding slurry resistance. Rubber lining suitable only for fine particle (&lt;3 mm) abrasive slurry.</div>
 
     <h3>High Chrome Iron / Ni-Hard</h3>
-    <div class="note-box">Self-sufficient for abrasion. Coatings generally not applied. Localised repairs using Stoody 102 or EFe-Cr4 overlay electrodes. Inspect for sub-surface cracking before overlay.</div>
+    <div class="note-box">Self-sufficient for abrasion. Coatings generally not applied. Localised repairs using Stoody 102 or an AWS A5.13 EFeCr-A class overlay electrode (check the exact class on the datasheet). Inspect for sub-surface cracking before overlay.</div>
 
     <h3>Applicable Standards</h3>
     <div class="note-box">
@@ -298,8 +215,8 @@
 </script>
 <script>
 const hardnessData = [
-  ["Carbon Steel (A216 WCB)","120–180 HB","N/A","~200 HB","Hard Chrome Plating, HVOF WC-Co, Flame Spray, Hard-facing (LH108 overlay)","58–72 HRC (HC) / 1200–1400 HV (HVOF)","High","Most versatile base — accepts hard chrome, HVOF, EN, flame spray, hard-facing overlay."],
-  ["Low Alloy Steel (WC6/WC9)","150–220 HB","N/A","~250 HB","Hard Chrome, HVOF WC-Co, Electroless Nickel (EN), Thermal Spray","58–72 HRC (HC) / 45–50 HRC (EN+P)","High","Excellent base for coatings. Pre-heat required before hard-facing overlay."],
+  ["Carbon Steel (A216 WCB)","120–180 HB","N/A","~200 HB","Hard Chrome Plating, HVOF WC-Co, Flame Spray, Hard-facing (LH108 overlay)","65–70 HRC (HC) / 1200–1400 HV (HVOF)","High","Most versatile base — accepts hard chrome, HVOF, EN, flame spray, hard-facing overlay."],
+  ["Low Alloy Steel (WC6/WC9)","150–220 HB","N/A","~250 HB","Hard Chrome, HVOF WC-Co, Electroless Nickel (EN), Thermal Spray","65–70 HRC (HC) / 45–50 HRC (EN+P)","High","Excellent base for coatings. Pre-heat required before hard-facing overlay."],
   ["SS 304 / 304L","150–190 HB","~170 HB","~190 HB","Electroless Nickel (EN), TiN PVD, HVOF WC-Co","45–50 HRC (EN+P) / 2300 HV (TiN)","Moderate – High","Hard chrome adhesion marginal on SS; prefer EN or PVD."],
   ["SS 316 / 316L","150–190 HB","~170 HB","~190 HB","Electroless Nickel (EN), TiN PVD, HVOF WC-Co, Stellite Overlay","45–50 HRC (EN) / 58–62 HRC (Stellite 6)","Moderate – High","EN+PTFE composite for low friction abrasion. Stellite overlay adds wear + corrosion protection."],
   ["SS 317L","150–190 HB","~170 HB","~190 HB","Electroless Nickel (EN), HVOF WC-Co","45–50 HRC (EN) / 1200 HV (HVOF)","Moderate – High","Similar to 316L. Coating choices same as 316."],
@@ -316,7 +233,7 @@ const hardnessData = [
 ];
 
 const coatingData = [
-  ["Hard Chrome Plating (EHC)","58–72 HRC (800–900 HV)","Excellent","Poor – Moderate","CS, Low Alloy, some SS","Environmental (hex Cr); 0.025–0.5 mm thick","Pumps, hydraulic rods, valve stems"],
+  ["Hard Chrome Plating (EHC)","≈ 65–70 HRC (850–1000 HV)","Excellent","Poor – Moderate","CS, Low Alloy, some SS","Environmental (hex Cr); 0.025–0.5 mm thick","Pumps, hydraulic rods, valve stems"],
   ["Electroless Nickel (EN+P)","45–52 HRC (after heat treat)","Good","Good – Excellent","CS, SS, Alloy 20, Monel, Inconel","Uniform coating; EN+PTFE, EN+SiC composites available","Pump impellers, ball valves, chemical service"],
   ["HVOF — WC-Co / WC-CoCr","1200–1400 HV (~68–72 HRC equiv.)","Outstanding","Good (CoCr grade)","CS, SS, Duplex, Inconel, Ti","Best overall wear coating; low porosity <1%","Slurry pumps, valve seats, sleeves, plungers"],
   ["Plasma Spray — Cr2O3 / Al2O3","1800–2500 HV","Outstanding","Moderate","CS, SS, Duplex, Alloy","Ceramic; brittle under impact; excellent sliding wear","Seal faces, bearing surfaces, dry abrasion"],

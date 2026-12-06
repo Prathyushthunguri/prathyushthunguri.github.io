@@ -6,99 +6,48 @@
 <title>Coupling Design Configurator</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+<link rel="stylesheet" href="../Notes-styles.css" />
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --bg: #f4f4f4; --panel: #ffffff; --panel2: #f9f9f9; --border: #cccccc;
-    --accent: #cc0000; --accent2: #b85c00; --accent3: #1a6496;
-    --text: #333333; --text-dim: #666666;
-    --green: #2d6a2d; --green-bg: #eaf4ea; --red: #cc0000; --red-bg: #fdecea;
-    --warn-bg: #fff8f2;
-    --font-head: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    --font-mono: 'Courier New', Courier, monospace;
-    --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  
+  /* Step 3 chrome alignment */
+  .btn-primary { background: #222; color: #fff; }
+  .btn-primary:hover { background: #444; }
+  .card-title { border-bottom-color: #222; color: #222; }
+:root {
+    --accent: #222222;
+    --accent2: #b85c00;
+    --accent3: #555555;
+    --red: #9b2c2c;
+    --red-bg: #f5e8e8;
+    --font-head: var(--font);
+    --font-body: var(--font);
   }
-  body { background: var(--bg); color: var(--text); font-family: var(--font-body); min-height: 100vh; }
 
-  .top-navbar {
-    position: fixed; top: 0; width: 100%;
-    background: #222; color: #fff;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 12px 20px; z-index: 1000;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-  }
-  .navbar-left { font-size: 18px; font-weight: bold; display: flex; align-items: center; gap: 10px; }
-  .navbar-left svg { width: 24px; height: 24px; fill: #cc0000; }
-  .navbar-right { display: flex; gap: 8px; }
-  .navbar-right button {
-    background: #444; color: white; border: none;
-    padding: 7px 14px; cursor: pointer; font-size: 13px; border-radius: 3px;
-  }
-  .navbar-right button:hover { background: #cc0000; }
+  .navbar-left svg { width: 24px; height: 24px; fill: #cccccc; }
+  .navbar-right button:hover { background: #666; }
+  .container { max-width: 1200px; }
 
-  .container {
-    max-width: 1200px; margin: 72px auto 40px auto;
-    padding: 20px; background: #ffffff;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-radius: 12px;
-  }
-  @media(max-width:768px) { .container { margin: 80px 10px 20px; padding: 15px; } }
-
-  .tabs {
-    display: flex; flex-wrap: wrap; gap: 4px;
-    margin-bottom: 20px; border-bottom: 2px solid #ccc;
-    padding: 0;
-  }
-  .tab-btn {
-    background: #eee; color: #444; border: 1px solid #ccc;
-    border-bottom: none; padding: 8px 16px; cursor: pointer;
-    font-size: 13px; border-radius: 6px 6px 0 0;
-    font-family: var(--font-body); transition: background 0.2s;
-  }
-  .tab-btn:hover:not(.active) { background: #ddd; color: #222; }
-  .tab-btn.active { background: #fff; color: #222; font-weight: bold; border-bottom: 2px solid #fff; margin-bottom: -2px; }
-
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; animation: fadeIn .25s ease; }
+  .tab-panel.active { animation: fadeIn .25s ease; }
   @keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; } }
 
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
-  @media(max-width:800px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
-
-  .card {
-    background: var(--panel); border: 1px solid var(--border);
-    border-radius: 8px; padding: 20px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-  }
-  .card-title {
-    font-size: 13px; font-weight: bold; color: #222;
-    margin-bottom: 16px; padding-bottom: 10px;
-    border-bottom: 2px solid var(--accent);
-    display: flex; align-items: center; gap: 8px;
-    text-transform: uppercase; letter-spacing: 0.5px;
-  }
-
-  .field { margin-bottom: 14px; }
   .field label {
-    display: block; margin-bottom: 5px;
-    font-size: 12px; font-weight: 600; color: var(--text-dim);
+    color: var(--text-dim);
     text-transform: uppercase; letter-spacing: 0.5px;
   }
   .field label span { color: var(--accent3); margin-left: 4px; font-family: var(--font-mono); font-size: 10px; }
   .field input, .field select {
-    width: 100%; background: #fff; border: 1px solid #ccc;
-    color: var(--text); font-family: var(--font-mono); font-size: 14px;
-    padding: 8px 10px; border-radius: 4px; outline: none; transition: border-color .2s;
+    width: 100%;
+    font-family: var(--font-mono); font-size: 14px;
+    padding: 8px 10px;
   }
-  .field input:focus, .field select:focus { border-color: var(--accent3); box-shadow: 0 0 0 2px rgba(26,100,150,0.1); }
+  .field input:focus, .field select:focus { border-color: #888; box-shadow: 0 0 0 2px rgba(0,0,0,0.08); }
 
   .btn {
     display: inline-flex; align-items: center; gap: 8px;
-    padding: 9px 22px; font-family: var(--font-body); font-size: 13px; font-weight: 600;
-    border: none; cursor: pointer; border-radius: 4px; transition: all .2s;
+    padding: 9px 22px; font-size: 13px; font-weight: 600;
   }
   .btn-primary { background: var(--accent); color: #fff; }
-  .btn-primary:hover { background: #aa0000; }
+  .btn-primary:hover { background: #444444; }
   .btn-secondary { background: #eee; color: #444; border: 1px solid #ccc; }
   .btn-secondary:hover { background: #ddd; color: #222; }
 
@@ -127,10 +76,8 @@
   .verdict-box.warn { border-color: var(--accent2); background: var(--warn-bg); }
 
   .formula-box {
-    background: #f2f2f2; border: 1px solid #ddd; border-left: 4px solid var(--accent3);
-    border-radius: 0 4px 4px 0; padding: 12px 16px;
-    font-family: var(--font-mono); font-size: 13px;
-    color: #1a6496; margin-bottom: 16px; line-height: 2;
+    background: #f2f2f2; border: 1px solid #ddd; border-left: 4px solid #888;
+    color: #444; line-height: 2;
   }
 
   .section-label {
@@ -147,14 +94,14 @@
     position: relative; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
   }
   .coupling-card:hover { border-color: #999; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
-  .coupling-card.selected { border-color: var(--accent); background: #fff5f5; border-left: 4px solid var(--accent); }
+  .coupling-card.selected { border-color: var(--accent); background: #f5f5f5; border-left: 4px solid var(--accent); }
   .coupling-card .cc-icon { font-size: 28px; margin-bottom: 8px; }
   .coupling-card .cc-name { font-weight: 700; font-size: 14px; color: #222; }
   .coupling-card .cc-tag {
     display: inline-block; margin-top: 6px; font-size: 10px; font-weight: bold;
     text-transform: uppercase; padding: 2px 8px; border-radius: 3px; border: 1px solid #ccc;
   }
-  .tag-rigid { background: #e8f4fd; color: #1a6496; border-color: #b8d8ee; }
+  .tag-rigid { background: #e8f4fd; color: #444; border-color: #b8d8ee; }
   .tag-flex { background: var(--green-bg); color: var(--green); border-color: #b0d4b0; }
   .tag-fluid { background: #fefce8; color: #7a6000; border-color: #ddd09a; }
   .tag-special { background: #f3f0ff; color: #4a3d8f; border-color: #c8c0f0; }
@@ -186,7 +133,7 @@
     padding: 2px 8px; border-radius: 3px; margin-bottom: 8px;
     text-transform: uppercase;
   }
-  .badge-global { background: #e8f4fd; color: #1a6496; border: 1px solid #b8d8ee; }
+  .badge-global { background: #e8f4fd; color: #444; border: 1px solid #b8d8ee; }
   .badge-india  { background: var(--green-bg); color: var(--green); border: 1px solid #b0d4b0; }
   .badge-eu     { background: #fefce8; color: #7a6000; border: 1px solid #ddd09a; }
 
@@ -202,7 +149,7 @@
 
   .recommendation-box {
     margin-top: 20px; padding: 18px; border-radius: 8px;
-    border: 2px solid var(--accent); background: #fff5f5;
+    border: 2px solid var(--accent); background: #f5f5f5;
   }
   .recommendation-box .rec-title { font-size: 13px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); margin-bottom: 12px; }
   .rec-coupling { font-size: 22px; font-weight: 700; color: #222; margin-bottom: 6px; }
@@ -215,7 +162,7 @@
   .cr-bar-fill { height: 100%; border-radius: 3px; transition: width .6s ease; }
   .bar-good { background: #4caf7d; }
   .bar-warn { background: #b85c00; }
-  .bar-bad { background: #cc0000; }
+  .bar-bad { background: #9b2c2c; }
 
   .actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
   .hidden { display: none !important; }
@@ -223,14 +170,11 @@
   ::-webkit-scrollbar-track { background: #f0f0f0; }
   ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
 
-  /* SVG coupling diagrams */
   .coupling-svg-wrap { text-align: center; margin: 12px 0; }
   .coupling-svg-wrap svg { max-width: 100%; }
 
-  /* detail panel */
   #couplingDetail { margin-top: 20px; display: none; }
 
-  /* use-case matrix */
   .matrix-table { border-collapse: collapse; width: 100%; font-size: 12px; margin-top: 10px; overflow-x: auto; display: block; }
   .matrix-table th { background: #222; color: #fff; padding: 8px 10px; border: 1px solid #444; text-align: center; }
   .matrix-table td { border: 1px solid #ccc; padding: 7px 10px; text-align: center; }
@@ -261,11 +205,13 @@
     <button class="tab-btn" onclick="switchTab('matrix')">④ Use-Case Matrix</button>
     <button class="tab-btn" onclick="switchTab('makes')">⑤ Manufacturers</button>
     <button class="tab-btn" onclick="switchTab('theory')">⑥ Theory</button>
+    <button class="tab-btn" onclick="switchTab('glossary')">Terminology &amp; Formulae</button>
   </div>
 
   <!-- ═══════════════════════════════════════════════════════
        TAB 1 — COUPLING TYPES
   ════════════════════════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-glossary"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>Service factor</b>: A multiplier on the nominal torque for the type of driver and driven machine, covering shock and duty.</div><div style="margin:0 0 9px"><b>Rigid and flexible coupling</b>: A rigid coupling joins shafts with no allowance for misalignment; a flexible coupling accepts some misalignment and may damp shocks.</div><div style="margin:0 0 9px"><b>Misalignment</b>: Parallel (offset), angular and axial deviation between the shaft axes. Each coupling type has limits for each.</div><div style="margin:0 0 9px"><b>Torsional stiffness</b>: The torque per unit of twist angle of the coupling. It affects torsional vibration of the drive train.</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>P</b></td><td>Transmitted power</td><td style="white-space:nowrap">kW</td></tr><tr><td style="white-space:nowrap"><b>n</b></td><td>Speed</td><td style="white-space:nowrap">rpm</td></tr><tr><td style="white-space:nowrap"><b>T<sub>rated</sub></b></td><td>Continuous torque</td><td style="white-space:nowrap">N·m</td></tr><tr><td style="white-space:nowrap"><b>K<sub>s</sub></b></td><td>Service factor for the driver (motor, engine)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>K<sub>a</sub></b></td><td>Application (load) factor for the driven machine</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>K<sub>p</sub></b></td><td>Peak (start-up / shock) factor</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>T<sub>design</sub>, T<sub>peak</sub></b></td><td>Design and peak torque</td><td style="white-space:nowrap">N·m</td></tr><tr><td style="white-space:nowrap"><b>T<sub>cat</sub></b></td><td>Catalogue nominal torque of the coupling</td><td style="white-space:nowrap">N·m</td></tr><tr><td style="white-space:nowrap"><b>d</b></td><td>Shaft (bore) diameter</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>Z<sub>p</sub></b></td><td>Polar section modulus = π d³/16</td><td style="white-space:nowrap">mm³</td></tr><tr><td style="white-space:nowrap"><b>τ</b></td><td>Torsional shear stress in the shaft</td><td style="white-space:nowrap">MPa</td></tr><tr><td style="white-space:nowrap"><b>S<sub>y</sub></b></td><td>Shaft material yield strength</td><td style="white-space:nowrap">MPa</td></tr><tr><td style="white-space:nowrap"><b>Angular / parallel / axial misalignment</b></td><td>Shaft centrelines at an angle θ / offset δ / end gap change Δx</td><td style="white-space:nowrap">°, mm, mm</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">Torque</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>T<sub>rated</sub> = 9550 P / n</code></li><li style="margin-bottom:6px"><code>T<sub>design</sub> = T<sub>rated</sub> K<sub>s</sub> K<sub>a</sub></code> (set K<sub>s</sub> = 1 if K<sub>a</sub> already covers the driver)</li><li style="margin-bottom:6px"><code>T<sub>peak</sub> = T<sub>design</sub> K<sub>p</sub></code></li><li style="margin-bottom:6px"><code>Utilisation = T<sub>design</sub> / T<sub>cat</sub> × 100 %</code>; peak allowed up to 1.5 T<sub>cat</sub></li></ol></div><div class="tk-sub">Shaft check (static)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>Z<sub>p</sub> = π d³ / 16</code></li><li style="margin-bottom:6px"><code>τ = 1000 T / Z<sub>p</sub></code></li><li style="margin-bottom:6px"><code>τ<sub>allow</sub> = 0.577 S<sub>y</sub> / 2 × 0.75</code> (von Mises shear yield, FoS 2, keyway factor 0.75)</li></ol></div><div class="tk-sub">Unit conversion</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>1 hp = 0.7457 kW</code> (metric PS = 0.7355 kW)</li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">Static check only; fatigue, keyway stress concentration and hub stresses need a separate check.</div></div></div></div>
   <div class="tab-panel active" id="tab-types">
     <div class="section-label">Select coupling type to explore</div>
     <div class="coupling-grid" id="couplingGrid"></div>
@@ -380,7 +326,7 @@
   <div class="tab-panel" id="tab-calc">
 
     <div class="formula-box">
-      T_rated = (P × 9550) / n &nbsp;|&nbsp; T_design = T_rated × K_s × K_a &nbsp;|&nbsp;
+      T_rated = (P × 9550) / n &nbsp;|&nbsp; T_design = T_rated × K_s × K_a <span style="font-size:11px">(product of two factors is conservative — most catalogues use one combined service factor; set K_s = 1.0 if K_a already covers the driver)</span> &nbsp;|&nbsp;
       T_peak = T_design × K_peak &nbsp;|&nbsp; Check: T_design ≤ T_coupling_catalog
     </div>
 
@@ -389,11 +335,11 @@
         <div class="card-title">Power & Speed</div>
         <div class="field">
           <label>Motor Power P <span>[kW]</span></label>
-          <input type="number" id="c-power" value="15" step="0.5" min="0.1">
+          <input type="number" id="c-power" step="0.5" min="0.1">
         </div>
         <div class="field">
           <label>Operating Speed n <span>[rpm]</span></label>
-          <input type="number" id="c-speed" value="1450" step="10" min="1">
+          <input type="number" id="c-speed" step="10" min="1">
         </div>
         <div class="field">
           <label>Service Factor K_s (driver)</label>
@@ -445,20 +391,22 @@
         </div>
         <div class="field">
           <label>Catalog Rated Torque T_catalog <span>[N·m]</span></label>
-          <input type="number" id="c-tcatalog" value="500" step="10" min="1">
+          <input type="number" id="c-tcatalog" step="10" min="1">
         </div>
         <div class="field">
           <label>Bore Diameter d <span>[mm — for shear stress check]</span></label>
-          <input type="number" id="c-bore" value="38" step="1" min="5">
+          <input type="number" id="c-bore" step="1" min="5">
         </div>
         <div class="field">
           <label>Shaft Material Yield Strength S_y <span>[MPa]</span></label>
           <select id="c-sy">
-            <option value="250">250 — EN8 / 080M40 (Carbon steel)</option>
-            <option value="310">310 — EN24 / 817M40</option>
-            <option value="370" selected>370 — C45 normalized</option>
-            <option value="500">500 — 42CrMo4 (alloy)</option>
-            <option value="700">700 — 42CrMo4 hardened</option>
+            <option value="250">250 — IS 2062 E250 / mild steel bar</option>
+            <option value="280">280 — EN8 / 080M40 normalised</option>
+            <option value="305" selected>305 — C45 normalised</option>
+            <option value="465">465 — EN8 hardened &amp; tempered (Q condition)</option>
+            <option value="540">540 — EN19 / 42CrMo4 Q&amp;T (T condition)</option>
+            <option value="650">650 — EN24 / 817M40 Q&amp;T (T condition)</option>
+            <option value="755">755 — EN24 Q&amp;T (V condition)</option>
           </select>
         </div>
 
@@ -526,6 +474,7 @@
             <li><b>Axial:</b> Relative axial movement (thermal growth). Critical for pumps connected to hot pipes.</li>
             <li><b>Skew / Compound:</b> Combination of all. Real-world condition.</li>
           </ul>
+          <div id="misalign-anim"></div>
           <div class="formula-box" style="margin-top:10px; font-size:12px;">
             Angular misalignment: θ [°] &nbsp;|&nbsp; Parallel offset: δ [mm] &nbsp;|&nbsp; Axial: Δx [mm]
           </div>
@@ -546,7 +495,7 @@
         <div class="theory-section">
           <h3>🌡️ Thermal & Environmental</h3>
           <ul>
-            <li>Elastomers degrade above 90–120°C (NBR), 150–180°C (Hytrel/polyurethane)</li>
+            <li>Elastomers degrade above 90–120°C (NBR); polyurethane ~80–100°C; Hytrel (copolyester) ~120°C</li>
             <li>Gear couplings need oil lubrication — sealed type for clean environments</li>
             <li>Disc couplings: all-metal, no lubrication, suit high temp and clean rooms</li>
             <li>ATEX zones: use non-sparking materials, avoid metal-on-metal contact</li>
@@ -578,11 +527,11 @@
           <table class="spec-table">
             <tr><th>Material</th><th>Max °C</th><th>Property</th></tr>
             <tr><td>Nitrile NBR</td><td>100°C</td><td>Oil resistant, good damping</td></tr>
-            <tr><td>Polyurethane PU</td><td>120°C</td><td>High load capacity, wear resistant</td></tr>
-            <tr><td>Hytrel (PU ester)</td><td>150°C</td><td>High flex life, excellent fatigue</td></tr>
+            <tr><td>Polyurethane PU</td><td>80–100°C</td><td>High load capacity, wear resistant</td></tr>
+            <tr><td>Hytrel (copolyester TPC-ET)</td><td>120°C</td><td>High flex life, excellent fatigue</td></tr>
             <tr><td>Neoprene CR</td><td>120°C</td><td>Weather/ozone resistant</td></tr>
             <tr><td>Spring steel disc</td><td>400°C</td><td>Zero backlash, all-metal</td></tr>
-            <tr><td>Nylon grid</td><td>90°C</td><td>Shock absorb, metallic strength</td></tr>
+            <tr><td>Steel grid (grid coupling)</td><td>~120°C (grease-limited)</td><td>Shock absorbing, high torque density; needs grease</td></tr>
           </table>
         </div>
 
@@ -868,11 +817,11 @@ function drawRigid() {
     <rect x="85" y="20" width="30" height="50" fill="#555" rx="2"/>
     <rect x="145" y="20" width="30" height="50" fill="#555" rx="2"/>
     <rect x="175" y="30" width="80" height="30" fill="#888" rx="2"/>
-    <line x1="115" y1="35" x2="145" y2="35" stroke="#cc0000" stroke-width="2"/>
-    <line x1="115" y1="55" x2="145" y2="55" stroke="#cc0000" stroke-width="2"/>
+    <line x1="115" y1="35" x2="145" y2="35" stroke="#333333" stroke-width="2"/>
+    <line x1="115" y1="55" x2="145" y2="55" stroke="#333333" stroke-width="2"/>
     <line x1="115" y1="40" x2="115" y2="50" stroke="#333" stroke-width="3"/>
     <line x1="145" y1="40" x2="145" y2="50" stroke="#333" stroke-width="3"/>
-    <circle cx="130" cy="45" r="3" fill="#cc0000"/>
+    <circle cx="130" cy="45" r="3" fill="#333333"/>
     <text x="130" y="80" text-anchor="middle" font-size="9" fill="#666">FLANGED RIGID</text>
   </svg>`;
 }
@@ -899,9 +848,9 @@ function drawDisc() {
     <line x1="97" y1="30" x2="163" y2="30" stroke="#1a6496" stroke-width="2.5"/>
     <line x1="97" y1="45" x2="163" y2="45" stroke="#1a6496" stroke-width="2.5"/>
     <line x1="97" y1="60" x2="163" y2="60" stroke="#1a6496" stroke-width="2.5"/>
-    <circle cx="110" cy="30" r="3" fill="#cc0000"/>
-    <circle cx="150" cy="45" r="3" fill="#cc0000"/>
-    <circle cx="110" cy="60" r="3" fill="#cc0000"/>
+    <circle cx="110" cy="30" r="3" fill="#333333"/>
+    <circle cx="150" cy="45" r="3" fill="#333333"/>
+    <circle cx="110" cy="60" r="3" fill="#333333"/>
     <rect x="185" y="33" width="70" height="24" fill="#888" rx="2"/>
     <text x="130" y="82" text-anchor="middle" font-size="9" fill="#666">DISC PACK</text>
   </svg>`;
@@ -1005,8 +954,8 @@ function drawSchmidt() {
     <circle cx="75" cy="45" r="18" fill="none" stroke="#555" stroke-width="10"/>
     <circle cx="130" cy="40" r="18" fill="none" stroke="#1a6496" stroke-width="6"/>
     <circle cx="185" cy="45" r="18" fill="none" stroke="#555" stroke-width="10"/>
-    <line x1="75" y1="45" x2="130" y2="40" stroke="#cc0000" stroke-width="2"/>
-    <line x1="130" y1="40" x2="185" y2="45" stroke="#cc0000" stroke-width="2"/>
+    <line x1="75" y1="45" x2="130" y2="40" stroke="#333333" stroke-width="2"/>
+    <line x1="130" y1="40" x2="185" y2="45" stroke="#333333" stroke-width="2"/>
     <rect x="200" y="38" width="55" height="14" fill="#888" rx="2"/>
     <text x="130" y="82" text-anchor="middle" font-size="9" fill="#666">SCHMIDT OFFSET</text>
   </svg>`;
@@ -1015,7 +964,7 @@ function drawMagnetic() {
   return `<svg viewBox="0 0 260 90" width="260" height="90" xmlns="http://www.w3.org/2000/svg">
     <rect x="5" y="33" width="68" height="24" fill="#888" rx="2"/>
     <rect x="73" y="20" width="30" height="50" fill="#555" rx="2"/>
-    <rect x="103" y="28" width="22" height="34" fill="#cc0000" rx="2" opacity="0.7"/>
+    <rect x="103" y="28" width="22" height="34" fill="#333333" rx="2" opacity="0.7"/>
     <rect x="135" y="28" width="22" height="34" fill="#1a6496" rx="2" opacity="0.7"/>
     <line x1="125" y1="30" x2="135" y2="30" stroke="#f90" stroke-width="2" stroke-dasharray="3 2"/>
     <line x1="125" y1="45" x2="135" y2="45" stroke="#f90" stroke-width="3" stroke-dasharray="3 2"/>
@@ -1188,7 +1137,7 @@ function runSelector() {
       </div>
       <div class="rec-alts">▸ Also consider: ${alts.join(', ')}</div>
     </div>
-    <div class="verdict-box" style="margin-top:12px; border-color:var(--accent3); background:#e8f4fd;">
+    <div class="verdict-box" style="margin-top:12px; border-color:var(--accent3); background:#f5f5f5;">
       📐 Always verify: design torque ≤ catalog rating of selected coupling size. Go to <b>Tab ③</b> to calculate.
     </div>
   `;
@@ -1226,7 +1175,8 @@ function calcTorque() {
   const Zp = Math.PI * Math.pow(d, 3) / 16; // mm^3 polar section modulus
   const tau_design = (T_design * 1000) / Zp; // N/mm² = MPa  (T in N·m → × 1000 → N·mm)
   const tau_peak   = (T_peak * 1000) / Zp;
-  const tau_allow  = Sy * 0.577 / 2; // Von Mises / 2 for some factor of safety ≈ 0.289 Sy
+  // Static check only: von Mises shear yield 0.577·Sy, FoS 2, keyway factor 0.75 (no fatigue)
+  const tau_allow  = Sy * 0.577 / 2 * 0.75;
 
   const ok_design = T_design <= Tcat;
   const ok_peak   = T_peak <= Tcat * 1.5;
@@ -1286,7 +1236,7 @@ function calcTorque() {
     </div>
     <div class="criteria-row">
       <div class="cr-label">
-        <span>Shaft shear stress τ ≤ 0.289 Sy (Von Mises, SF≈2)</span>
+        <span>Shaft shear τ ≤ 0.216 Sy (von Mises, FoS 2, keyway 0.75 — static only)</span>
         <span style="color:${ok_shear?'var(--green)':'var(--red)'};">${tau_design.toFixed(1)} MPa ${ok_shear?'≤':'>'} ${tau_allow.toFixed(0)} MPa &nbsp; ${ok_shear?'✓':'✗ SHAFT OVERSTRESSED'}</span>
       </div>
       <div class="cr-bar-bg"><div class="cr-bar-fill ${ok_shear?'bar-good':'bar-bad'}" style="width:${pct(tau_design, tau_allow*1.2)}%;"></div></div>
@@ -1306,7 +1256,7 @@ function calcTorque() {
         : '⚠️ Design issues:<br>' + issues.map(i => `• ${i}`).join('<br>')
       }
     </div>
-    <div class="verdict-box" style="margin-top:10px; border-color:var(--accent3); background:#e8f4fd;">
+    <div class="verdict-box" style="margin-top:10px; border-color:var(--accent3); background:#f5f5f5;">
       📐 Note: Always cross-verify bore capacity, keyway effect (Kt≈1.3–2), and coupling catalog misalignment rating against actual installed alignment.
     </div>
   `;
@@ -1381,5 +1331,7 @@ renderCouplings();
 renderMatrix();
 renderMakes();
 </script>
+<script src="coupling-anim.js"></script>
+<script src="../tool-kit.js"></script>
 </body>
 </html>

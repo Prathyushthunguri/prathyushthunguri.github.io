@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering Formulae</title>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+  <link rel="stylesheet" href="../Notes-styles.css" />
+  <style>
+    .main-container { max-width: 1400px; }
+    .page-note {
+      font-size: 12.5px; color: var(--text-dim); margin: 0 0 16px;
+      padding: 10px 14px; background: var(--panel2); border-left: 4px solid #888;
+      border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+    }
+    .filter-row {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 14px;
+    }
+    .filter-row label {
+      display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 4px;
+    }
+    .filter-row input, .filter-row select {
+      padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-xs);
+      font-family: var(--font); font-size: 13px; min-width: 140px; background: #fff;
+    }
+    .filter-row input:focus, .filter-row select:focus {
+      outline: none; border-color: #888; box-shadow: 0 0 0 2px rgba(0,0,0,0.08);
+    }
+    .section-h {
+      font-size: 12px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 1.2px;
+      margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #e0e0e0;
+    }
+    .section-h:first-child { margin-top: 0; }
+    .formula-list { font-size: 13.5px; line-height: 1.75; color: #444; padding-left: 18px; }
+    .formula-list li { margin-bottom: 6px; }
+    .formula-list code {
+      font-family: var(--font-mono); background: #f2f2f2; padding: 1px 6px;
+      border-radius: 3px; font-size: 12.5px;
+    }
+    table.filterable tbody tr.hidden { display: none; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+    .fx-ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:4px 0 14px;font-size:13px}
+    .fx-ctl label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:4px}
+    .fx-ctl select,.fx-ctl input{padding:6px 8px;border:1px solid var(--border);border-radius:var(--radius-xs);font-size:13px;width:150px;box-sizing:border-box}
+    table.fx{width:100%;border-collapse:collapse;font-size:13px}
+    table.fx th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#666;text-align:left;padding:8px;border-bottom:2px solid #ddd;background:#f6f6f4}
+    table.fx td{border-bottom:1px solid #e6e6e6;padding:8px;vertical-align:top}
+    table.fx td.n{font-weight:600;color:#222;min-width:120px} .fx-sk{display:block;width:124px;height:auto;margin-top:6px}
+    .fx-in{display:inline-flex;align-items:center;gap:4px;margin:2px 10px 4px 0;font-size:12px;color:#555;white-space:nowrap}
+    .fx-in input{width:78px;padding:4px 6px;border:1px solid #ccc;border-radius:4px;font-size:12.5px}
+    td.o{min-width:150px;background:#fbfbfa}
+    .fx-f{font-family:var(--font-mono);font-size:11.5px;color:#555;background:#f0f0ee;border-radius:3px;padding:2px 6px;display:inline-block;margin-bottom:4px;line-height:1.5}
+    .fx-v{font-family:var(--font-mono);font-size:12.5px;color:#111} .fx-v b{color:#1a5c99;font-size:13.5px} .fx-v small{color:#777}
+    .fx-hint{font-size:11.5px;color:#999;font-style:italic}
+    @media(max-width:768px){table.fx,table.fx tbody,table.fx tr,table.fx td{display:block;width:auto}
+      table.fx thead{display:none} table.fx tr{border:1px solid #ddd;border-radius:8px;margin:0 0 12px;padding:4px 0;background:#fff}
+      table.fx td{border-bottom:none;padding:6px 10px} table.fx td.n{font-size:14px;border-bottom:1px solid #eee} .fx-sk{width:200px}
+      table.fx td.o:empty{display:none} table.fx td.o[data-h]::before{content:attr(data-h);display:block;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:#888;margin-bottom:2px}}
+</style>
+</head>
+<body>
+<nav class="top-navbar">
+  <div class="navbar-left">Engineering Formulae</div>
+  <div class="navbar-right">
+    <button onclick='location.href = "../secret.html"'>Home</button>
+  </div>
+</nav>
+<div class="main-container">
+  <p class="page-note">Type the dimensions beside a shape: each result column shows its formula above the value. Lengths use the unit chosen in each tab; areas and volumes are shown in that unit and in SI.</p>
+
+  <div class="tab-bar">
+    <button class="active" onclick="showTab('sol',this)">Solids</button>
+    <button onclick="showTab('fig',this)">2D Figures</button>
+    <button onclick="showTab('mech',this)">Mechanics &amp; Flow</button>
+  </div>
+
+  <div class="tab-panel active" id="tab-sol">
+    <div class="fx-ctl"><div><label>Length unit</label><select id="U-sol" class="fxU"><option value="1">mm</option><option value="10">cm</option><option value="1000">m</option><option value="25.4">inch</option><option value="304.8">ft</option></select></div><div><label>Material</label><select class="fxMat" data-t="sol"><option value="">— choose or type density —</option><option value="7850">Carbon / alloy steel (7850)</option><option value="8000">Stainless steel (8000)</option><option value="7200">Cast iron (7200)</option><option value="2700">Aluminium (2700)</option><option value="8500">Brass (8500)</option><option value="8960">Copper (8960)</option><option value="1000">Water (1000)</option></select></div><div><label>Density (kg/m³)</label><input id="rho-sol" type="number" step="any" class="fxRho"></div></div>
+    <table class="fx" id="fx-sol"></table>
+  </div>
+
+  <div class="tab-panel" id="tab-fig">
+    <div class="fx-ctl"><div><label>Length unit</label><select id="U-fig" class="fxU"><option value="1">mm</option><option value="10">cm</option><option value="1000">m</option><option value="25.4">inch</option><option value="304.8">ft</option></select></div><div><label>Plate thickness</label><input id="thk-fig" type="number" step="any"></div><div><label>Material</label><select class="fxMat" data-t="fig"><option value="">— choose or type density —</option><option value="7850">Carbon / alloy steel (7850)</option><option value="8000">Stainless steel (8000)</option><option value="7200">Cast iron (7200)</option><option value="2700">Aluminium (2700)</option><option value="8500">Brass (8500)</option><option value="8960">Copper (8960)</option><option value="1000">Water (1000)</option></select></div><div><label>Density (kg/m³)</label><input id="rho-fig" type="number" step="any" class="fxRho"></div></div>
+    <table class="fx" id="fx-fig"></table>
+  </div>
+
+  <div class="tab-panel" id="tab-mech">
+    <table class="fx" id="fx-mech"></table>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyAnM5WNhE7bZ0pX8eLnLYeR1XM2G6oPAdU",
+    authDomain: "personal-workspace-d39d0.firebaseapp.com",
+    projectId: "personal-workspace-d39d0",
+    appId: "1:452604878835:web:58eca163a927aa6d16fc86"
+  };
+  const auth = getAuth(initializeApp(firebaseConfig));
+  onAuthStateChanged(auth, (user) => {
+    if (!user) window.location.href = "../login.html";
+  });
+</script>
+
+<script>
+// ---- labelled dimension sketches (symbols match the inputs) ----
+const SKC={s:'#2c6fbb',f:'#e3edf9',d:'#c0392b'};
+function skAr(x1,y1,x2,y2){const a=Math.atan2(y2-y1,x2-x1),h=5,w=2.4;
+  const hd=(x,y,s)=>{const c=Math.cos(a)*s,n=Math.sin(a)*s;return `<path d="M${x},${y} L${x-c*h-n*w},${y-n*h+c*w} L${x-c*h+n*w},${y-n*h-c*w}Z" fill="${SKC.d}"/>`;};
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${SKC.d}" stroke-width="1"/>`+hd(x2,y2,1)+hd(x1,y1,-1);}
+function skT(x,y,t,a='middle'){return `<text x="${x}" y="${y}" text-anchor="${a}" font-size="11" font-style="italic" font-family="Georgia,serif" fill="${SKC.d}">${t}</text>`;}
+const skP=(pts,fill=SKC.f,dash='')=>`<polygon points="${pts}" fill="${fill}" stroke="${SKC.s}" stroke-width="1.3"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+const skL=(x1,y1,x2,y2,dash='3 2',c=SKC.s)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+const skE=(cx,cy,rx,ry,fill=SKC.f,dash='')=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${SKC.s}" stroke-width="1.3"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+const skPa=(d,fill=SKC.f,dash='')=>`<path d="${d}" fill="${fill}" stroke="${SKC.s}" stroke-width="1.3"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+function skBox(x,y,w,h,dx,dy){return skP(`${x},${y} ${x+w},${y} ${x+w},${y+h} ${x},${y+h}`)+skP(`${x},${y} ${x+dx},${y-dy} ${x+w+dx},${y-dy} ${x+w},${y}`,'#d3e2f4')+skP(`${x+w},${y} ${x+w+dx},${y-dy} ${x+w+dx},${y+h-dy} ${x+w},${y+h}`,'#c4d8f0');}
+function skPoly(cx,cy,R,n,rot){const p=[];for(let i=0;i<n;i++){const t=rot+i*2*Math.PI/n;p.push([cx+R*Math.cos(t),cy+R*Math.sin(t)]);}return p;}
+const skPts=p=>p.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ');
+const SK={
+ 'Cube':skBox(30,35,50,50,22,16)+skAr(30,93,80,93)+skT(55,105,'a'),
+ 'Rectangular prism (block)':skBox(18,40,70,40,26,18)+skAr(18,88,88,88)+skT(53,100,'L')+skAr(92,84,116,66)+skT(112,86,'W','start')+skAr(10,40,10,80)+skT(6,64,'H','end'),
+ 'Cylinder (round bar)':skPa('M30,25 L30,80 A30,8 0 0 0 90,80 L90,25')+skE(60,25,30,8,'#d3e2f4')+skAr(30,10,90,10)+skT(60,7,'d')+skAr(102,25,102,80)+skT(106,56,'h','start'),
+ 'Hollow cylinder (pipe)':skPa('M30,30 L30,82 A30,8 0 0 0 90,82 L90,30')+skE(60,30,30,8,'#d3e2f4')+skE(60,30,16,4.5,'#fff')+skAr(30,98,90,98)+skT(60,109,'D')+skAr(44,30,76,30)+skT(60,20,'d')+skAr(102,30,102,82)+skT(106,60,'h','start'),
+ 'Hexagonal prism (hex bar)':(()=>{const p=skPoly(32,58,24,6,Math.PI/6),q=p.map(([x,y])=>[x+62,y-16]);return skP(skPts([p[4],q[4],q[5],q[0],q[1],p[1],p[0],p[5]]),'#d3e2f4')+skP(skPts(p))+skL(p[0][0],p[0][1],q[0][0],q[0][1],'')+skL(p[5][0],p[5][1],q[5][0],q[5][1],'')+skAr(32,37.2,32,78.8)+skT(36,62,'s','start')+skAr(p[1][0],p[1][1]+10,q[1][0],q[1][1]+10)+skT(76,88,'L','start');})(),
+ 'Cone':skPa('M30,78 L60,15 L90,78')+skE(60,78,30,8)+skL(60,15,60,78)+skAr(30,96,90,96)+skT(60,108,'d')+skAr(104,15,104,78)+skT(108,50,'h','start'),
+ 'Frustum of cone':skPa('M25,80 L45,25 L75,25 L95,80')+skE(60,80,35,9)+skE(60,25,15,4,'#d3e2f4')+skAr(25,97,95,97)+skT(60,109,'D')+skAr(45,12,75,12)+skT(60,9,'d')+skAr(106,25,106,80)+skT(110,56,'h','start'),
+ 'Pyramid (rectangular base)':skP('20,80 80,80 100,64 40,64','#d3e2f4')+skP('20,80 80,80 58,18')+skP('80,80 100,64 58,18','#c4d8f0')+skL(58,18,60,72)+skAr(20,90,80,90)+skT(50,102,'a')+skAr(86,84,106,68)+skT(104,86,'b','start')+skAr(10,18,10,72)+skT(6,48,'h','end'),
+ 'Pyramid frustum (hopper)':skP('15,22 85,22 105,10 35,10','#d3e2f4')+skP('15,22 85,22 63,82 43,82')+skP('85,22 105,10 71,74 63,82','#c4d8f0')+skAr(15,32,85,32)+skT(50,44,'a₁')+skAr(89,26,109,14)+skT(110,28,'b₁','start')+skAr(43,92,63,92)+skT(53,104,'a₂')+skAr(67,88,77,80)+skT(80,94,'b₂','start')+skAr(6,22,6,82)+skT(4,55,'h','end'),
+ 'Sphere':skE(60,52,36,36)+skE(60,52,36,9,'none','3 2')+skAr(24,52,96,52)+skT(60,46,'d'),
+ 'Hemisphere (solid)':skPa('M24,70 A36,36 0 0 1 96,70')+skE(60,70,36,9,'#d3e2f4')+skAr(24,92,96,92)+skT(60,104,'d'),
+ 'Spherical cap':skE(60,58,40,40,'none','3 2')+skPa('M28,34 A40,40 0 0 1 92,34 Z')+skAr(20,58,100,58)+skT(60,72,'d')+skAr(108,18,108,34)+skT(112,30,'h','start'),
+ 'Ellipsoid':skE(60,52,48,28)+skE(60,52,48,8,'none','3 2')+skAr(12,52,108,52)+skT(88,47,'a')+skAr(60,24,60,80)+skT(64,36,'b','start')+skAr(46,62,74,42)+skT(42,72,'c','end'),
+ 'Torus (ring)':skE(60,52,44,44)+skE(60,52,18,18,'#fff')+skE(60,52,31,31,'none','3 2')+skAr(60,52,91,52)+skT(76,47,'R')+skL(91,52,91,100,'2 2',SKC.d)+skL(104,52,104,100,'2 2',SKC.d)+skAr(91,98,104,98)+skT(108,104,'r','start'),
+ 'Square':skP('30,20 90,20 90,80 30,80')+skAr(30,92,90,92)+skT(60,104,'a'),
+ 'Rectangle':skP('15,25 105,25 105,75 15,75')+skAr(15,87,105,87)+skT(60,99,'L')+skAr(113,25,113,75)+skT(117,54,'W','start'),
+ 'Triangle (3 sides)':skP('15,85 105,85 70,18')+skT(60,99,'a')+skT(93,48,'b','start')+skT(38,48,'c','end'),
+ 'Triangle (base, height)':skP('15,85 105,85 70,18')+skL(70,18,70,85)+skAr(15,95,105,95)+skT(60,107,'b')+skAr(76,18,76,85)+skT(80,55,'h','start'),
+ 'Parallelogram':skP('10,80 85,80 110,25 35,25')+skL(35,25,35,80)+skAr(10,92,85,92)+skT(48,104,'b')+skAr(40,25,40,80)+skT(44,58,'h','start')+skT(102,58,'a','start'),
+ 'Trapezium':skP('10,82 110,82 85,25 35,25')+skL(35,25,35,82)+skAr(10,94,110,94)+skT(60,106,'a')+skAr(35,14,85,14)+skT(60,10,'b')+skAr(40,25,40,82)+skT(44,58,'h','start')+skT(20,52,'c','end')+skT(100,52,'d','start'),
+ 'Circle':skE(60,52,38,38)+skAr(22,52,98,52)+skT(60,46,'d'),
+ 'Annulus (ring)':skE(60,52,40,40)+skE(60,52,20,20,'#fff')+skAr(20,52,100,52)+skT(90,47,'D')+skAr(40,60,80,60)+skT(60,74,'d'),
+ 'Sector':skPa('M30,85 L110,85 A80,80 0 0 0 86.6,28.4 Z')+skAr(30,94,110,94)+skT(70,106,'r')+skPa('M52,85 A22,22 0 0 0 46.4,70.4','none')+skT(56,79,'θ','start'),
+ 'Segment':skE(60,62,42,42,'none','3 2')+skPa('M30.3,32.3 A42,42 0 0 1 89.7,32.3 Z')+skL(60,62,30.3,32.3,'',SKC.d)+skL(60,62,89.7,32.3,'',SKC.d)+skT(40,54,'r','end')+skPa('M52,54 A11,11 0 0 1 68,54','none')+skT(60,49,'θ'),
+ 'Ellipse':skE(60,52,48,30)+skAr(60,52,108,52)+skT(84,47,'a')+skAr(60,52,60,22)+skT(64,38,'b','start'),
+ 'Regular polygon':(()=>{const p=skPoly(60,56,40,5,-Math.PI/2);return skP(skPts(p))+skAr(p[3][0],p[3][1]+9,p[2][0],p[2][1]+9)+skT(60,p[2][1]+21,'a')+skT(60,60,'n sides');})(),
+ 'Hexagon (across flats)':(()=>{const p=skPoly(60,52,38,6,0);return skP(skPts(p))+skAr(60,19.1,60,84.9)+skT(64,40,'s','start')+skL(22,52,98,52,'3 2',SKC.d)+skT(26,64,'A/C','start');})(),
+};
+function sketch(name){const s=SK[name];return s?`<svg class="fx-sk" viewBox="-10 -2 142 114" role="img" aria-label="${name} dimensions">${s}</svg>`:'';}
+function showTab(id, btn) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-bar button").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  btn.classList.add("active");
+}
+const PI=Math.PI, rad=d=>d*PI/180, sq=Math.sqrt;
+// each row: [name, inputs [[label,id]], outputs [[columnKey, formula, fn(v)->number, kind]]]
+// kinds: L length, A area, V volume, M mass(from volume), PM plate mass (from area), X plain, D degrees
+const FX={
+ sol:{cols:[['V','Volume'],['S','Surface area'],['M','Mass']],rows:[
+  ['Cube',[['a','a']],[['V','V = a³',v=>v.a**3],['S','S = 6a²',v=>6*v.a**2]]],
+  ['Rectangular prism (block)',[['L','L'],['W','W'],['H','H']],[['V','V = L·W·H',v=>v.L*v.W*v.H],['S','S = 2(LW + LH + WH)',v=>2*(v.L*v.W+v.L*v.H+v.W*v.H)]]],
+  ['Cylinder (round bar)',[['d','d'],['h','h']],[['V','V = π d² h / 4',v=>PI*v.d**2*v.h/4],['S','S = π d h + π d² / 2',v=>PI*v.d*v.h+PI*v.d**2/2]]],
+  ['Hollow cylinder (pipe)',[['D','D'],['d','d'],['h','h']],[['V','V = π h (D² − d²) / 4',v=>PI*v.h*(v.D**2-v.d**2)/4],['S','S = π h (D + d) + π (D² − d²) / 2',v=>PI*v.h*(v.D+v.d)+PI*(v.D**2-v.d**2)/2]]],
+  ['Hexagonal prism (hex bar)',[['A/F','s'],['L','L']],[['V','V = (√3/2) s² L',v=>sq(3)/2*v.s**2*v.L],['S','S = √3 s² + 2√3 s L',v=>sq(3)*v.s**2+2*sq(3)*v.s*v.L]]],
+  ['Cone',[['d','d'],['h','h']],[['V','V = π d² h / 12',v=>PI*v.d**2*v.h/12],['S','S = π r √(r² + h²) + π r²',v=>{const r=v.d/2;return PI*r*Math.hypot(r,v.h)+PI*r*r;}]]],
+  ['Frustum of cone',[['D','D'],['d','d'],['h','h']],[['V','V = π h (D² + D d + d²) / 12',v=>PI*v.h*(v.D**2+v.D*v.d+v.d**2)/12],['S','S = π (R + r) √((R − r)² + h²) + π (R² + r²)',v=>{const R=v.D/2,r=v.d/2;return PI*(R+r)*Math.hypot(R-r,v.h)+PI*(R*R+r*r);}]]],
+  ['Pyramid (rectangular base)',[['a','a'],['b','b'],['h','h']],[['V','V = a b h / 3',v=>v.a*v.b*v.h/3],['S','S = a b + a √(h² + b²/4) + b √(h² + a²/4)',v=>v.a*v.b+v.a*Math.hypot(v.h,v.b/2)+v.b*Math.hypot(v.h,v.a/2)]]],
+  ['Pyramid frustum (hopper)',[['top a₁','a1'],['top b₁','b1'],['bottom a₂','a2'],['bottom b₂','b2'],['h','h']],[['V','V = h/6 [a₁b₁ + a₂b₂ + (a₁ + a₂)(b₁ + b₂)]',v=>v.h/6*(v.a1*v.b1+v.a2*v.b2+(v.a1+v.a2)*(v.b1+v.b2))],
+     ['S','S = a₁b₁ + a₂b₂ + (a₁ + a₂) √(h² + ((b₁ − b₂)/2)²) + (b₁ + b₂) √(h² + ((a₁ − a₂)/2)²)',v=>v.a1*v.b1+v.a2*v.b2+(v.a1+v.a2)*Math.hypot(v.h,(v.b1-v.b2)/2)+(v.b1+v.b2)*Math.hypot(v.h,(v.a1-v.a2)/2)]]],
+  ['Sphere',[['d','d']],[['V','V = π d³ / 6',v=>PI*v.d**3/6],['S','S = π d²',v=>PI*v.d**2]]],
+  ['Hemisphere (solid)',[['d','d']],[['V','V = π d³ / 12',v=>PI*v.d**3/12],['S','S = 3π d² / 4',v=>3*PI*v.d**2/4]]],
+  ['Spherical cap',[['sphere d','d'],['cap height h','h']],[['V','V = π h² (3R − h) / 3',v=>PI*v.h**2*(3*v.d/2-v.h)/3],['S','S = 2π R h + π (2Rh − h²)',v=>{const R=v.d/2;return 2*PI*R*v.h+PI*(2*R*v.h-v.h**2);}]]],
+  ['Ellipsoid',[['a (full axis)','a'],['b','b'],['c','c']],[['V','V = π a b c / 6',v=>PI*v.a*v.b*v.c/6],['S','S ≈ 4π [(pᵏqᵏ + pᵏrᵏ + qᵏrᵏ)/3]^(1/k), k = 1.6, p = a/2 …',v=>{const k=1.6,p=v.a/2,q=v.b/2,r=v.c/2;return 4*PI*Math.pow(((p*q)**k+(p*r)**k+(q*r)**k)/3,1/k);}]]],
+  ['Torus (ring)',[['R (centre)','R'],['r (tube)','r']],[['V','V = 2π² R r²',v=>2*PI*PI*v.R*v.r**2],['S','S = 4π² R r',v=>4*PI*PI*v.R*v.r]]],
+ ]},
+ fig:{cols:[['A','Area'],['P','Perimeter'],['O','Other'],['M','Plate mass']],rows:[
+  ['Square',[['a','a']],[['A','A = a²',v=>v.a**2],['P','P = 4a',v=>4*v.a],['O','diagonal = a√2',v=>v.a*sq(2),'L']]],
+  ['Rectangle',[['L','L'],['W','W']],[['A','A = L·W',v=>v.L*v.W],['P','P = 2(L + W)',v=>2*(v.L+v.W)],['O','diagonal = √(L² + W²)',v=>Math.hypot(v.L,v.W),'L']]],
+  ['Triangle (3 sides)',[['a','a'],['b','b'],['c','c']],[['A','A = √[s(s−a)(s−b)(s−c)], s = P/2',v=>{const s=(v.a+v.b+v.c)/2;return sq(s*(s-v.a)*(s-v.b)*(s-v.c));}],['P','P = a + b + c',v=>v.a+v.b+v.c],['O','height on a = 2A / a',v=>{const s=(v.a+v.b+v.c)/2;return 2*sq(s*(s-v.a)*(s-v.b)*(s-v.c))/v.a;},'L']]],
+  ['Triangle (base, height)',[['b','b'],['h','h']],[['A','A = ½ b h',v=>v.b*v.h/2]]],
+  ['Parallelogram',[['base b','b'],['side a','a'],['height h','h']],[['A','A = b h',v=>v.b*v.h],['P','P = 2(a + b)',v=>2*(v.a+v.b)]]],
+  ['Trapezium',[['a','a'],['b','b'],['h','h'],['legs c','c'],['d','d']],[['A','A = ½ (a + b) h',v=>(v.a+v.b)/2*v.h],['P','P = a + b + c + d',v=>v.a+v.b+v.c+v.d]]],
+  ['Circle',[['d','d']],[['A','A = π d² / 4',v=>PI*v.d**2/4],['P','C = π d',v=>PI*v.d]]],
+  ['Annulus (ring)',[['D','D'],['d','d']],[['A','A = π (D² − d²) / 4',v=>PI*(v.D**2-v.d**2)/4],['P','P = π (D + d)',v=>PI*(v.D+v.d)]]],
+  ['Sector',[['r','r'],['θ (°)','th','deg']],[['A','A = (θ/360) π r²',v=>v.th/360*PI*v.r**2],['P','P = 2r + arc',v=>2*v.r+PI*v.r*v.th/180],['O','arc = π r θ / 180',v=>PI*v.r*v.th/180,'L']]],
+  ['Segment',[['r','r'],['θ (°)','th','deg']],[['A','A = (r²/2)(θπ/180 − sin θ)',v=>v.r**2/2*(v.th*PI/180-Math.sin(rad(v.th)))],['P','P = arc + chord',v=>PI*v.r*v.th/180+2*v.r*Math.sin(rad(v.th)/2)],['O','chord = 2r sin(θ/2); height = r(1 − cos(θ/2))',v=>2*v.r*Math.sin(rad(v.th)/2),'L',v=>v.r*(1-Math.cos(rad(v.th)/2))]]],
+  ['Ellipse',[['a (semi)','a'],['b (semi)','b']],[['A','A = π a b',v=>PI*v.a*v.b],['P','P ≈ π(a+b)[1 + 3h/(10 + √(4 − 3h))], h = ((a−b)/(a+b))²',v=>{const h=((v.a-v.b)/(v.a+v.b))**2;return PI*(v.a+v.b)*(1+3*h/(10+sq(4-3*h)));}]]],
+  ['Regular polygon',[['sides n','n','n'],['side a','a']],[['A','A = n a² / (4 tan(180°/n))',v=>v.n*v.a**2/(4*Math.tan(PI/v.n))],['P','P = n a',v=>v.n*v.a],['O','A/F = a / tan(180°/n); A/C = a / sin(180°/n)',v=>v.a/Math.tan(PI/v.n),'L',v=>v.a/Math.sin(PI/v.n)]]],
+  ['Hexagon (across flats)',[['A/F s','s']],[['A','A = (√3/2) s²',v=>sq(3)/2*v.s**2],['P','P = 2√3 s',v=>2*sq(3)*v.s],['O','A/C = 2s / √3',v=>2*v.s/sq(3),'L']]],
+ ]},
+ mech:{cols:[['R','Result']],rows:[
+  ['Torque from power',[['P (kW)','P','n'],['n (rpm)','n','n']],[['R','T = 9550 P / n',v=>9550*v.P/v.n,'X','N·m']]],
+  ['Power from torque',[['T (N·m)','T','n'],['n (rpm)','n','n']],[['R','P = T n / 9550',v=>v.T*v.n/9550,'X','kW']]],
+  ['Peripheral speed',[['D (m)','D','n'],['n (rpm)','n','n']],[['R','v = π D n / 60',v=>PI*v.D*v.n/60,'X','m/s']]],
+  ['Speed ratio (belt / gear)',[['n₁ (rpm)','a','n'],['D₁ or z₁','b','n'],['D₂ or z₂','c','n']],[['R','n₂ = n₁ D₁ / D₂',v=>v.a*v.b/v.c,'X','rpm']]],
+  ['Open belt length',[['C (mm)','C','n'],['D (mm)','D','n'],['d (mm)','d','n']],[['R','L = 2C + π(D + d)/2 + (D − d)²/(4C)',v=>2*v.C+PI*(v.D+v.d)/2+(v.D-v.d)**2/(4*v.C),'X','mm']]],
+  ['Centrifugal force',[['m (kg)','m','n'],['r (m)','r','n'],['n (rpm)','n','n']],[['R','F = m ω² r, ω = 2π n / 60',v=>v.m*(2*PI*v.n/60)**2*v.r,'X','N']]],
+  ['Force from pressure',[['p (bar)','p','n'],['d (mm)','d','n']],[['R','F = p π d² / 4',v=>v.p*1e5*PI*(v.d/1000)**2/4,'X','N']]],
+  ['Cylinder push / pull',[['p (bar)','p','n'],['bore D (mm)','D','n'],['rod d (mm)','d','n']],[['R','F_push = p π D²/4 · F_pull = p π (D² − d²)/4',v=>v.p*1e5*PI*(v.D/1000)**2/4,'X','N push',v=>v.p*1e5*PI*((v.D/1000)**2-(v.d/1000)**2)/4,'N pull']]],
+  ['Pipe flow velocity',[['Q (m³/h)','Q','n'],['ID (mm)','d','n']],[['R','v = Q / (π d² / 4)',v=>v.Q/3600/(PI*(v.d/1000)**2/4),'X','m/s']]],
+  ['Pipe ID for a velocity',[['Q (m³/h)','Q','n'],['v (m/s)','v','n']],[['R','d = √(4Q / (π v))',v=>1000*sq(4*v.Q/3600/(PI*v.v)),'X','mm']]],
+  ['Kinetic energy',[['m (kg)','m','n'],['v (m/s)','v','n']],[['R','E = ½ m v²',v=>0.5*v.m*v.v**2,'X','J']]],
+  ['Lifting power',[['m (kg)','m','n'],['v (m/s)','v','n'],['η','e','n']],[['R','P = m g v / η',v=>v.m*9.81*v.v/v.e/1000,'X','kW']]],
+  ['Thin-wall pressure vessel',[['p (bar)','p','n'],['D (mm)','D','n'],['t (mm)','t','n']],[['R','σ_hoop = p D / (2t) · σ_long = p D / (4t)',v=>v.p*0.1*v.D/(2*v.t),'X','MPa hoop',v=>v.p*0.1*v.D/(4*v.t),'MPa long.']]],
+ ]}};
+function fmt(x){if(!isFinite(x))return '—';const a=Math.abs(x);return a!==0&&(a>=1e10||a<1e-4)?x.toExponential(4):(+x.toPrecision(6)).toLocaleString('en-IN',{maximumFractionDigits:4});}
+const uOf=t=>{const s=document.getElementById('U-'+t);return s?{u:+s.value,n:s.selectedOptions[0].text}:{u:1,n:''};};
+function build(t){
+  const T=FX[t],{n}=uOf(t);
+  const head='<thead><tr><th>Shape</th><th>Dimensions</th>'+T.cols.map(c=>`<th>${c[1]}</th>`).join('')+'</tr></thead>';
+  const keep={};document.querySelectorAll(`#fx-${t} input`).forEach(e=>keep[e.dataset.i+'|'+e.dataset.id]=e.value);
+  document.getElementById('fx-'+t).innerHTML=head+'<tbody>'+T.rows.map((r,i)=>{const [name,ins,outs]=r;
+    const inp=ins.map(([lab,id,kind])=>`<span class="fx-in">${lab}${kind==='deg'||kind==='n'?'':' ('+n+')'}<input type="number" step="any" data-t="${t}" data-i="${i}" data-id="${id}" value="${keep[i+'|'+id]??''}"></span>`).join('');
+    const cells=T.cols.map(([k])=>{let o=outs.find(x=>x[0]===k);
+      if(k==='M'){const vo=outs.find(x=>x[0]===(t==='sol'?'V':'A'));if(!vo)return '<td class="o"></td>';o=['M',t==='sol'?'m = ρ V':'m = ρ A t',null];}
+      return o?`<td class="o" data-h="${(T.cols.find(c=>c[0]===k)||[,''])[1]}"><div class="fx-f">${o[1]}</div><div class="fx-v" id="r-${t}-${i}-${k}"><span class="fx-hint">enter dimensions</span></div></td>`:'<td class="o"></td>';}).join('');
+    return `<tr><td class="n">${name}${sketch(name)}</td><td>${inp}</td>${cells}</tr>`;}).join('')+'</tbody>';
+}
+function calc(t,i){
+  const r=FX[t].rows[i],v={};let ok=true;
+  document.querySelectorAll(`input[data-t="${t}"][data-i="${i}"]`).forEach(e=>{v[e.dataset.id]=parseFloat(e.value);if(!isFinite(v[e.dataset.id]))ok=false;});
+  const {u,n}=uOf(t), si=u/1000;
+  const put=(k,h)=>{const el=document.getElementById(`r-${t}-${i}-${k}`);if(el)el.innerHTML=h;};
+  if(!ok){r[2].forEach(o=>put(o[0],'<span class="fx-hint">enter dimensions</span>'));put('M','<span class="fx-hint">enter dimensions</span>');return;}
+  let base=NaN;
+  r[2].forEach(o=>{const [k,,f,kind,a,g,b]=o;const x=f(v);
+    if(t==='mech'){put(k,`<b>${fmt(x)}</b> ${a||''}`+(g?`<br><b>${fmt(g(v))}</b> ${b}`:''));return;}
+    if(kind==='L'){put(k,`<b>${fmt(x)}</b> ${n}`+(a?`<br><small>${fmt(a(v))} ${n}</small>`:''));return;}
+    if(k==='V'){base=x;put(k,`<b>${fmt(x)}</b> ${n}³`+(u===1000?'':`<br><small>${fmt(x*si**3)} m³ · ${fmt(x*si**3*1000)} L</small>`));return;}
+    if(k==='S'||k==='A'){if(k==='A')base=x;put(k,`<b>${fmt(x)}</b> ${n}²`+(u===1000?'':`<br><small>${fmt(x*si**2)} m²</small>`));return;}
+    if(k==='P'){put(k,`<b>${fmt(x)}</b> ${n}`);return;}});
+  if(t==='mech')return;
+  const rho=parseFloat(document.getElementById('rho-'+t).value);
+  if(t==='sol'){put('M',isFinite(rho)?`<b>${fmt(base*si**3*rho)}</b> kg`:'<span class="fx-hint">enter density</span>');}
+  else{const th=parseFloat(document.getElementById('thk-fig').value);if(document.getElementById(`r-${t}-${i}-M`))put('M',isFinite(rho)&&isFinite(th)?`<b>${fmt(base*si**2*th*si*rho)}</b> kg`:'<span class="fx-hint">enter thickness and density</span>');}
+}
+const all=t=>FX[t].rows.forEach((_,i)=>calc(t,i));
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d&&d.t!==undefined&&d.i!==undefined)calc(d.t,+d.i);
+  else if(e.target.classList.contains('fxRho')||e.target.id==='thk-fig')all(e.target.id.endsWith('sol')?'sol':'fig');});
+document.addEventListener('change',e=>{const el=e.target;if(el.classList.contains('fxU')){const t=el.id.slice(2);build(t);all(t);}
+  if(el.classList.contains('fxMat')){const t=el.dataset.t;if(el.value){document.getElementById('rho-'+t).value=el.value;}all(t);}});
+['sol','fig','mech'].forEach(t=>{build(t);all(t);});
+
+</script>
+</body>
+</html>
