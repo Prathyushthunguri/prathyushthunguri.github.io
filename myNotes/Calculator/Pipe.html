@@ -6,86 +6,87 @@
         <title>Pipe Sizes – ASME B36.10M</title>
         <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
         <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+        <link rel="stylesheet" href="../Notes-styles.css" />
         <style>
-            * { box-sizing: border-box; margin: 0; padding: 0; }
-            body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background: #e0e0e0;
-            display: flex; justify-content: center;
-            padding: 24px 12px; min-height: 100vh;
-            }
+            /* Pipe tool — page-specific layout */
             .card {
-            background: #fff; width: 100%; max-width: 960px;
-            border: 1px solid #aaa; box-shadow: 0 3px 12px rgba(0,0,0,0.18);
-            display: flex; flex-direction: column;
-            margin-top: 50px;
+              width: 100%;
+              max-width: 960px;
+              border: 1px solid #aaa;
+              box-shadow: 0 3px 12px rgba(0,0,0,0.18);
+              display: flex;
+              flex-direction: column;
+              margin: calc(var(--nav-h) + 16px) auto 24px;
+              padding: 0;
+              border-radius: 0;
             }
             .card-header {
-            background: #f2f2f2; border-bottom: 2px solid #bbb; padding: 10px 16px 8px;
+              background: #f2f2f2;
+              border-bottom: 2px solid #bbb;
+              padding: 10px 16px 8px;
             }
-            .card-header h1 { font-size: 15px; font-weight: 700; color: #111; }
+            .card-header h1 { font-size: 15px; font-weight: 700; color: #111; margin: 0; }
             .card-header .pipe-title { font-size: 13px; font-weight: 700; color: #1a1a1a; margin-top: 5px; }
             .card-header .pipe-weight { font-size: 11px; color: #444; margin-top: 2px; line-height: 1.7; }
 
             .body-row { display: flex; flex: 1; min-height: 0; }
 
             .left-col {
-            width: 280px; flex-shrink: 0; border-right: 2px solid #bbb;
-            display: flex; flex-direction: column;
+              width: 280px; flex-shrink: 0; border-right: 2px solid #bbb;
+              display: flex; flex-direction: column;
             }
             .info-title {
-            text-align: center; font-size: 12px; font-weight: 700; color: #333;
-            padding: 7px 6px; background: #f5f5f5; border-bottom: 1px solid #ddd;
-            text-transform: uppercase; letter-spacing: 0.5px;
+              text-align: center; font-size: 12px; font-weight: 700; color: #333;
+              padding: 7px 6px; background: #f5f5f5; border-bottom: 1px solid #ddd;
+              text-transform: uppercase; letter-spacing: 0.5px;
             }
             .sel-grid { display: grid; grid-template-columns: 1fr 1fr; }
             .sel-grid .sh {
-            text-align: center; font-size: 11px; font-weight: 600; color: #555;
-            padding: 6px 4px; background: #eee; border-bottom: 1px solid #ccc;
+              text-align: center; font-size: 11px; font-weight: 600; color: #555;
+              padding: 6px 4px; background: #eee; border-bottom: 1px solid #ccc;
             }
             .sel-grid .sh:first-child { border-right: 1px solid #ccc; }
-            .sel-grid .si { padding: 6px 6px; border-right: 1px solid #ddd; }
+            .sel-grid .si { padding: 6px; border-right: 1px solid #ddd; }
             .sel-grid .si:last-child { border-right: none; }
-            select {
-            width: 100%; border: 1px solid #bbb; border-radius: 3px;
-            padding: 6px 22px 6px 6px; font-size: 12px; font-weight: 600; color: #111;
-            background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5'%3E%3Cpath fill='%23555' d='M4.5 5L0 0h9z'/%3E%3C/svg%3E") no-repeat right 7px center;
-            appearance: none; cursor: pointer;
+            .sel-grid select {
+              width: 100%; border: 1px solid #bbb; border-radius: 3px;
+              padding: 6px 22px 6px 6px; font-size: 12px; font-weight: 600; color: #111;
+              background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5'%3E%3Cpath fill='%23555' d='M4.5 5L0 0h9z'/%3E%3C/svg%3E") no-repeat right 7px center;
+              appearance: none; cursor: pointer;
             }
-            select:focus { outline: 2px solid #3a80d2; }
+            .sel-grid select:focus { outline: 2px solid #3a80d2; }
 
             .out-row {
-            display: grid; grid-template-columns: 1fr 52px 80px;
-            border-bottom: 1px solid #eee;
+              display: grid; grid-template-columns: 1fr 52px 80px;
+              border-bottom: 1px solid #eee;
             }
             .out-row:last-child { border-bottom: none; }
             .rl { padding: 6px 8px; color: #333; font-weight: 600; background: #f8f8f8; border-right: 1px solid #eee; font-size: 11.5px; }
             .ru { padding: 6px 4px; color: #777; font-size: 10.5px; text-align: center; border-right: 1px solid #eee; background: #f3f3f3; }
-            .rv { padding: 6px 8px; font-weight: 700; color: #111; font-family: 'Courier New', monospace; font-size: 12px; }
+            .rv { padding: 6px 8px; font-weight: 700; color: #111; font-family: var(--font-mono); font-size: 12px; }
             .rv.dim { color: #999; font-weight: 400; font-family: inherit; }
             .rv.na  { color: #c0392b; font-family: inherit; font-size: 10px; font-weight: 600; }
 
             .right-col { flex: 1; display: flex; flex-direction: column; background: #fff; }
             .drawing-wrap {
-            flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px;
+              flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px;
             }
             #pipe-svg { width: 100%; max-width: 580px; display: block; }
             .placeholder { text-align: center; color: #bbb; font-size: 13px; padding: 60px 20px; width: 100%; }
             .std-label {
-            text-align: right; font-size: 10px; color: #999;
-            padding: 2px 12px 6px; font-style: italic; border-top: 1px solid #eee;
+              text-align: right; font-size: 10px; color: #999;
+              padding: 2px 12px 6px; font-style: italic; border-top: 1px solid #eee;
             }
             .card-footer {
-            background: #f0f0f0; border-top: 2px solid #bbb;
-            padding: 5px 14px; font-size: 10px; color: #777;
-            display: flex; justify-content: space-between;
+              background: #f0f0f0; border-top: 2px solid #bbb;
+              padding: 5px 14px; font-size: 10px; color: #777;
+              display: flex; justify-content: space-between;
             }
             @media (max-width: 640px) {
-            .body-row { flex-direction: column; }
-            .left-col { width: 100%; border-right: none; border-bottom: 2px solid #bbb; }
+              .body-row { flex-direction: column; }
+              .left-col { width: 100%; border-right: none; border-bottom: 2px solid #bbb; }
             }
         </style>
-        <link rel="stylesheet" href="../Notes-styles.css" />
     </head>
     <body>
         <nav class="top-navbar">
@@ -94,6 +95,8 @@
                 <button onclick='location.href = "../secret.html"'>Home</button>
             </div>
         </nav>
+<div style="max-width:960px;width:100%;box-sizing:border-box;padding:0 8px;margin:calc(var(--nav-h,56px) + 16px) auto 24px"><style>.tk-pane[data-group=ref]>.card{margin-top:0!important;margin-bottom:0!important}</style>
+<div class="tk-tabs" data-group="ref"><button class="active" data-pane="calc">Calculator</button><button data-pane="docs">Terminology &amp; Formulae</button></div><div class="tk-pane active" data-group="ref" data-pane="calc">
         <div class="card">
         <div class="card-header">
             <h1>ASME B36.10M Pipe</h1>
@@ -154,8 +157,8 @@
                 <div class="si">
                 <select id="Sch" onchange="update()">
                     <option value="">-- Sch --</option>
-                    <option value="0">5</option>
-                    <option value="1">10</option>
+                    <option value="0">5 / 5S</option>
+                    <option value="1">10 / 10S</option>
                     <option value="2">20</option>
                     <option value="3">30</option>
                     <option value="4">40</option>
@@ -170,7 +173,14 @@
                     <option value="13">XXS</option>
                 </select>
                 </div>
+                <div class="si">
+                <select id="Mat" onchange="update()" title="Material density for weight">
+                    <option value="7850">Carbon steel (7850 kg/m³)</option>
+                    <option value="7930">Stainless steel (7930 kg/m³)</option>
+                </select>
+                </div>
             </div>
+            <div class="note" style="font-size:11px;color:#777;margin:4px 0 8px">Sch 5 and 10 below 14" are the ASME B36.19M stainless 5S / 10S walls. Blank (N/A) means the schedule is not listed for that size.</div>
             <div id="output-rows">
                 <div class="out-row"><div class="rl">NB</div><div class="ru">inch</div><div class="rv dim" id="o-nb">—</div></div>
                 <div class="out-row"><div class="rl">OD</div><div class="ru">mm</div><div class="rv dim" id="o-od">—</div></div>
@@ -198,11 +208,13 @@
         </div>
         </div>
 
-        <script>
+        </div><div class="tk-pane" data-group="ref" data-pane="docs"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>Schedule</b>: A wall-thickness series for a given pipe size. A higher schedule has a thicker wall and smaller bore with the same outside diameter.</div><div style="margin:0 0 9px"><b>Nominal bore</b>: The size name of the pipe. Only from 14 inch upwards does it equal the actual outside diameter.</div><div style="margin:0 0 9px"><b>Barlow’s formula</b>: An estimate of the pressure a pipe wall can hold, P = 2 S t / D, using the allowable stress S.</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>NPS / NB</b></td><td>Nominal pipe size (inch) / nominal bore (mm)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>OD</b></td><td>Outside diameter (fixed for each NPS)</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>Sch</b></td><td>Schedule number (wall series) per ASME B36.10M; "S" suffix = B36.19M stainless</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>t</b></td><td>Wall thickness</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>ID</b></td><td>Inside diameter</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>A</b></td><td>Flow area</td><td style="white-space:nowrap">cm²</td></tr><tr><td style="white-space:nowrap"><b>W</b></td><td>Mass per metre (empty)</td><td style="white-space:nowrap">kg/m</td></tr><tr><td style="white-space:nowrap"><b>W<sub>w</sub></b></td><td>Mass of water in the pipe per metre</td><td style="white-space:nowrap">kg/m</td></tr><tr><td style="white-space:nowrap"><b>ρ</b></td><td>Material density: carbon steel 7850, stainless 7930</td><td style="white-space:nowrap">kg/m³</td></tr><tr><td style="white-space:nowrap"><b>STD / XS / XXS</b></td><td>Standard, extra-strong, double extra-strong walls</td><td style="white-space:nowrap">–</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">Pipe geometry and mass</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>ID = OD − 2 t</code></li><li style="margin-bottom:6px"><code>A = (π/4) ID²</code> (cm² with ID in cm)</li><li style="margin-bottom:6px"><code>W = (π/4)(OD² − ID²) ρ</code> (m, kg/m³)</li><li style="margin-bottom:6px"><code>W<sub>w</sub> = (π/4) ID² × 1000</code></li><li style="margin-bottom:6px"><code>Full pipe mass = W + W<sub>w</sub></code></li></ol></div><div class="tk-sub">Pressure (guide only, not computed)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>Barlow: P = 2 S t / OD</code></li><li style="margin-bottom:6px"><code>ASME B31.3: t = P D / (2 (S E W + P Y)) + c</code></li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">Dimensions from ASME B36.10M (carbon steel) and B36.19M (stainless, 5S/10S/40S/80S).</div></div></div></div>
+</div>
+<script>
             const Data = {
-            "6":   { NBinch:"1/8",   OD:10.3,   Thk:[0,1.24,0,1.45,1.73,0,2.41,0,0,0,0,0,0,0] },
-            "8":   { NBinch:"1/4",   OD:13.7,   Thk:[0,1.65,0,1.85,2.24,0,3.02,0,0,0,0,0,0,0] },
-            "10":  { NBinch:"3/8",   OD:17.1,   Thk:[0,1.65,0,1.85,2.31,0,3.2,0,0,0,0,0,0,0] },
+            "6":   { NBinch:"1/8",   OD:10.3,   Thk:[0,1.24,0,1.45,1.73,0,2.41,0,0,0,0,1.73,2.41,0] },
+            "8":   { NBinch:"1/4",   OD:13.7,   Thk:[0,1.65,0,1.85,2.24,0,3.02,0,0,0,0,2.24,3.02,0] },
+            "10":  { NBinch:"3/8",   OD:17.1,   Thk:[0,1.65,0,1.85,2.31,0,3.2,0,0,0,0,2.31,3.2,0] },
             "15":  { NBinch:"1/2",   OD:21.3,   Thk:[1.65,2.11,0,2.41,2.77,0,3.73,0,0,0,4.78,2.77,3.73,7.47] },
             "20":  { NBinch:"3/4",   OD:26.7,   Thk:[1.65,2.11,0,2.41,2.87,0,3.91,0,0,0,5.56,2.87,3.91,7.82] },
             "25":  { NBinch:"1",     OD:33.4,   Thk:[1.65,2.77,0,2.9,3.38,0,4.55,0,0,0,6.35,3.38,4.55,9.09] },
@@ -212,9 +224,9 @@
             "65":  { NBinch:"2 1/2", OD:73,     Thk:[2.11,3.05,0,4.78,5.16,0,7.01,0,0,0,9.53,5.16,7.01,14.02] },
             "80":  { NBinch:"3",     OD:88.9,   Thk:[2.11,3.05,0,4.78,5.49,0,7.62,0,0,0,11.13,5.49,7.62,15.24] },
             "90":  { NBinch:"3 1/2", OD:101.6,  Thk:[2.11,3.05,0,4.78,5.74,0,8.08,0,0,0,0,5.74,8.08,0] },
-            "100": { NBinch:"4",     OD:114.3,  Thk:[2.11,3.05,0,4.78,6.02,0,8.56,0,0,0,13.49,6.02,8.56,17.12] },
-            "125": { NBinch:"5",     OD:141.3,  Thk:[2.77,3.4,0,0,6.55,0,9.53,0,0,0,15.88,6.55,9.53,19.05] },
-            "150": { NBinch:"6",     OD:168.3,  Thk:[2.77,3.4,0,0,7.11,0,10.97,0,0,0,18.26,7.11,10.97,21.95] },
+            "100": { NBinch:"4",     OD:114.3,  Thk:[2.11,3.05,0,4.78,6.02,0,8.56,0,11.13,0,13.49,6.02,8.56,17.12] },
+            "125": { NBinch:"5",     OD:141.3,  Thk:[2.77,3.4,0,0,6.55,0,9.53,0,12.7,0,15.88,6.55,9.53,19.05] },
+            "150": { NBinch:"6",     OD:168.3,  Thk:[2.77,3.4,0,0,7.11,0,10.97,0,14.27,0,18.26,7.11,10.97,21.95] },
             "200": { NBinch:"8",     OD:219.1,  Thk:[2.77,3.76,6.35,7.04,8.18,10.31,12.7,15.09,18.26,20.62,23.01,8.18,12.7,22.23] },
             "250": { NBinch:"10",    OD:273,    Thk:[3.4,4.19,6.35,7.8,9.27,12.7,15.09,18.26,21.44,25.4,28.58,9.27,12.7,25.4] },
             "300": { NBinch:"12",    OD:323.8,  Thk:[3.96,4.57,6.35,8.38,10.31,14.27,17.48,21.44,25.4,28.58,33.32,9.53,12.7,25.4] },
@@ -224,8 +236,8 @@
             "500": { NBinch:"20",    OD:508,    Thk:[4.78,6.35,9.53,12.7,15.09,20.62,26.19,32.54,38.1,44.45,50.01,9.53,12.7,0] },
             "550": { NBinch:"22",    OD:559,    Thk:[4.78,6.35,9.53,12.7,0,22.23,28.58,34.93,41.28,47.63,53.98,9.53,12.7,0] },
             "600": { NBinch:"24",    OD:610,    Thk:[5.54,6.35,9.53,14.27,17.48,24.61,30.96,38.89,46.02,52.37,59.54,9.53,12.7,0] },
-            "650": { NBinch:"26",    OD:660,    Thk:[0,7.92,12.7,15.88,0,0,0,0,0,0,0,9.53,12.7,0] },
-            "700": { NBinch:"28",    OD:711,    Thk:[0,7.92,12.7,0,0,0,0,0,0,0,0,9.53,12.7,0] },
+            "650": { NBinch:"26",    OD:660,    Thk:[0,7.92,12.7,0,0,0,0,0,0,0,0,9.53,12.7,0] },
+            "700": { NBinch:"28",    OD:711,    Thk:[0,7.92,12.7,15.88,0,0,0,0,0,0,0,9.53,12.7,0] },
             "750": { NBinch:"30",    OD:762,    Thk:[6.35,7.92,12.7,15.88,0,0,0,0,0,0,0,9.53,12.7,0] },
             "800": { NBinch:"32",    OD:813,    Thk:[0,7.92,12.7,15.88,17.48,0,0,0,0,0,0,9.53,12.7,0] },
             "850": { NBinch:"34",    OD:864,    Thk:[0,7.92,12.7,15.88,17.48,0,0,0,0,0,0,9.53,12.7,0] },
@@ -261,7 +273,7 @@
 
                 const wtEl = document.getElementById('hdr-weight');
                 if (avail) {
-                    const aw = Math.PI/4*((d.OD/1000)**2-(id/1000)**2)*7850;
+                    const aw = Math.PI/4*((d.OD/1000)**2-(id/1000)**2)*(+document.getElementById('Mat').value||7850);
                     const ww = Math.PI/4*(id/1000)**2*1000;
                     wtEl.innerHTML = `Weight = ${aw.toFixed(2)} kg/m &nbsp;|&nbsp; Weight with water = ${(aw+ww).toFixed(2)} kg/m`;
                 } else { wtEl.innerHTML=''; }
@@ -281,7 +293,7 @@
                     setVal('o-thk', thk);
                     setVal('o-id',  id);
                     setVal('o-area',(Math.PI/4*(id/10)**2).toFixed(2));
-                    const aw=Math.PI/4*((d.OD/1000)**2-(id/1000)**2)*7850;
+                    const aw=Math.PI/4*((d.OD/1000)**2-(id/1000)**2)*(+document.getElementById('Mat').value||7850);
                     const ww=Math.PI/4*(id/1000)**2*1000;
                     setVal('o-wt',  aw.toFixed(2));
                     setVal('o-wtw', ww.toFixed(2));
@@ -508,5 +520,6 @@
             }
             });
         </script>
-    </body>
+    <script src="../tool-kit.js"></script>
+</body>
 </html>

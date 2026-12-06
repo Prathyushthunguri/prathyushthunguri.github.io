@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Screw Conveyor Sizing</title>
+  <link rel="stylesheet" href="../Notes-styles.css" />
+  <style>.main-container{max-width:1400px} .page-note{font-size:12.5px;color:#666;margin:0 0 16px;padding:10px 14px;background:#f9f9f9;border-left:4px solid #888;border-radius:0 4px 4px 0}</style>
+</head>
+<body>
+<nav class="top-navbar">
+  <div class="navbar-left">Screw Conveyor</div>
+  <div class="navbar-right">
+    <button onclick='location.href = "../secret.html"'>Home</button>
+  </div>
+</nav>
+<div class="main-container">
+  <p class="page-note">Screw conveyor capacity, speed and power to DIN 15262 / ISO 7119. Horizontal and mildly inclined (up to 20°) screws.</p>
+<div class="tk-tabs" data-group="main"><button class="active" data-pane="calc">Screw sizing</button><button data-pane="ral">RAL-fed screw power</button><button data-pane="docs">Terminology &amp; Formulae</button></div><div class="tk-pane active" data-group="main" data-pane="calc"><div class="tk-wrap"><div><div class="tk-card"><h3>Inputs</h3><div class="tk-sub">Duty</div><div class="tk-f"><label for="Q">Required capacity</label><input id="Q" type="number" step="any" value=""/><span class="u">t/h</span></div><div class="tk-f"><label for="rhob">Bulk density</label><input id="rhob" type="number" step="any" value=""/><span class="u">kg/m³</span></div><div class="tk-f"><label for="lam">Material (DIN 15262 λ)</label><select id="lam" class="wide"><option value="1.2">1.2 – flour, grain, sawdust (free-flowing, non-abrasive)</option><option value="1.6" selected>1.6 – granular: sugar, coffee, soda ash</option><option value="2.5">2.5 – lime, gypsum, salt, moderately abrasive</option><option value="4.0">4.0 – cement, ash, sand, ore (abrasive)</option></select></div><div class="tk-f"><label for="phi">Trough loading</label><select id="phi" class="wide"><option value="0.45">45 % – light, free-flowing, non-abrasive</option><option value="0.30" selected>30 % – average, mildly abrasive</option><option value="0.15">15 % – heavy, abrasive, sluggish</option></select></div><div class="tk-sub">Screw</div><div class="tk-f"><label for="D">Screw diameter</label><input id="D" type="number" step="any" value=""/><span class="u">mm</span></div><div class="tk-f"><label for="S">Pitch</label><input id="S" type="number" step="any" value=""/><span class="u">mm</span></div><div class="tk-f"><label for="n">Speed</label><input id="n" type="number" step="any" value=""/><span class="u">rpm</span></div><div class="tk-sub">Layout</div><div class="tk-f"><label for="L">Length (along screw)</label><input id="L" type="number" step="any" value=""/><span class="u">m</span></div><div class="tk-f"><label for="inc">Inclination <span style="font-weight:400;color:#888">(blank = 0)</span></label><input id="inc" type="number" step="any" value="" data-opt="0"/><span class="u">°</span></div><div class="tk-f"><label for="eta">Drive efficiency <span style="font-weight:400;color:#888">(blank = 0.9)</span></label><input id="eta" type="number" step="any" value="" data-opt="0.9"/><span class="u">–</span></div></div></div><div><div class="tk-card"><h3>Results</h3><div class="tk-res" id="kpis"></div><div id="msgs" style="margin-top:10px"></div></div><div class="tk-card"><h3>Capacity vs speed</h3><div class="tk-chart" id="ch1"></div></div></div></div></div><div class="tk-pane" data-group="main" data-pane="ral"><div class="tk-wrap"><div><div class="tk-card"><h3>RAL at the feed point</h3><div class="tk-f"><label for="r_src">RAL output known as</label><select id="r_src" class="wide"><option value="vol" selected>RAL size: volume × speed × fill</option><option value="direct">Direct output in kg/h</option></select></div><div class="tk-f"><label for="r_V">RAL swept volume</label><input id="r_V" type="number" step="any" value=""/><span class="u">L/rev</span></div><div class="tk-f"><label for="r_n">RAL speed</label><input id="r_n" type="number" step="any" value=""/><span class="u">rpm</span></div><div class="tk-f"><label for="r_eta">Pocket filling efficiency <span style="font-weight:400;color:#888">(blank = 0.7)</span></label><input id="r_eta" type="number" step="any" value="" data-opt="0.7"/><span class="u">–</span></div><div class="tk-f"><label for="r_Q">RAL output (direct)</label><input id="r_Q" type="number" step="any" value=""/><span class="u">kg/h</span></div><div class="tk-f"><label for="r_rho">Bulk density</label><input id="r_rho" type="number" step="any" value=""/><span class="u">kg/m³</span></div><div class="tk-f"><label for="r_lam">Material (DIN 15262 λ)</label><select id="r_lam" class="wide"><option value="1.2">1.2 – flour, grain, sawdust (free-flowing, non-abrasive)</option><option value="1.6" selected>1.6 – granular: sugar, coffee, soda ash</option><option value="2.5">2.5 – lime, gypsum, salt, moderately abrasive</option><option value="4.0">4.0 – cement, ash, sand, ore (abrasive)</option></select></div><div class="tk-f"><label for="r_phi">Max. allowed trough loading</label><select id="r_phi" class="wide"><option value="0.45">45 %</option><option value="0.30" selected>30 %</option><option value="0.15">15 %</option></select></div></div><div class="tk-card"><h3>Screw</h3><div class="tk-f"><label for="r_D">Screw diameter</label><input id="r_D" type="number" step="any" value=""/><span class="u">mm</span></div><div class="tk-f"><label for="r_ds">Shaft / pipe OD <span style="font-weight:400;color:#888">(blank = 60)</span></label><input id="r_ds" type="number" step="any" value="" data-opt="60"/><span class="u">mm</span></div><div class="tk-f"><label for="r_S">Pitch</label><input id="r_S" type="number" step="any" value=""/><span class="u">mm</span></div><div class="tk-f"><label for="r_sn">Screw speed</label><input id="r_sn" type="number" step="any" value=""/><span class="u">rpm</span></div><div class="tk-f"><label for="r_L">Length</label><input id="r_L" type="number" step="any" value=""/><span class="u">m</span></div><div class="tk-f"><label for="r_inc">Inclination <span style="font-weight:400;color:#888">(blank = 0)</span></label><input id="r_inc" type="number" step="any" value="" data-opt="0"/><span class="u">°</span></div><div class="tk-f"><label for="r_eta2">Drive efficiency <span style="font-weight:400;color:#888">(blank = 0.9)</span></label><input id="r_eta2" type="number" step="any" value="" data-opt="0.9"/><span class="u">–</span></div></div></div><div><div class="tk-card"><h3>Results</h3><div class="tk-res" id="r_kpis"></div><div id="r_msgs" style="margin-top:10px"></div></div><div class="tk-card"><h3>Trough fill vs screw speed</h3><div class="tk-chart" id="r_ch"></div></div><div class="tk-card"><h3>Feed → screw</h3><div id="r_anim"></div></div></div></div></div><div class="tk-pane" data-group="main" data-pane="docs"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>Trough loading (fill)</b>: The share of the trough cross-section occupied by material. Typically 15–45 %, depending on how abrasive and free-flowing the material is.</div><div style="margin:0 0 9px"><b>Pitch</b>: The axial distance moved by one turn of the flight. Standard pitch equals the screw diameter; short pitch is used on inclines and feeders.</div><div style="margin:0 0 9px"><b>Material factor (F<sub>m</sub>)</b>: An empirical factor for how hard the material is to convey, covering friction, abrasion and stickiness. It scales the material-moving power.</div><div style="margin:0 0 9px"><b>Friction (no-load) power</b>: The power to turn the empty screw against bearing and hanger friction, independent of the material.</div><div style="margin:0 0 9px"><b>Flood feeding</b>: When the inlet sees a full head of material, the screw takes whatever its flights can carry. A metered feed (such as a rotary valve) sets the actual capacity and fill instead.</div><div style="margin:0 0 9px"><b>Incline derating</b>: Capacity drops as the incline increases because material slips back over the flights.</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>Q</b></td><td>Capacity</td><td style="white-space:nowrap">t/h</td></tr><tr><td style="white-space:nowrap"><b>D</b></td><td>Screw (flight) diameter</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>S</b></td><td>Pitch</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>n</b></td><td>Screw speed</td><td style="white-space:nowrap">rpm</td></tr><tr><td style="white-space:nowrap"><b>φ</b></td><td>Trough loading (fill factor): 0.45, 0.30 or 0.15</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>ρ<sub>b</sub></b></td><td>Bulk density</td><td style="white-space:nowrap">kg/m³</td></tr><tr><td style="white-space:nowrap"><b>C</b></td><td>Inclination factor</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>λ</b></td><td>Progress (material) resistance coefficient, DIN 15262</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>L, L<sub>h</sub>, H</b></td><td>Screw length; horizontal projection; lift height</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>P<sub>H</sub></b></td><td>Power to move the material</td><td style="white-space:nowrap">kW</td></tr><tr><td style="white-space:nowrap"><b>P<sub>N</sub></b></td><td>No-load (drive) power</td><td style="white-space:nowrap">kW</td></tr><tr><td style="white-space:nowrap"><b>P<sub>St</sub></b></td><td>Power to lift the material</td><td style="white-space:nowrap">kW</td></tr><tr><td style="white-space:nowrap"><b>n<sub>max</sub></b></td><td>Maximum recommended speed</td><td style="white-space:nowrap">rpm</td></tr><tr><td style="white-space:nowrap"><b>T</b></td><td>Shaft torque</td><td style="white-space:nowrap">N·m</td></tr><tr><td style="white-space:nowrap"><b>V<sub>RAL</sub></b></td><td>RAL swept (pocket) volume per revolution</td><td style="white-space:nowrap">L/rev</td></tr><tr><td style="white-space:nowrap"><b>n<sub>RAL</sub></b></td><td>RAL rotor speed</td><td style="white-space:nowrap">rpm</td></tr><tr><td style="white-space:nowrap"><b>η<sub>v</sub></b></td><td>RAL pocket filling efficiency</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>d<sub>s</sub></b></td><td>Screw shaft / pipe outside diameter</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>φ<sub>act</sub></b></td><td>Actual trough fill produced by the feed</td><td style="white-space:nowrap">–</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">Capacity</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>Q = 60 · (π/4) D² · S · n · φ · ρ<sub>b</sub> · C / 1000</code> (t/h)</li><li style="margin-bottom:6px"><code>n<sub>req</sub> = Q<sub>req</sub> / (60 (π/4) D² S φ ρ<sub>b</sub> C / 1000)</code></li><li style="margin-bottom:6px">C = 1.0 (0°), 0.9 (5°), 0.8 (10°), 0.7 (15°), 0.6 (20°), 0.5 (25°), 0.4 (30°), linear between</li></ol></div><div class="tk-sub">Speed limit</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>n<sub>max</sub> ≈ A / √D</code> (D in m); A = 50 (φ 45 %), 45 (φ 30 %), 30 (φ 15 %)</li></ol></div><div class="tk-sub">RAL-fed screw (starve-fed by a rotary valve)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>Q<sub>RAL</sub> = 60 V<sub>RAL</sub> n<sub>RAL</sub> η<sub>v</sub> ρ<sub>b</sub> / 10⁶</code> (t/h; V in L/rev)</li><li style="margin-bottom:6px"><code>Q<sub>100</sub> = 60 (π/4)(D² − d<sub>s</sub>²) S n ρ<sub>b</sub> C / 1000</code> (screw full)</li><li style="margin-bottom:6px"><code>Fill φ<sub>act</sub> = Q<sub>RAL</sub> / Q<sub>100</sub></code> — must stay ≤ allowed φ</li><li style="margin-bottom:6px"><code>n<sub>min</sub> = Q<sub>RAL</sub> / (φ<sub>allow</sub> · Q<sub>100</sub>/n)</code> (slowest speed without over-filling)</li><li style="margin-bottom:6px"><code>v = S n / 60</code>, <code>t = L / v</code> (axial speed, transit time)</li><li style="margin-bottom:6px">Power uses the same DIN 15262 terms below with Q = Q<sub>RAL</sub>: material power depends on mass flow, not on screw speed</li></ol></div><div class="tk-sub">Power (DIN 15262)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>L<sub>h</sub> = L cos α</code>, <code>H = L sin α</code></li><li style="margin-bottom:6px"><code>P<sub>H</sub> = Q L<sub>h</sub> λ / 367</code></li><li style="margin-bottom:6px"><code>P<sub>N</sub> = D L / 20</code></li><li style="margin-bottom:6px"><code>P<sub>St</sub> = Q H / 367</code></li><li style="margin-bottom:6px"><code>P = P<sub>H</sub> + P<sub>N</sub> + P<sub>St</sub></code></li><li style="margin-bottom:6px"><code>Motor = next IEC size ≥ P / η</code>; installed often 1.5–2 × for full-trough starting</li><li style="margin-bottom:6px"><code>T = 9550 P / (η n)</code></li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">λ values: 1.2 flour, grain, sawdust; 1.6 sugar, coffee, soda ash; 2.5 lime, gypsum, salt; 4.0 cement, ash, sand, ore. Method valid up to about 20° inclination.</div></div></div></div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyAnM5WNhE7bZ0pX8eLnLYeR1XM2G6oPAdU",
+    authDomain: "personal-workspace-d39d0.firebaseapp.com",
+    projectId: "personal-workspace-d39d0",
+    appId: "1:452604878835:web:58eca163a927aa6d16fc86"
+  };
+  const auth = getAuth(initializeApp(firebaseConfig));
+  onAuthStateChanged(auth, (user) => {
+    if (!user) window.location.href = "../login.html";
+  });
+</script>
+<script src="../tool-kit.js"></script>
+<script>
+
+const IEC=[0.37,0.55,0.75,1.1,1.5,2.2,3,4,5.5,7.5,11,15,18.5,22,30,37,45,55,75];
+const CI=[[0,1],[5,.9],[10,.8],[15,.7],[20,.6],[25,.5],[30,.4]];
+const lerp=(t,x)=>{if(x<=t[0][0])return t[0][1];for(let i=1;i<t.length;i++)if(x<=t[i][0])return t[i-1][1]+(t[i][1]-t[i-1][1])*(x-t[i-1][0])/(t[i][0]-t[i-1][0]);return t[t.length-1][1];};
+function run(){
+  const Qr=TK.v('Q'),rhob=TK.v('rhob'),lam=TK.v('lam'),phi=TK.v('phi'),D=TK.v('D')/1000,S=TK.v('S')/1000,n=TK.v('n'),L=TK.v('L'),inc=TK.v('inc'),eta=TK.v('eta');
+  const C=lerp(CI,inc), k=60*Math.PI/4*D*D*S*phi*rhob*C/1000; // t/h per rpm
+  const Q=k*n, nreq=Qr/k, A=phi>=0.45?50:phi>=0.3?45:30, nmax=A/Math.sqrt(D);
+  const Lh=L*Math.cos(inc*Math.PI/180), H=L*Math.sin(inc*Math.PI/180), Qd=Qr>0?Qr:Q;
+  const PH=Qd*Lh*lam/367, PN=D*L/20, PSt=Qd*H/367, P=PH+PN+PSt, mot=IEC.find(x=>x>=P/eta)||NaN, nUse=Qr>0?nreq:n, T=P/eta*9550/Math.max(nUse,1);
+  TK.set('kpis',TK.kpi('Capacity at '+TK.fmt(n,0)+' rpm',TK.fmt(Q,2),'t/h')+TK.kpi('Speed for required capacity',TK.fmt(nreq,1),'rpm',nreq>nmax?'bad':'ok')+TK.kpi('Max. recommended speed',TK.fmt(nmax,0),'rpm')+
+    TK.kpi('Inclination factor',TK.fmt(C,2),'')+TK.kpi('Power: material + no-load + lift',TK.fmt(PH,2)+' + '+TK.fmt(PN,2)+' + '+TK.fmt(PSt,2),'kW')+TK.kpi('Shaft power',TK.fmt(P,2),'kW')+TK.kpi('Motor (IEC)',TK.fmt(mot,2),'kW')+TK.kpi('Shaft torque',TK.fmt(T,0),'N·m'));
+  let m=''; if(nreq>nmax) m+=TK.msg(`Required speed ${TK.fmt(nreq,0)} rpm exceeds the recommended ${TK.fmt(nmax,0)} rpm. Use a larger diameter or a higher loading only if the material allows.`,'e');
+  if(inc>20) m+=TK.msg('Inclination above 20°: this method is not reliable. Treat as a steep/vertical screw.','e');
+  if(S/D<0.5||S/D>1.0) m+=TK.msg('Pitch outside 0.5–1.0 × D: unusual. Standard pitch = D; short pitch (0.5–0.67 D) for inclined screws and feeders.','w');
+  m+=TK.msg('DIN power is steady running power. For starting a full trough, hanger-bearing drag and product build-up, practice is to install 1.5–2 × this (next size up: '+TK.fmt(IEC.find(x=>x>=1.5*P/eta),2)+' kW).','i');
+  TK.set('msgs',m);
+  const pts=[],rTop=Math.min(Math.max(nmax,n,nreq)*1.2,1e6)||1;for(let r=0;r<=rTop;r+=rTop/150)pts.push([r,k*r]);
+  TK.chart('ch1',[{pts,color:'#2c6fbb',label:'Capacity'}],{xlab:'Speed (rpm)',ylab:'Capacity (t/h)',ymin:0,vlines:[{x:nmax,label:'n max',color:'#c0392b'}],hlines:Qr>0?[{y:Qr,label:'required'}]:[],marks:Qr>0?[{x:nreq,y:Qr,label:TK.fmt(nreq,0)+' rpm'}]:[]});
+}
+TK.bind(run,'.tk-pane[data-group="main"][data-pane="calc"]');
+function rRun(){
+  const src=TK.s('r_src'), rho=TK.v('r_rho'), lam=TK.v('r_lam'), phiA=TK.v('r_phi');
+  const Qral = src==='direct' ? TK.v('r_Q')/1000 : 60*TK.v('r_V')*TK.v('r_n')*TK.v('r_eta')*rho/1e6;
+  const D=TK.v('r_D')/1000, ds=TK.v('r_ds')/1000, S=TK.v('r_S')/1000, n=TK.v('r_sn'), L=TK.v('r_L'), inc=TK.v('r_inc'), eta=TK.v('r_eta2');
+  const C=lerp(CI,inc), k100=60*Math.PI/4*(D*D-ds*ds)*S*rho*C/1000, Q100=k100*n, fill=Qral/Q100;
+  const nmin=Qral/(phiA*k100), A=phiA>=0.45?50:phiA>=0.3?45:30, nmax=A/Math.sqrt(D);
+  const v=S*n/60, t=L/v, Lh=L*Math.cos(inc*Math.PI/180), H=L*Math.sin(inc*Math.PI/180);
+  const PH=Qral*Lh*lam/367, PN=D*L/20, PSt=Qral*H/367, P=PH+PN+PSt, mot=IEC.find(x=>x>=P/eta)||NaN, mot2=IEC.find(x=>x>=1.5*P/eta)||NaN, T=P/eta*9550/Math.max(n,1);
+  TK.set('r_kpis',TK.kpi('RAL output',TK.fmt(Qral*1000,0),'kg/h')+TK.kpi('Screw capacity if 100 % full',TK.fmt(Q100,2),'t/h')+
+    TK.kpi('Actual trough fill',TK.fmt(fill*100,1),'%',fill>phiA?'bad':'ok')+TK.kpi('Min. screw speed (fill ≤ '+TK.fmt(phiA*100,0)+' %)',TK.fmt(nmin,1),'rpm',n<nmin?'bad':'ok')+
+    TK.kpi('Axial speed / transit time',TK.fmt(v,2)+' m/s · '+TK.fmt(t,0)+' s','')+TK.kpi('Power: material + no-load + lift',TK.fmt(PH,2)+' + '+TK.fmt(PN,2)+' + '+TK.fmt(PSt,2),'kW')+
+    TK.kpi('Shaft power',TK.fmt(P,2),'kW')+TK.kpi('Shaft torque at '+TK.fmt(n,0)+' rpm',TK.fmt(T,0),'N·m')+TK.kpi('Motor: running / with start margin',TK.fmt(mot,2)+' / '+TK.fmt(mot2,2),'kW'));
+  let m='';
+  if(fill>1) m+=TK.msg('The RAL delivers more than the screw can carry even when full. The inlet will flood and choke. Increase screw speed, pitch or diameter.','e');
+  else if(fill>phiA) m+=TK.msg(`Fill ${TK.fmt(fill*100,0)} % is above the allowed ${TK.fmt(phiA*100,0)} %. Run the screw at ≥ ${TK.fmt(nmin,0)} rpm, or use a bigger screw. Over-filled screws carry material over the hanger bearings and power rises sharply.`,'e');
+  else m+=TK.msg(`Screw is starve-fed at ${TK.fmt(fill*100,0)} % fill: OK. The RAL sets the throughput; the screw speed only sets the fill level.`,'s');
+  if(n>nmax) m+=TK.msg(`Screw speed is above the recommended ${TK.fmt(nmax,0)} rpm for this loading class.`,'w');
+  if(inc>20) m+=TK.msg('Inclination above 20°: this method is not reliable.','e');
+  m+=TK.msg('Material power depends on mass flow (set by the RAL), not on screw speed. Speed changes the torque and the fill level. Size the motor with the start margin if the screw can be stopped full.','i');
+  TK.set('r_msgs',m);
+  const pts=[];const top=Math.max(nmax,n,nmin)*1.3;for(let r=Math.max(1,nmin*0.4);r<=top;r+=top/120)pts.push([r,Math.min(150,100*Qral/(k100*r))]);
+  TK.chart('r_ch',[{pts,color:'#2c6fbb',label:'Fill %'}],{xlab:'Screw speed (rpm)',ylab:'Trough fill (%)',ymin:0,hlines:[{y:phiA*100,label:'allowed'}],vlines:[{x:nmax,label:'n max',color:'#c0392b'}],marks:[{x:n,y:Math.min(150,fill*100),label:TK.fmt(n,0)+' rpm'}]});
+  anim(fill, TK.v('r_n')||20, n, S/D);
+}
+// simple feed animation: RAL rotor spinning above an inlet, screw flights moving, fill level drawn
+let AN={a:0,b:0,fill:.3,rn:20,sn:40,t0:0};
+function anim(fill,rn,sn){AN.fill=fill;AN.rn=TK.s('r_src')==='direct'?20:rn;AN.sn=sn;if(!AN.t0){AN.t0=1;requestAnimationFrame(step);}}
+function step(ts){
+  const el=document.getElementById('r_anim'); if(!el){return;}
+  const dt=AN.last?Math.min(0.05,(ts-AN.last)/1000):0; AN.last=ts;
+  AN.a+=dt*AN.rn/60*2*Math.PI*0.5; AN.b+=dt*AN.sn/60*40*0.5;
+  const W=640,H=230,y0=150,R=30,cx=100,cy=42, f=Math.max(0,Math.min(1,AN.fill));
+  let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:700px;display:block;margin:auto">`;
+  // RAL body + rotor
+  s+=`<rect x="${cx-R-8}" y="${cy-R-8}" width="${2*R+16}" height="${2*R+16}" rx="6" fill="#eef2f7" stroke="#555"/>`;
+  for(let i=0;i<8;i++){const t=AN.a+i*Math.PI/4;s+=`<line x1="${cx}" y1="${cy}" x2="${cx+R*Math.cos(t)}" y2="${cy+R*Math.sin(t)}" stroke="#2c6fbb" stroke-width="3"/>`;}
+  s+=`<circle cx="${cx}" cy="${cy}" r="6" fill="#2c6fbb"/>`;
+  s+=`<rect x="${cx-14}" y="${cy+R+8}" width="28" height="${y0-30-(cy+R+8)}" fill="#c9a66b" opacity=".55"/>`;
+  // trough
+  const x1=60,x2=600,top=y0-30,bot=y0+30;
+  s+=`<path d="M${x1},${top} V${bot} H${x2} V${top}" fill="none" stroke="#555" stroke-width="2"/>`;
+  const lvl=bot-f*60; s+=`<rect x="${x1+1}" y="${lvl}" width="${x2-x1-2}" height="${bot-lvl}" fill="#c9a66b" opacity="${f>1?.9:.55}"/>`;
+  // flights (sine-like zigzag moving)
+  const pitch=40; let p=''; for(let x=x1-pitch+(AN.b%pitch);x<x2;x+=pitch){p+=`M${x},${top+2} L${x+pitch/2},${bot-2} `;}
+  s+=`<defs><clipPath id="trc"><rect x="${x1}" y="${top}" width="${x2-x1}" height="60"/></clipPath></defs><path clip-path="url(#trc)" d="${p}" stroke="#333" stroke-width="2.5" fill="none"/><line x1="${x1}" y1="${y0}" x2="${x2+20}" y2="${y0}" stroke="#333" stroke-width="6"/>`;
+  s+=`<path d="M${x2-30},${bot} v22 h24 v-22" fill="none" stroke="#555"/><text x="${x2-60}" y="${bot+38}" font-size="11" fill="#333">discharge</text>`;
+  s+=`<text x="${cx+R+16}" y="${cy}" font-size="12" fill="#333">RAL</text><text x="${x1+150}" y="${top-8}" font-size="12" fill="#333">trough fill ${TK.fmt(f*100,0)} %</text>`;
+  s+='</svg>'; el.innerHTML=s; requestAnimationFrame(step);
+}
+function rFade(){const d=TK.s('r_src')==='direct';['r_V','r_n','r_eta'].forEach(id=>document.getElementById(id).closest('.tk-f').style.display=d?'none':'');document.getElementById('r_Q').closest('.tk-f').style.display=d?'':'none';}
+document.addEventListener('input',e=>{if(e.target.id==='r_src')rFade();},true); rFade();
+TK.bind(rRun,'.tk-pane[data-pane="ral"]');
+
+</script>
+</body>
+</html>

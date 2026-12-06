@@ -6,145 +6,53 @@
 <title>Bearing Design Configurator</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+<link rel="stylesheet" href="../Notes-styles.css" />
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --bg: #f4f4f4;
-    --panel: #ffffff;
-    --panel2: #f9f9f9;
-    --border: #cccccc;
-    --accent: #cc0000;
+  
+  /* Step 3 chrome alignment */
+  .btn-primary { background: #222; color: #fff; }
+  .btn-primary:hover { background: #444; }
+  .card-title { border-bottom-color: #222; color: #222; }
+:root {
+    --accent: #222222;
     --accent2: #b85c00;
-    --accent3: #1a6496;
-    --text: #333333;
-    --text-dim: #666666;
-    --green: #2d6a2d;
-    --green-bg: #eaf4ea;
-    --red: #cc0000;
-    --red-bg: #fdecea;
-    --warn-bg: #fff8f2;
-    --font-head: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    --font-mono: 'Courier New', Courier, monospace;
-    --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --accent3: #555555;
+    --red: #9b2c2c;
+    --red-bg: #f5e8e8;
+    --font-head: var(--font);
+    --font-body: var(--font);
   }
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
-    min-height: 100vh;
-  }
-
-  /* ── Top Navbar ── */
-  .top-navbar {
-    position: fixed; top: 0; width: 100%;
-    background-color: #222; color: #fff;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 12px 20px; z-index: 1000;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-  }
-  .navbar-left { font-size: 18px; font-weight: bold; display: flex; align-items: center; gap: 10px; }
-  .navbar-left svg { width: 22px; height: 22px; fill: #cc0000; }
-  .navbar-right { display: flex; gap: 8px; }
-  .navbar-right button {
-    background: #444; color: white; border: none;
-    padding: 7px 14px; cursor: pointer; font-size: 13px; border-radius: 3px;
-  }
-  .navbar-right button:hover { background-color: #cc0000; }
-
-  .container {
-    max-width: 1200px;
-    margin: 72px auto 40px auto;
-    padding: 20px;
-    background-color: #ffffff;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    border-radius: 12px;
-  }
-  @media(max-width:768px) { .container { margin: 80px 10px 20px; padding: 15px; } }
-
-  /* ── Old header — hidden, replaced by navbar ── */
+  .navbar-left svg { width: 22px; height: 22px; fill: #cccccc; }
+  .navbar-right button:hover { background-color: #666; }
+  .container { max-width: 1200px; }
   header { display: none; }
 
-  /* ── Tab bar (MOC style) ── */
-  .tabs {
-    display: flex; flex-wrap: wrap; gap: 4px;
-    margin-bottom: 20px; border-bottom: 2px solid #ccc;
-    background: transparent; border-top: none; border-left: none; border-right: none;
-    padding: 0;
-  }
-  .tab-btn {
-    background: #eeeeee; color: #444; border: 1px solid #ccc;
-    border-bottom: none; padding: 8px 16px; cursor: pointer;
-    font-size: 13px; border-radius: 6px 6px 0 0;
-    font-family: var(--font-body); transition: background 0.2s;
-    flex: unset; min-width: unset; letter-spacing: normal; text-transform: none;
-  }
-  .tab-btn:hover:not(.active) { background: #dddddd; color: #222; }
-  .tab-btn.active {
-    background: #ffffff; color: #222; font-weight: bold;
-    border-bottom: 2px solid #fff; margin-bottom: -2px;
-  }
-
-  /* ── Panels ── */
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; animation: fadeIn .25s ease; }
+  .tab-panel.active { animation: fadeIn .25s ease; }
   @keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
 
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
-  @media(max-width:800px) { .grid-2, .grid-3 { grid-template-columns:1fr; } }
-
-  /* ── Cards ── */
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 20px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-  }
-  .card-title {
-    font-size: 13px; font-weight: bold;
-    color: #222;
-    margin-bottom: 16px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--accent);
-    display: flex; align-items: center; gap: 8px;
-    text-transform: uppercase; letter-spacing: 0.5px;
-  }
-
-  /* ── Form elements ── */
-  .field { margin-bottom: 14px; }
   .field label {
-    display: block; margin-bottom: 5px;
-    font-size: 12px; font-weight: 600;
     color: var(--text-dim);
     text-transform: uppercase; letter-spacing: 0.5px;
   }
   .field label span { color: var(--accent3); margin-left: 4px; font-family: var(--font-mono); font-size: 10px; }
   .field input, .field select {
     width: 100%;
-    background: #fff; border: 1px solid #ccc;
-    color: var(--text); font-family: var(--font-mono); font-size: 14px;
-    padding: 8px 10px; border-radius: 4px;
-    outline: none; transition: border-color .2s;
+    font-family: var(--font-mono); font-size: 14px;
+    padding: 8px 10px;
   }
-  .field input:focus, .field select:focus { border-color: var(--accent3); box-shadow: 0 0 0 2px rgba(26,100,150,0.1); }
+  .field input:focus, .field select:focus { border-color: #888; box-shadow: 0 0 0 2px rgba(0,0,0,0.08); }
 
-  /* ── Buttons ── */
   .btn {
     display: inline-flex; align-items: center; gap: 8px;
     padding: 9px 22px;
-    font-family: var(--font-body); font-size: 13px; font-weight: 600;
-    border: none; cursor: pointer; border-radius: 4px;
-    transition: all .2s;
+    font-size: 13px; font-weight: 600;
   }
   .btn-primary { background: var(--accent); color: #fff; }
-  .btn-primary:hover { background: #aa0000; }
+  .btn-primary:hover { background: #444444; }
   .btn-secondary { background: #eeeeee; color: #444; border: 1px solid #ccc; }
   .btn-secondary:hover { background: #dddddd; color: #222; }
 
-  /* ── Results ── */
   .result-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-top: 16px; }
   .result-item {
     background: var(--panel2); border: 1px solid var(--border);
@@ -170,16 +78,11 @@
   .verdict-box.bad { border-color: var(--red); background: var(--red-bg); }
   .verdict-box.warn { border-color: var(--accent2); background: var(--warn-bg); }
 
-  /* ── Formula box ── */
   .formula-box {
-    background: #f2f2f2; border: 1px solid #ddd; border-left: 4px solid var(--accent3);
-    border-radius: 0 4px 4px 0; padding: 12px 16px;
-    font-family: var(--font-mono); font-size: 13px;
-    color: #1a6496; margin-bottom: 16px;
-    line-height: 2;
+    background: #f2f2f2; border: 1px solid #ddd; border-left: 4px solid #888;
+    color: #444; line-height: 2;
   }
 
-  /* ── Bearing selector cards ── */
   .bearing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
   .bearing-card {
     background: #fafafa; border: 1px solid var(--border);
@@ -189,7 +92,7 @@
     box-shadow: 0 1px 4px rgba(0,0,0,0.06);
   }
   .bearing-card:hover { border-color: #999; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
-  .bearing-card.selected { border-color: var(--accent); background: #fff5f5; border-left: 4px solid var(--accent); }
+  .bearing-card.selected { border-color: var(--accent); background: #f5f5f5; border-left: 4px solid var(--accent); }
   .bearing-card .bc-icon { font-size: 26px; margin-bottom: 8px; }
   .bearing-card .bc-name { font-weight: 700; font-size: 14px; color: #222; }
   .bearing-card .bc-tag {
@@ -197,7 +100,7 @@
     font-size: 10px; font-weight: bold; text-transform: uppercase;
     padding: 2px 8px; border-radius: 3px; border: 1px solid #ccc;
   }
-  .tag-radial { background: #e8f4fd; color: #1a6496; border-color: #b8d8ee; }
+  .tag-radial { background: #e8f4fd; color: #444; border-color: #b8d8ee; }
   .tag-thrust { background: #fefce8; color: #7a6000; border-color: #ddd09a; }
   .tag-combo { background: var(--green-bg); color: var(--green); border-color: #b0d4b0; }
   .bearing-card .bc-desc { font-size: 11px; color: var(--text-dim); margin-top: 6px; line-height: 1.5; }
@@ -209,7 +112,6 @@
   }
   .bearing-card.selected .bc-check { display: grid; }
 
-  /* ── Designation decoder ── */
   .desig-display {
     background: #f9f9f9; border: 1px solid #ddd;
     padding: 16px; border-radius: 6px; margin-bottom: 16px;
@@ -221,7 +123,7 @@
     border-radius: 4px; text-align: center; min-width: 40px;
     transition: background .2s; border: 1px solid #ccc;
   }
-  .seg-prefix { background: #e8f4fd; color: #1a6496; border-color: #b8d8ee; }
+  .seg-prefix { background: #e8f4fd; color: #444; border-color: #b8d8ee; }
   .seg-type { background: #fdecea; color: #9b2c2c; border-color: #f0b8b8; }
   .seg-series { background: #fefce8; color: #7a6000; border-color: #ddd09a; }
   .seg-bore { background: var(--green-bg); color: var(--green); border-color: #b0d4b0; }
@@ -230,7 +132,6 @@
   .dl-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-dim); }
   .dl-dot { width: 10px; height: 10px; border-radius: 2px; }
 
-  /* ── Section header ── */
   .section-label {
     font-size: 12px; font-weight: bold;
     color: #444; text-transform: uppercase; letter-spacing: 1px;
@@ -239,27 +140,19 @@
   }
   .section-label::after { display: none; }
 
-  /* ── Trumpler criteria bars ── */
   .criteria-row { margin-bottom: 14px; }
   .criteria-row .cr-label { font-size: 12px; color: var(--text-dim); margin-bottom: 5px; display: flex; justify-content: space-between; }
   .cr-bar-bg { height: 6px; background: #e0e0e0; border-radius: 3px; overflow: hidden; }
   .cr-bar-fill { height: 100%; border-radius: 3px; transition: width .6s ease; }
   .bar-good { background: #4caf7d; }
   .bar-warn { background: #b85c00; }
-  .bar-bad { background: #cc0000; }
+  .bar-bad { background: #9b2c2c; }
 
-  /* ── Responsive tweaks ── */
   .actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
-
   .hidden { display: none !important; }
 
-  /* ── Weibull table ── */
-  #weibullTable { border-collapse: collapse; }
-  #weibullTable th, #weibullTable td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; font-size: 13px; }
-  #weibullTable th { background: #f2f2f2; font-weight: bold; color: #cc0000; }
-  #weibullTable tr:nth-child(even) { background: #fafafa; }
+  #weibullTable th { color: #222; }
 
-  /* scrollbar */
   ::-webkit-scrollbar { width: 6px; }
   ::-webkit-scrollbar-track { background: #f0f0f0; }
   ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
@@ -298,11 +191,13 @@
     <button class="tab-btn" onclick="switchTab('journal')">③ Journal Bearing</button>
     <button class="tab-btn" onclick="switchTab('desig')">④ Designation</button>
     <button class="tab-btn" onclick="switchTab('theory')">⑤ Theory</button>
+    <button class="tab-btn" onclick="switchTab('glossary')">Terminology &amp; Formulae</button>
   </div>
 
   <!-- ─────────────────────────────────────────────────────────────
        TAB 1 — Bearing Type Selection
        ───────────────────────────────────────────────────────────── -->
+  <div class="tab-panel" id="tab-glossary"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>Dynamic load rating (C)</b>: The constant load at which 90 % of a group of identical bearings reach one million revolutions. Used for life calculation.</div><div style="margin:0 0 9px"><b>Static load rating (C<sub>0</sub>)</b>: The load that causes a permanent deformation of 1/10 000 of the rolling element diameter. Used for slow or stationary bearings.</div><div style="margin:0 0 9px"><b>Equivalent load (P)</b>: A single radial load that gives the same life as the actual combined radial and axial loads, P = X F<sub>r</sub> + Y F<sub>a</sub>.</div><div style="margin:0 0 9px"><b>Basic rating life (L<sub>10</sub>)</b>: The life that 90 % of bearings reach or exceed, in millions of revolutions or hours.</div><div style="margin:0 0 9px"><b>Locating and non-locating bearing</b>: The locating bearing fixes the shaft axially; the non-locating bearing lets the shaft grow with temperature.</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>F<sub>r</sub> (F<sub>d</sub>), F<sub>a</sub></b></td><td>Radial and axial bearing loads</td><td style="white-space:nowrap">kN</td></tr><tr><td style="white-space:nowrap"><b>X, Y</b></td><td>Radial and axial load factors (from the catalogue, depend on F<sub>a</sub>/F<sub>r</sub>)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>V</b></td><td>Rotation factor (1.0 inner ring rotating)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>S (K<sub>a</sub>)</b></td><td>Application (shock) factor</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>P<sub>e</sub></b></td><td>Equivalent dynamic load</td><td style="white-space:nowrap">kN</td></tr><tr><td style="white-space:nowrap"><b>C (C<sub>10</sub>)</b></td><td>Basic dynamic load rating (90 % reliability, 10⁶ rev)</td><td style="white-space:nowrap">kN</td></tr><tr><td style="white-space:nowrap"><b>a</b></td><td>Life exponent: 3 ball, 10/3 roller</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>L<sub>10</sub></b></td><td>Rating life (90 % survive)</td><td style="white-space:nowrap">10⁶ rev or h</td></tr><tr><td style="white-space:nowrap"><b>x<sub>D</sub></b></td><td>Design life ÷ rating life (dimensionless)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>R</b></td><td>Reliability</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>W</b></td><td>Journal load</td><td style="white-space:nowrap">N</td></tr><tr><td style="white-space:nowrap"><b>r, c, l, d</b></td><td>Journal radius, radial clearance, bearing length, diameter</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>μ</b></td><td>Oil dynamic viscosity</td><td style="white-space:nowrap">Pa·s</td></tr><tr><td style="white-space:nowrap"><b>N</b></td><td>Journal speed</td><td style="white-space:nowrap">rev/s</td></tr><tr><td style="white-space:nowrap"><b>P</b></td><td>Projected bearing pressure = W / (2 r l)</td><td style="white-space:nowrap">Pa</td></tr><tr><td style="white-space:nowrap"><b>S</b></td><td>Sommerfeld number</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>f</b></td><td>Coefficient of friction</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>h<sub>0</sub></b></td><td>Minimum oil-film thickness</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>Q, Q<sub>s</sub></b></td><td>Oil flow into the bearing, side leakage</td><td style="white-space:nowrap">m³/s</td></tr><tr><td style="white-space:nowrap"><b>ΔT</b></td><td>Oil temperature rise</td><td style="white-space:nowrap">°C</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">Rolling-element bearings (Shigley ch. 11)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>P<sub>e</sub> = S (X V F<sub>r</sub> + Y F<sub>a</sub>)</code></li><li style="margin-bottom:6px"><code>x<sub>D</sub> = (L<sub>D</sub> · 60 · n<sub>D</sub>) / L<sub>R</sub></code></li><li style="margin-bottom:6px"><code>C<sub>10</sub> = P<sub>e</sub> x<sub>D</sub><sup>1/a</sup></code> (required rating)</li><li style="margin-bottom:6px"><code>L<sub>10</sub> = (C / P<sub>e</sub>)<sup>a</sup></code> (10⁶ rev); <code>L<sub>10h</sub> = L<sub>10</sub> 10⁶ / (60 n)</code></li><li style="margin-bottom:6px"><code>Weibull: x = x<sub>0</sub> + (θ − x<sub>0</sub>)[ln(1/R)]<sup>1/b</sup></code> with x<sub>0</sub> = 0.02, θ − x<sub>0</sub> = 4.439, b = 1.483</li></ol></div><div class="tk-sub">Journal bearings (Raimondi &amp; Boyd; Shigley ch. 12)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>P = W / (2 r l)</code></li><li style="margin-bottom:6px"><code>S = (r/c)² μ N / P</code></li><li style="margin-bottom:6px">h<sub>0</sub>/c, (r/c) f, Q/(r c N l), Q<sub>s</sub>/Q interpolated on log S from the R&amp;B tables (l/d = ¼, ½, 1)</li><li style="margin-bottom:6px"><code>Petroff (light load): f = 2π² (μ N / P)(r/c)</code></li><li style="margin-bottom:6px"><code>Friction torque T = f W r</code></li><li style="margin-bottom:6px"><code>Power loss H = 2π N T</code></li><li style="margin-bottom:6px"><code>ΔT [°C] = 8.30 P[MPa] (r/c)f / [(1 − ½ Q<sub>s</sub>/Q) · Q/(r c N l)]</code></li><li style="margin-bottom:6px"><code>T<sub>avg</sub> = T<sub>1</sub> + ΔT/2</code>; <code>T<sub>max</sub> = T<sub>1</sub> + ΔT</code></li><li style="margin-bottom:6px"><code>Trumpler minimum film: h<sub>0</sub> ≥ 0.0051 + 0.00004 d</code> mm (d in mm)</li><li style="margin-bottom:6px"><code>Stability guide: μN/P ≥ 1.7·10⁻⁶</code></li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">For journal bearings iterate the viscosity at T<sub>avg</sub> until it converges.</div></div></div></div>
   <div class="tab-panel active" id="tab-type">
     <div class="section-label">Select bearing type by application</div>
     <div class="bearing-grid" id="bearingGrid">
@@ -369,23 +264,23 @@
         </div>
         <div class="field">
           <label>Desired Radial Load F_D <span>[kN]</span></label>
-          <input type="number" id="rb-fd" value="5" step="0.1">
+          <input type="number" id="rb-fd" step="0.1">
         </div>
         <div class="field">
           <label>Axial Load F_a <span>[kN]</span></label>
-          <input type="number" id="rb-fa" value="0" step="0.1">
+          <input data-opt="0" type="number" id="rb-fa" step="0.1">
         </div>
         <div class="field">
           <label>Operating Speed n_D <span>[rpm]</span></label>
-          <input type="number" id="rb-nd" value="1450" step="10">
+          <input type="number" id="rb-nd" step="10">
         </div>
         <div class="field">
           <label>Desired Life L_D <span>[hours]</span></label>
-          <input type="number" id="rb-ld" value="10000" step="500">
+          <input type="number" id="rb-ld" step="500">
         </div>
         <div class="field">
           <label>Catalog Rating Life L_R <span>[revolutions × 10⁶]</span></label>
-          <input type="number" id="rb-lr" value="1" step="0.5">
+          <input data-opt="1" type="number" id="rb-lr" step="0.5">
         </div>
       </div>
 
@@ -394,15 +289,15 @@
         <div class="card-title">Equivalent Load Factors</div>
         <div class="field">
           <label>Radial Load Factor X</label>
-          <input type="number" id="rb-x" value="1" step="0.05">
+          <input data-opt="1" type="number" id="rb-x" step="0.05">
         </div>
         <div class="field">
           <label>Axial Load Factor Y</label>
-          <input type="number" id="rb-y" value="0" step="0.05">
+          <input data-opt="0" type="number" id="rb-y" step="0.05">
         </div>
         <div class="field">
           <label>Race Rotation Factor V <span>[1=inner ring rotates]</span></label>
-          <input type="number" id="rb-v" value="1" step="0.1">
+          <input data-opt="1" type="number" id="rb-v" step="0.1">
         </div>
         <div class="field">
           <label>Service / Shock Factor S</label>
@@ -416,7 +311,7 @@
         </div>
         <div class="field">
           <label>Dynamic Load Capacity C (catalog) <span>[kN — for L₉₀ calc]</span></label>
-          <input type="number" id="rb-c" value="30" step="1">
+          <input type="number" id="rb-c" step="1">
         </div>
 
         <div class="actions">
@@ -465,23 +360,23 @@
         <div class="card-title">Journal Geometry & Loading</div>
         <div class="field">
           <label>Journal Radius r <span>[mm]</span></label>
-          <input type="number" id="jb-r" value="25" step="1">
+          <input type="number" id="jb-r" step="1">
         </div>
         <div class="field">
           <label>Radial Clearance c <span>[mm]</span></label>
-          <input type="number" id="jb-c" value="0.05" step="0.005">
+          <input type="number" id="jb-c" step="0.005">
         </div>
         <div class="field">
           <label>Bearing Length l <span>[mm]</span></label>
-          <input type="number" id="jb-l" value="50" step="1">
+          <input type="number" id="jb-l" step="1">
         </div>
         <div class="field">
           <label>Bearing Load W <span>[N]</span></label>
-          <input type="number" id="jb-w" value="5000" step="100">
+          <input type="number" id="jb-w" step="100">
         </div>
         <div class="field">
           <label>Starting Load W_st <span>[N — for Trumpler check]</span></label>
-          <input type="number" id="jb-wst" value="3000" step="100">
+          <input type="number" id="jb-wst" step="100">
         </div>
       </div>
 
@@ -489,15 +384,15 @@
         <div class="card-title">Lubrication & Speed</div>
         <div class="field">
           <label>Shaft Speed N <span>[rev/s]</span></label>
-          <input type="number" id="jb-n" value="25" step="1">
+          <input type="number" id="jb-n" step="1">
         </div>
         <div class="field">
           <label>Absolute Viscosity μ <span>[mPa·s at operating temp]</span></label>
-          <input type="number" id="jb-mu" value="20" step="1">
+          <input type="number" id="jb-mu" step="1">
         </div>
         <div class="field">
           <label>Inlet Lubricant Temperature T₁ <span>[°C]</span></label>
-          <input type="number" id="jb-t1" value="40" step="1">
+          <input type="number" id="jb-t1" step="1">
         </div>
         <div class="field">
           <label>Bearing Type</label>
@@ -715,9 +610,9 @@
       <table style="width:100%; border-collapse:collapse; font-size:13px;">
         <thead>
           <tr style="background:#f2f2f2;">
-            <th style="border:1px solid #ccc; padding:8px; color:#cc0000; text-align:left;">Property</th>
-            <th style="border:1px solid #ccc; padding:8px; color:#cc0000; text-align:left;">Rolling Element Bearing</th>
-            <th style="border:1px solid #ccc; padding:8px; color:#cc0000; text-align:left;">Plain / Journal Bearing</th>
+            <th style="border:1px solid #ccc; padding:8px; color:#222; text-align:left;">Property</th>
+            <th style="border:1px solid #ccc; padding:8px; color:#222; text-align:left;">Rolling Element Bearing</th>
+            <th style="border:1px solid #ccc; padding:8px; color:#222; text-align:left;">Plain / Journal Bearing</th>
           </tr>
         </thead>
         <tbody>
@@ -839,9 +734,9 @@
     <div class="card" style="margin-bottom:16px;">
       <div class="card-title">Three Regimes of Lubrication</div>
       <div class="grid-3" style="gap:12px; margin-bottom:14px;">
-        <div class="result-item" style="border-left:4px solid #cc0000;">
+        <div class="result-item" style="border-left:4px solid #222222;">
           <div class="r-label">Boundary Lubrication</div>
-          <div class="r-value" style="font-size:14px; color:#cc0000;">μN/P → Low</div>
+          <div class="r-value" style="font-size:14px; color:#222;">μN/P → Low</div>
           <div class="r-unit">Surfaces in contact. High wear. Additive-dependent. Start/stop conditions.</div>
         </div>
         <div class="result-item warn">
@@ -867,10 +762,10 @@
       <table style="width:100%; border-collapse:collapse; font-size:13px; margin-top:4px;">
         <thead>
           <tr style="background:#f2f2f2;">
-            <th style="border:1px solid #ccc; padding:8px; color:#cc0000;">#</th>
-            <th style="border:1px solid #ccc; padding:8px; color:#cc0000;">Criterion</th>
-            <th style="border:1px solid #ccc; padding:8px; color:#cc0000;">Limit</th>
-            <th style="border:1px solid #ccc; padding:8px; color:#cc0000;">Reason</th>
+            <th style="border:1px solid #ccc; padding:8px; color:#222;">#</th>
+            <th style="border:1px solid #ccc; padding:8px; color:#222;">Criterion</th>
+            <th style="border:1px solid #ccc; padding:8px; color:#222;">Limit</th>
+            <th style="border:1px solid #ccc; padding:8px; color:#222;">Reason</th>
           </tr>
         </thead>
         <tbody>
@@ -913,7 +808,7 @@
       <div class="card-title">Selection Guide</div>
       <div class="grid-2" style="gap:12px;">
         <div>
-          <p style="font-size:13px; font-weight:bold; margin-bottom:8px; color:#1a6496;">Grease Lubrication</p>
+          <p style="font-size:13px; font-weight:bold; margin-bottom:8px; color:#222;">Grease Lubrication</p>
           <ul style="font-size:13px; line-height:1.9; padding-left:16px;">
             <li>Used in ~80–90% of rolling bearings</li>
             <li>Simple — sealed for life possible (-2RS bearings)</li>
@@ -923,7 +818,7 @@
           </ul>
         </div>
         <div>
-          <p style="font-size:13px; font-weight:bold; margin-bottom:8px; color:#1a6496;">Oil Lubrication</p>
+          <p style="font-size:13px; font-weight:bold; margin-bottom:8px; color:#222;">Oil Lubrication</p>
           <ul style="font-size:13px; line-height:1.9; padding-left:16px;">
             <li>Required for high speed, high temperature, or heat removal</li>
             <li>Oil bath, circulating, oil mist, or jet systems</li>
@@ -942,10 +837,10 @@
       <table style="width:100%; border-collapse:collapse; font-size:13px;">
         <thead>
           <tr style="background:#f2f2f2;">
-            <th style="border:1px solid #ccc; padding:8px; color:#cc0000; text-align:left;">Failure Mode</th>
-            <th style="border:1px solid #ccc; padding:8px; color:#cc0000; text-align:left;">Appearance</th>
-            <th style="border:1px solid #ccc; padding:8px; color:#cc0000; text-align:left;">Root Cause</th>
-            <th style="border:1px solid #ccc; padding:8px; color:#cc0000; text-align:left;">Prevention</th>
+            <th style="border:1px solid #ccc; padding:8px; color:#222; text-align:left;">Failure Mode</th>
+            <th style="border:1px solid #ccc; padding:8px; color:#222; text-align:left;">Appearance</th>
+            <th style="border:1px solid #ccc; padding:8px; color:#222; text-align:left;">Root Cause</th>
+            <th style="border:1px solid #ccc; padding:8px; color:#222; text-align:left;">Prevention</th>
           </tr>
         </thead>
         <tbody>
@@ -1007,7 +902,7 @@
 // ─────────────────────────────────────────────────────────────────
 function switchTab(name) {
   document.querySelectorAll('.tab-btn').forEach((b,i) => {
-    const names = ['type','rolling','journal','desig','theory'];
+    const names = ['type','rolling','journal','desig','theory','glossary'];
     b.classList.toggle('active', names[i] === name);
   });
   document.querySelectorAll('.tab-panel').forEach(p => {
@@ -1289,8 +1184,33 @@ function calcJournal() {
   // Sommerfeld number
   const S = rc * rc * muNP;
 
-  // Petroff coefficient of friction
-  const f = 2 * Math.PI * Math.PI * muNP * rc;
+  // Raimondi & Boyd (1958) full journal bearing tables (Shigley, ch. 12):
+  // columns: S, h0/c, (r/c)f, Q/(rcNl), Qs/Q
+  const RB = {
+    '0.25':[[16.2,0.9,322,3.45,0.180],[7.57,0.8,153,3.76,0.330],[2.83,0.6,61.1,4.37,0.567],[1.07,0.4,26.7,5.04,0.746],[0.261,0.2,8.80,5.71,0.884],[0.0736,0.1,3.50,6.03,0.945],[0.0101,0.03,0.922,6.24,0.984]],
+    '0.5': [[4.31,0.9,85.6,3.43,0.173],[2.03,0.8,40.9,3.72,0.318],[0.779,0.6,17.0,4.29,0.552],[0.319,0.4,8.10,4.85,0.730],[0.0923,0.2,3.26,5.41,0.874],[0.0313,0.1,1.60,5.69,0.939],[0.00609,0.03,0.610,5.88,0.980]],
+    '1':   [[1.33,0.9,26.4,3.37,0.150],[0.631,0.8,12.8,3.59,0.280],[0.264,0.6,5.79,3.99,0.497],[0.121,0.4,3.22,4.33,0.680],[0.0446,0.2,1.70,4.62,0.842],[0.0188,0.1,1.05,4.74,0.919],[0.00474,0.03,0.514,4.82,0.973]]
+  };
+  const ldSel = (document.getElementById('jb-ld')||{}).value || '1';
+  const tbl = RB[ldSel] || RB['1'];
+  const ldNote = RB[ldSel] ? '' : ' (l/d = ∞ not tabulated here — l/d = 1 values used)';
+  // interpolate on log S
+  function rb(col){
+    if (S >= tbl[0][0]) return null;           // lightly loaded: Petroff applies
+    if (S <= tbl[tbl.length-1][0]) return tbl[tbl.length-1][col];
+    for (let i=0;i<tbl.length-1;i++){
+      const a=tbl[i], b=tbl[i+1];
+      if (S<=a[0] && S>=b[0]){
+        const u=(Math.log(S)-Math.log(a[0]))/(Math.log(b[0])-Math.log(a[0]));
+        return a[col]+(b[col]-a[col])*u;
+      }
+    }
+    return null;
+  }
+  const petroff = 2 * Math.PI * Math.PI * muNP * rc;          // concentric, light load
+  const rcf  = rb(2);
+  const f    = rcf !== null ? rcf / rc : petroff;
+  const fSrc = rcf !== null ? 'Raimondi–Boyd' : 'Petroff (S above chart)';
 
   // Friction torque
   const T = f * W * r;
@@ -1298,23 +1218,18 @@ function calcJournal() {
   // Power loss
   const P_loss = 2 * Math.PI * N * T;
 
-  // Temperature rise (simplified Petroff)
-  // ΔT ≈ f·P / (ρ·Cp·Q_flow) — approximate via heat balance
-  // Simple estimate: ΔT ≈ 8.3×f×P_kPa (empirical for oil)
-  const deltaT_approx = 8.3 * f * P_kPa / 100;
+  // Temperature rise — Shigley SI heat balance:
+  // ΔT[°C] = 8.30·P[MPa]·(r/c)f / [(1 − ½ Qs/Q)·Q/(rcNl)]
+  const Qv  = rb(3), Qs = rb(4);
+  const deltaT_approx = (rcf !== null && Qv !== null)
+      ? 8.30 * (P / 1e6) * rcf / ((1 - 0.5 * Qs) * Qv)
+      : 8.30 * (P / 1e6) * (petroff * rc) / ((1 - 0.5 * 0.15) * 3.4);
   const T_avg = T1 + deltaT_approx / 2;
   const T_max = T1 + deltaT_approx;
 
   // Trumpler criteria
   const h0_min_mm = 0.00508 + 0.00004 * d; // mm (d in mm)
-  // h0/c ratio from Sommerfeld (approximate for l/d=1):
-  // using simplified linear interpolation from chart data
-  let h0_c_ratio = 0;
-  if(S < 0.04) h0_c_ratio = S * 2;
-  else if(S < 0.1) h0_c_ratio = 0.08 + (S-0.04)*2.2;
-  else if(S < 0.3) h0_c_ratio = 0.21 + (S-0.1)*0.7;
-  else if(S < 1) h0_c_ratio = 0.35 + (S-0.3)*0.3;
-  else h0_c_ratio = Math.min(0.56 + (S-1)*0.1, 0.95);
+  const h0_c_ratio = rb(1) !== null ? rb(1) : 0.95;
   const h0_mm = h0_c_ratio * c_mm;
 
   // Starting load check
@@ -1350,7 +1265,7 @@ function calcJournal() {
     <div class="result-item">
       <div class="r-label">Coeff. of Friction f</div>
       <div class="r-value">${f.toFixed(4)}</div>
-      <div class="r-unit">Petroff's eq.</div>
+      <div class="r-unit">${fSrc}</div>
     </div>
     <div class="result-item">
       <div class="r-label">Friction Torque T</div>
@@ -1365,7 +1280,7 @@ function calcJournal() {
     <div class="result-item">
       <div class="r-label">Min. Film Thickness h₀</div>
       <div class="r-value">${h0_mm.toFixed(4)}</div>
-      <div class="r-unit">mm (est. from S)</div>
+      <div class="r-unit">mm (Raimondi–Boyd${ldNote})</div>
     </div>
     <div class="result-item">
       <div class="r-label">ΔT rise (est.)</div>
@@ -1438,9 +1353,8 @@ function calcJournal() {
         : '⚠️ Design criteria not fully met:<br>' + issues.map(i=>`• ${i}`).join('<br>')
       }
     </div>
-    <div class="verdict-box" style="margin-top:10px; border-color:var(--accent3); background:#e8f4fd;">
-      📐 Note: h₀ and eccentricity ratio are estimated from Sommerfeld correlations (l/d=1). 
-      For precise values, use Raimondi & Boyd charts with your S and l/d values.
+    <div class="verdict-box" style="margin-top:10px; border-color:var(--accent3); background:#f5f5f5;">
+      📐 Note: h₀/c, friction variable and flow variables are interpolated (log S) from the Raimondi &amp; Boyd tables for the selected l/d. ΔT uses the oil properties built into the 8.30 constant (ρ·C ≈ 1.36 MJ/m³K). For a full design, iterate μ at T_avg until it converges.
     </div>
   `;
 }
@@ -1552,5 +1466,6 @@ function decodeDesig() {
 renderBearings();
 updateDesig();
 </script>
+<script src="../tool-kit.js"></script>
 </body>
 </html>

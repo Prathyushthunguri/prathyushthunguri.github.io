@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stuffing Box Standards</title>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+  <link rel="stylesheet" href="../Notes-styles.css" />
+  <style>
+    .main-container { max-width: 1400px; }
+    .page-note {
+      font-size: 12.5px; color: var(--text-dim); margin: 0 0 16px;
+      padding: 10px 14px; background: var(--panel2); border-left: 4px solid #888;
+      border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+    }
+    .filter-row {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 14px;
+    }
+    .filter-row label {
+      display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 4px;
+    }
+    .filter-row input, .filter-row select {
+      padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-xs);
+      font-family: var(--font); font-size: 13px; min-width: 140px; background: #fff;
+    }
+    .filter-row input:focus, .filter-row select:focus {
+      outline: none; border-color: #888; box-shadow: 0 0 0 2px rgba(0,0,0,0.08);
+    }
+    .section-h {
+      font-size: 12px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 1.2px;
+      margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #e0e0e0;
+    }
+    .section-h:first-child { margin-top: 0; }
+    .formula-list { font-size: 13.5px; line-height: 1.75; color: #444; padding-left: 18px; }
+    .formula-list li { margin-bottom: 6px; }
+    .formula-list code {
+      font-family: var(--font-mono); background: #f2f2f2; padding: 1px 6px;
+      border-radius: 3px; font-size: 12.5px;
+    }
+    table.filterable tbody tr.hidden { display: none; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+
+
+    .dim-diagram {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      margin: 0 0 16px; align-items: stretch;
+    }
+    .dim-card {
+      background: #fafafa; border: 1px solid #ddd; border-radius: 8px;
+      padding: 10px 12px 8px; flex: 1 1 260px; max-width: 720px;
+    }
+    .dim-card.wide { flex: 1 1 100%; max-width: 920px; }
+    .dim-card img {
+      display: block; width: 100%; height: auto; max-height: 480px;
+      object-fit: contain; background: #fff; border-radius: 4px;
+    }
+    .dim-card .cap {
+      font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.4;
+    }
+    .dim-card .cap strong { color: #222; }
+    .ref-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; margin: 0 0 16px;
+    }
+    .ref-gallery .tile {
+      background: #fafafa; border: 1px solid #ddd; border-radius: 8px;
+      padding: 8px; text-align: center;
+    }
+    .ref-gallery .tile img {
+      width: 100%; height: auto; max-height: 260px; object-fit: contain;
+      background: #fff; border-radius: 4px; display: block;
+    }
+    .ref-gallery .tile .cap {
+      font-size: 11px; color: #555; margin-top: 6px; line-height: 1.35;
+    }
+    .ref-gallery .tile .cap strong { color: #222; }
+
+</style>
+</head>
+<body>
+<nav class="top-navbar">
+  <div class="navbar-left">Stuffing Box</div>
+  <div class="navbar-right">
+    <button onclick='location.href = "../secret.html"'>Home</button>
+  </div>
+</nav>
+<div class="main-container">
+<div class="tk-tabs" data-group="ref"><button class="active" data-pane="calc">Reference</button><button data-pane="docs">Terminology &amp; Formulae</button></div><div class="tk-pane active" data-group="ref" data-pane="calc">
+  <p class="page-note">Reference tables from Mini-Tech Pocket Book (Vikas Y. Tawade). Theoretical values — verify against current standards / catalogs for critical work.</p>
+
+  <div class="section-h">Stuffing Box / Gland Packing — typical proportions</div>
+<div class="dim-diagram"><div class="dim-card wide"><div class="sketch" data-sketch="stuffing"></div><div class="cap"><strong>Stuffing box:</strong> shaft Ø d, packing section s, box bore D ≈ d + 2s, depth ≈ 4–6 rings</div></div></div>
+
+
+  <p style="font-size:13px;color:#555;margin-bottom:12px">Rule-of-thumb from pocket-book practice. Confirm with pump/valve OEM packing charts.</p>
+  <table>
+    <thead><tr><th>Shaft / stem Ø d (mm)</th><th>Packing square s (mm)</th><th>Box ID ≈ d+2s</th><th>Typical rings</th></tr></thead>
+    <tbody id="stuffBody"></tbody>
+  </table>
+  <div class="section-h">Notes</div>
+  <ul class="formula-list">
+    <li>Packing section often taken as <code>s ≈ d/5 to d/6</code> (rounded to stock sizes 6, 8, 10, 12, 14, 16…)</li>
+    <li>Box depth ≈ <code>4s to 6s</code> for pumps; valves often 4–5 rings</li>
+    <li>Lantern ring (if used) placed near flush connection — usually after 2 rings from bottom</li>
+    <li>Gland follower clearance on shaft typically 0.4–0.8 mm diametral</li>
+  </ul>
+
+</div><div class="tk-pane" data-group="ref" data-pane="docs"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>Stuffing box</b>: A housing around a rotating shaft or valve stem filled with compressed packing rings to limit leakage.</div><div style="margin:0 0 9px"><b>Gland packing</b>: Braided rings (PTFE, graphite, aramid) that seal by being pressed against the shaft by the gland follower.</div><div style="margin:0 0 9px"><b>Lantern ring</b>: A spacer ring with holes, placed between packing rings, used to feed flush or purge fluid into the box.</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>d</b></td><td>Shaft or valve-stem diameter</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>s</b></td><td>Packing cross-section (square)</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>D</b></td><td>Stuffing box bore</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>Depth</b></td><td>Box depth = number of rings × s</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>Lantern ring</b></td><td>Spacer ring that feeds flush/quench liquid into the packing</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>Gland follower</b></td><td>Ring pushed in by the gland bolts to compress the packing</td><td style="white-space:nowrap">–</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">Proportions</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>s ≈ d/5 to d/6</code>, rounded to stock sizes (6, 8, 10, 12, 14, 16 …)</li><li style="margin-bottom:6px"><code>D = d + 2 s</code></li><li style="margin-bottom:6px"><code>Depth ≈ 4 s to 6 s</code> (pumps); valves 4–5 rings</li><li style="margin-bottom:6px"><code>Gland follower clearance on shaft ≈ 0.4–0.8 mm diametral</code></li></ol></div><div class="tk-sub">Gland load (guide)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>Gland force F = p<sub>g</sub> × (π/4)(D² − d²)</code>, with gland pressure p<sub>g</sub> ≈ 1.5–2 × the sealed pressure for valves</li><li style="margin-bottom:6px"><code>Per gland bolt = F / number of bolts</code></li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">Rule-of-thumb proportions from pocket-book practice. Use the packing supplier's chart for the final section and gland load.</div></div></div></div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyAnM5WNhE7bZ0pX8eLnLYeR1XM2G6oPAdU",
+    authDomain: "personal-workspace-d39d0.firebaseapp.com",
+    projectId: "personal-workspace-d39d0",
+    appId: "1:452604878835:web:58eca163a927aa6d16fc86"
+  };
+  const auth = getAuth(initializeApp(firebaseConfig));
+  onAuthStateChanged(auth, (user) => {
+    if (!user) window.location.href = "../login.html";
+  });
+</script>
+
+<script>
+
+function showTab(id, btn) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-bar button").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  btn.classList.add("active");
+}
+function filterTable(tableId, q) {
+  q = (q || "").trim().toLowerCase();
+  document.querySelectorAll("#" + tableId + " tbody tr").forEach(tr => {
+    tr.classList.toggle("hidden", q && !tr.textContent.toLowerCase().includes(q));
+  });
+}
+
+
+const ST = [
+  [12,6,24,4],[16,6,28,4],[20,8,36,4],[25,8,41,5],[30,10,50,5],
+  [35,10,55,5],[40,12,64,5],[45,12,69,5],[50,12,74,5],[55,14,83,6],
+  [60,14,88,6],[65,14,93,6],[70,16,102,6],[75,16,107,6],[80,16,112,6],
+  [90,16,122,6],[100,18,136,6],[110,18,146,6],[120,20,160,6],[150,22,194,6],
+];
+document.getElementById("stuffBody").innerHTML = ST.map(([d,s,id,n]) =>
+  `<tr><td>${d}</td><td>${s}</td><td>${id}</td><td>${n}</td></tr>`).join("");
+
+</script>
+<script src="../diagrams/sketches.js"></script>
+<script src="../tool-kit.js"></script>
+</body>
+</html>

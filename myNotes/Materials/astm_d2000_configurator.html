@@ -4,66 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ASTM D2000 / SAE J200 Rubber Configurator</title>
+<link rel="stylesheet" href="../Notes-styles.css" />
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f4; color: #333; font-size: 14px; }
-
-  /* ── NAVBAR ── */
-  .top-navbar {
-    position: fixed; top: 0; width: 100%;
-    background-color: #222; color: #fff;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 10px 20px; z-index: 1000; gap: 12px;
-  }
-  .navbar-left { font-size: 18px; font-weight: bold; white-space: nowrap; }
-  .navbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .navbar-right button {
-    background: #444; color: white; border: none;
-    padding: 8px 14px; cursor: pointer; font-size: 13px;
-    font-family: 'Segoe UI', sans-serif; transition: background 0.2s;
-  }
-  .navbar-right button:hover { background-color: #666; }
-  .navbar-right button.primary { background: #c0392b; font-weight: bold; }
+  
+  /* Step 3 chrome alignment */
+  .btn-primary { background: #222; color: #fff; }
+  .btn-primary:hover { background: #444; }
+  .card-title { border-bottom-color: #222; color: #222; }
+.navbar-right button.primary { background: #c0392b; font-weight: bold; }
   .navbar-right button.primary:hover { background: #e74c3c; }
 
-  /* ── MAIN CONTAINER ── */
-  .main-container {
-    max-width: 1800px;
-    margin: 72px auto 40px auto;
-    padding: 20px;
-    background-color: #ffffff;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    border-radius: 12px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: #333;
-  }
-  @media (max-width: 768px) { .main-container { margin: 80px 10px 20px 10px; padding: 15px; } }
-
-  .main-container h2 { color: #222; margin-bottom: 10px; }
+  .main-container { max-width: 1800px; }
   .main-container > ul { padding-left: 24px; margin-bottom: 10px; }
   .main-container > ul li { margin-bottom: 4px; font-size: 13px; color: #555; }
 
-  /* ── TABS ── */
-  .tab-bar {
-    display: flex; flex-wrap: wrap; gap: 4px;
-    margin: 16px 0 0 0; border-bottom: 2px solid #ccc;
-  }
-  .tab-bar button {
-    background: #eeeeee; color: #444; border: 1px solid #ccc;
-    border-bottom: none; padding: 8px 16px; cursor: pointer;
-    font-size: 13px; border-radius: 6px 6px 0 0;
-    font-family: 'Segoe UI', sans-serif; transition: background 0.2s;
-  }
-  .tab-bar button:hover { background: #dddddd; }
-  .tab-bar button.active { background: #ffffff; color: #222; font-weight: bold; border-bottom: 2px solid #fff; margin-bottom: -2px; }
-  .tab-panel { display: none; padding-top: 20px; }
-  .tab-panel.active { display: block; }
+  .tab-panel { padding-top: 20px; }
 
-  /* ── CONFIG LAYOUT ── */
   .config-layout { display: grid; grid-template-columns: 360px 1fr; gap: 20px; }
   @media (max-width: 900px) { .config-layout { grid-template-columns: 1fr; } }
 
-  /* ── SIDEBAR ── */
   .sidebar {
     background: #fafafa; border: 1px solid #ddd; border-radius: 8px;
     padding: 16px; overflow-y: auto;
@@ -78,15 +37,13 @@
   .field-hint { font-size: 10px; color: #999; margin-top: 3px; }
 
   select {
-    width: 100%; background: #fff; border: 1px solid #ccc; color: #333;
-    font-family: 'Segoe UI', sans-serif; font-size: 13px; padding: 7px 28px 7px 10px;
-    border-radius: 4px; appearance: none; -webkit-appearance: none; outline: none; cursor: pointer;
+    width: 100%; padding: 7px 28px 7px 10px;
+    appearance: none; -webkit-appearance: none; cursor: pointer;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23888' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
-    background-repeat: no-repeat; background-position: right 10px center; transition: border-color 0.15s;
+    background-repeat: no-repeat; background-position: right 10px center;
   }
   select:focus { border-color: #c0392b; box-shadow: 0 0 0 2px rgba(192,57,43,0.12); }
 
-  /* ── CHECKBOXES ── */
   .checkbox-group { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
   .checkbox-item {
     display: flex; align-items: center; gap: 7px; padding: 6px 8px;
@@ -104,7 +61,6 @@
   .cb-label { font-size: 11px; color: #555; }
   .checkbox-item.active .cb-label { color: #c0392b; font-weight: 600; }
 
-  /* ── SUFFIX LIST ── */
   .suffix-scroll { max-height: 160px; overflow-y: auto; border: 1px solid #ddd; border-radius: 4px; }
   .suffix-scroll::-webkit-scrollbar { width: 4px; }
   .suffix-scroll::-webkit-scrollbar-thumb { background: #ccc; border-radius: 2px; }
@@ -120,22 +76,20 @@
   .suffix-desc { font-size: 11px; color: #666; line-height: 1.4; }
   .suffix-item.active .suffix-desc { color: #333; }
 
-  /* ── BUTTONS ── */
   .btn-row { display: flex; gap: 8px; margin-top: 6px; }
   .btn-generate {
     flex: 1; padding: 10px; background: #c0392b; color: white;
-    font-family: 'Segoe UI', sans-serif; font-size: 13px; font-weight: bold;
+    font-size: 13px; font-weight: bold;
     border: none; border-radius: 4px; cursor: pointer; transition: background 0.2s;
   }
   .btn-generate:hover { background: #e74c3c; }
   .btn-reset {
     padding: 10px 14px; background: #eee; color: #666;
-    font-family: 'Segoe UI', sans-serif; font-size: 12px;
+    font-size: 12px;
     border: 1px solid #ddd; border-radius: 4px; cursor: pointer; transition: all 0.2s;
   }
   .btn-reset:hover { background: #ddd; color: #333; }
 
-  /* ── EMPTY STATE ── */
   .empty-state {
     display: flex; flex-direction: column; align-items: center;
     justify-content: center; min-height: 380px; gap: 10px;
@@ -145,19 +99,18 @@
   .empty-state-text { font-size: 15px; color: #aaa; }
   .empty-state-sub { font-size: 12px; color: #ccc; }
 
-  /* ── RESULTS ── */
   .designation-box {
     background: #222; color: #fff; border-radius: 8px;
     padding: 16px 20px; display: flex; align-items: center;
     gap: 24px; margin-bottom: 16px; flex-wrap: wrap;
   }
   .des-label { font-size: 10px; color: #aaa; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
-  .des-value { font-size: 26px; font-weight: bold; color: #e74c3c; letter-spacing: 2px; font-family: 'Courier New', monospace; }
-  .des-suffix { font-size: 12px; color: #f39c12; margin-top: 4px; font-family: 'Courier New', monospace; }
+  .des-value { font-size: 26px; font-weight: bold; color: #e74c3c; letter-spacing: 2px; font-family: var(--font-mono); }
+  .des-suffix { font-size: 12px; color: #f39c12; margin-top: 4px; font-family: var(--font-mono); }
   .des-meta { margin-left: auto; text-align: right; }
   .des-meta div { font-size: 12px; color: #aaa; margin-top: 2px; }
 
-  .warn-box { background: #fffbf0; border-left: 4px solid #f39c12; padding: 10px 14px; border-radius: 0 4px 4px 0; margin-bottom: 14px; }
+  .warn-box { background: #fffbf0; border-left-color: #f39c12; }
   .warn-box div { font-size: 12px; color: #856404; margin-bottom: 2px; }
 
   .polymer-box { background: #f8f8f8; border: 1px solid #e0e0e0; border-radius: 8px; padding: 14px 18px; margin-bottom: 16px; }
@@ -178,18 +131,10 @@
     font-size: 12px; font-weight: bold; color: #c0392b; text-transform: uppercase;
     letter-spacing: 0.5px; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 2px solid #f0f0f0;
   }
-  table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 0 6px rgba(0,0,0,0.07); border-radius: 6px; overflow: hidden; margin-bottom: 4px; }
-  thead { background: #f2f2f2; }
-  th { border: 1px solid #ddd; padding: 8px 10px; text-align: left; font-size: 12px; font-weight: bold; color: #444; }
-  td { border: 1px solid #ddd; padding: 7px 10px; font-size: 12px; vertical-align: top; }
-  tr:nth-child(even) td { background: #fafafa; }
   tr:hover td { background: #fdf2f2; }
   td.red { color: #c0392b; font-weight: 600; }
   td.muted { color: #888; }
 
-  .note-box { background: #f9f9f9; border-left: 4px solid #aaa; padding: 12px 16px; border-radius: 0 4px 4px 0; font-size: 12px; color: #555; line-height: 1.8; }
-
-  /* ── FLUID INFO ── */
   .fluid-info { margin-top: 10px; background: #fafafa; border: 1px solid #e0e0e0; border-radius: 6px; padding: 10px 12px; }
   .fluid-info-title { font-size: 10px; font-weight: bold; color: #c0392b; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
   .fluid-info table { box-shadow: none; margin-bottom: 0; border-radius: 0; }
@@ -197,14 +142,13 @@
   .fluid-info td { font-size: 11px; padding: 5px 8px; }
   .fluid-info td:first-child { font-weight: bold; color: #c0392b; white-space: nowrap; min-width: 90px; }
 
-  /* ── MOC EQUIV ── */
   .moc-layout { display: grid; grid-template-columns: 340px 1fr; gap: 20px; }
   @media (max-width: 900px) { .moc-layout { grid-template-columns: 1fr; } }
   .moc-sidebar {
     background: #fafafa; border: 1px solid #ddd; border-radius: 8px; padding: 16px;
     position: sticky; top: 80px; max-height: calc(100vh - 160px); overflow-y: auto;
   }
-  .moc-input { width: 100%; border: 1px solid #ccc; padding: 9px 12px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 16px; font-weight: bold; color: #c0392b; text-transform: uppercase; letter-spacing: 1.5px; outline: none; }
+  .moc-input { width: 100%; border: 1px solid #ccc; padding: 9px 12px; border-radius: 4px; font-family: var(--font-mono); font-size: 16px; font-weight: bold; color: #c0392b; text-transform: uppercase; letter-spacing: 1.5px; outline: none; }
   .moc-input:focus { border-color: #c0392b; box-shadow: 0 0 0 2px rgba(192,57,43,0.12); }
 
   .parsed-box { background: #fff; border: 1px solid #e0e0e0; border-radius: 6px; padding: 12px 14px; margin: 10px 0; }
@@ -230,7 +174,7 @@
   .moc-result-card { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.06); }
   .moc-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #f0f0f0; flex-wrap: wrap; gap: 8px; }
   .moc-polymer-name { font-size: 15px; font-weight: bold; color: #2c3e50; }
-  .moc-code-badge { font-family: 'Courier New', monospace; font-size: 14px; font-weight: bold; color: #fff; background: #c0392b; padding: 4px 12px; border-radius: 4px; letter-spacing: 1px; }
+  .moc-code-badge { font-family: var(--font-mono); font-size: 14px; font-weight: bold; color: #fff; background: #c0392b; padding: 4px 12px; border-radius: 4px; letter-spacing: 1px; }
   .moc-props { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .moc-prop { background: #f8f8f8; padding: 6px 10px; border-radius: 4px; }
   .moc-prop .pk { color: #999; text-transform: uppercase; font-size: 10px; letter-spacing: 0.3px; margin-bottom: 2px; }
@@ -273,9 +217,11 @@
     <button class="active" onclick="showTab('configurator',this)">A · Configurator</button>
     <button onclick="showTab('moc-equiv',this)">B · MOC Equivalent</button>
     <button onclick="showTab('ref-guide',this)">C · Reference Guide</button>
+    <button onclick="showTab('glossary',this)">Terminology &amp; Formulae</button>
   </div>
 
   <!-- ══ TAB A: CONFIGURATOR ══ -->
+  <div class="tab-panel" id="tab-glossary"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>ASTM D2000 / SAE J200</b>: A classification system for rubber materials. The callout defines heat and oil resistance, hardness and tensile strength.</div><div style="margin:0 0 9px"><b>Type (heat resistance)</b>: The first letter: the temperature the compound withstands for 70 hours with limited change in properties.</div><div style="margin:0 0 9px"><b>Class (oil resistance)</b>: The second letter: maximum volume swell in IRM 903 oil. Later letters mean better oil resistance.</div><div style="margin:0 0 9px"><b>Suffix requirements</b>: Extra tests (compression set, heat ageing, ozone, fluid resistance) added after the basic callout.</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>Callout</b></td><td>e.g. M 2 BG 7 14 B14 EO34: M = metric, grade, Type, Class, hardness, tensile, suffixes</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>Grade</b></td><td>1 = basic requirements; 2–8 = added suffix requirements</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>Type (1st letter)</b></td><td>Heat-resistance class: test temperature for heat ageing</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>Class (2nd letter)</b></td><td>Oil-swell class: max. volume swell in IRM 903 oil</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>Hardness digit</b></td><td>Shore A durometer ÷ 10 (e.g. 7 = 70 ± 5 Shore A)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>Tensile digits</b></td><td>Minimum tensile strength in MPa (e.g. 14 = 14 MPa)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>Suffix letters</b></td><td>A heat, B compression set, C ozone, EA/EF/EO fluid, F low temp, Z special …; digits = test method and temperature</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>D1418 code</b></td><td>Polymer family abbreviation (NBR, EPDM, FKM, VMQ, FVMQ …)</td><td style="white-space:nowrap">–</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">Type (heat ageing, 70 h)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px">A 70 °C, B 100, C 125, D 150, E 175, F 200, G 225, H 250, J 275, K 300 °C</li></ol></div><div class="tk-sub">Class (volume swell in IRM 903, 70 h)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px">A no requirement, B 140 %, C 120, D 100, E 80, F 60, G 40, H 30, J 20, K 10 %</li></ol></div><div class="tk-sub">Test formulae</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>Volume swell ΔV = (V₂ − V₁) / V₁ × 100 %</code></li><li style="margin-bottom:6px"><code>Compression set C<sub>B</sub> = (t₀ − t₁) / (t₀ − t<sub>n</sub>) × 100 %</code> (t₀ original, t₁ recovered, t<sub>n</sub> spacer)</li><li style="margin-bottom:6px"><code>Change in tensile = (T<sub>aged</sub> − T<sub>orig</sub>) / T<sub>orig</sub> × 100 %</code></li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">Standard: ASTM D2000-18 (R2024) / SAE J200. Polymer codes: ASTM D1418.</div></div></div></div>
   <div class="tab-panel active" id="tab-configurator">
     <div class="config-layout">
 
@@ -564,7 +510,7 @@
         <tr><td class="red">DH</td><td>Polyacrylic, HNBR</td><td>High heat + oil — engine seal grade</td><td>Cost, limited low-temp</td></tr>
         <tr><td class="red">EE</td><td>AEM (Ethylene-acrylic)</td><td>Excellent hot air + oil + low-temp balance</td><td>Higher cost</td></tr>
         <tr><td class="red">EH</td><td>ACM (Polyacrylate)</td><td>Excellent hot oil (ATF), heat</td><td>Poor low-temp, water</td></tr>
-        <tr><td class="red">EK</td><td>FZ (Fluorosilicone)</td><td>Fuel/oil + wide temperature range</td><td>Poor abrasion, high cost</td></tr>
+        <tr><td class="red">EK</td><td>FZ (Fluoro-phosphazene)</td><td>Fuel/oil + wide temperature range</td><td>Poor abrasion, high cost</td></tr>
         <tr><td class="red">FC / FE / GE</td><td>Silicone (VMQ)</td><td>Outstanding temp range −60°C to +225°C</td><td>Poor abrasion, fuel, tensile</td></tr>
         <tr><td class="red">FK</td><td>Fluorinated Silicone (FVMQ)</td><td>Silicone + fuel/oil resistance</td><td>High cost</td></tr>
         <tr><td class="red">HK</td><td>FKM (Viton, Fluorel)</td><td>Exceptional heat + chemical + oil</td><td>High cost, poor low-temp</td></tr>
@@ -585,13 +531,15 @@
 // ══════════════════════════════════════════════════════════
 const TYPES={A:{temp:70,label:'70°C'},B:{temp:100,label:'100°C'},C:{temp:125,label:'125°C'},D:{temp:150,label:'150°C'},E:{temp:175,label:'175°C'},F:{temp:200,label:'200°C'},G:{temp:225,label:'225°C'},H:{temp:250,label:'250°C'},J:{temp:275,label:'275°C'},K:{temp:300,label:'300°C'}};
 const CLASSES={A:{swell:'No requirement',label:'No oil swell requirement'},B:{swell:'140%',label:'140% max volume swell'},C:{swell:'120%',label:'120% max volume swell'},D:{swell:'100%',label:'100% max volume swell'},E:{swell:'80%',label:'80% max volume swell'},F:{swell:'60%',label:'60% max volume swell'},G:{swell:'40%',label:'40% max volume swell'},H:{swell:'30%',label:'30% max volume swell'},J:{swell:'20%',label:'20% max volume swell'},K:{swell:'10%',label:'10% max volume swell'}};
-const POLYMERS={AA:'Natural rubber, reclaimed rubber, SBR, butyl, EP polybutadiene, polyisoprene',AK:'Polysulfides',BA:'Ethylene propylene (EPDM), high-temperature SBR and butyl compounds',BC:'Chloroprene polymers (Neoprene)',BE:'Chloroprene polymers (Neoprene)',BF:'NBR polymers (Nitrile)',BG:'NBR polymers, Urethanes',BK:'NBR (Nitrile)',CA:'Ethylene propylene (EPDM)',CE:'Chlorosulfonated polyethylene (Hypalon)',CH:'NBR polymers, Epichlorohydrin polymers',DA:'Ethylene propylene polymers (EPDM)',DE:'CM, CSM (Chlorinated polyethylene)',DF:'Polyacrylic (butyl-acrylate type)',DH:'Polyacrylic polymers, HNBR',EE:'AEM (Ethylene acrylic)',EH:'ACM (Polyacrylate)',EK:'FZ (Fluorosilicone)',FC:'Silicones (high strength)',FE:'Silicones',FK:'Fluorinated silicones',GE:'Silicones',HK:'Fluorinated elastomers (Viton, Fluorel)',KK:'Perfluoroelastomers'};
+const POLYMERS={AA:'Natural rubber, reclaimed rubber, SBR, butyl, EP polybutadiene, polyisoprene',AK:'Polysulfides',BA:'Ethylene propylene (EPDM), high-temperature SBR and butyl compounds',BC:'Chloroprene polymers (Neoprene)',BE:'Chloroprene polymers (Neoprene)',BF:'NBR polymers (Nitrile)',BG:'NBR polymers, Urethanes',BK:'NBR (Nitrile)',CA:'Ethylene propylene (EPDM)',CE:'Chlorosulfonated polyethylene (Hypalon)',CH:'NBR polymers, Epichlorohydrin polymers',DA:'Ethylene propylene polymers (EPDM)',DE:'CM, CSM (Chlorinated polyethylene)',DF:'Polyacrylic (butyl-acrylate type)',DH:'Polyacrylic polymers, HNBR',EE:'AEM (Ethylene acrylic)',EH:'ACM (Polyacrylate)',EK:'FZ (Fluoro-phosphazene, D1418)',FC:'Silicones (high strength)',FE:'Silicones',FK:'Fluorinated silicones',GE:'Silicones',HK:'Fluorinated elastomers (Viton, Fluorel)',KK:'Perfluoroelastomers'};
 const VALID=Object.keys(POLYMERS);
 const SUFFIX_DEFS=[{code:'A',desc:'Heat Resistance (aged tensile / elongation / hardness)'},{code:'B',desc:'Compression Set'},{code:'C',desc:'Ozone or Weather Resistance'},{code:'D',desc:'Compression-Deflection Resistance'},{code:'EA',desc:'Fluid Resistance — Aqueous (water / glycol)'},{code:'EF',desc:'Fluid Resistance — Fuels (Reference Fuels A–D)'},{code:'EO',desc:'Fluid Resistance — Oils & Lubricants (IRM 902/903)'},{code:'F',desc:'Low-Temperature Resistance'},{code:'G',desc:'Tear Resistance'},{code:'H',desc:'Flex Resistance'},{code:'J',desc:'Abrasion Resistance'},{code:'K',desc:'Adhesion to Rigid Substrates'},{code:'M',desc:'Flammability Resistance'},{code:'N',desc:'Impact Resistance'},{code:'P',desc:'Staining Resistance'},{code:'R',desc:'Resilience'},{code:'Z',desc:'Special Requirement (specify in detail)'}];
-const BASIC_REQS={AA:{compSet:'50% max, 22h @ 70°C',oilImmersion:'No requirement',heatAgedStd:'D573, 70h @ 70°C'},AK:{compSet:'50% max, 22h @ 70°C',oilImmersion:'+10% max vol, 70h @ 70°C',heatAgedStd:'D573, 70h @ 70°C'},BA:{compSet:'50% max, 22h @ 70°C',oilImmersion:'No requirement',heatAgedStd:'D573, 70h @ 100°C'},BC:{compSet:'80% max, 22h @ 100°C',oilImmersion:'+120% max vol, 70h @ 100°C',heatAgedStd:'D573, 70h @ 100°C'},BE:{compSet:'40–50% max, 22h @ 100°C',oilImmersion:'+80% max vol, 70h @ 100°C',heatAgedStd:'D573, 70h @ 100°C'},BF:{compSet:'50% max, 22h @ 100°C',oilImmersion:'+60% max vol, 70h @ 100°C',heatAgedStd:'D573, 70h @ 100°C'},BG:{compSet:'50% max, 22h @ 100°C',oilImmersion:'+40% max vol, 70h @ 100°C',heatAgedStd:'D573, 70h @ 100°C'},BK:{compSet:'50% max, 22h @ 100°C',oilImmersion:'+10% max vol, 70h @ 100°C',heatAgedStd:'D573, 70h @ 100°C'},CA:{compSet:'60% max, 22h @ 100°C',oilImmersion:'No requirement',heatAgedStd:'D573, 70h @ 125°C'},CE:{compSet:'80% max, 22h @ 70°C',oilImmersion:'+80% max vol, 70h @ 125°C',heatAgedStd:'D573, 70h @ 125°C'},CH:{compSet:'50% max, 22h @ 100°C',oilImmersion:'+30% max vol, 70h @ 125°C',heatAgedStd:'D865, 70h @ 125°C'},DA:{compSet:'50% max, 22h @ 150°C (plied)',oilImmersion:'No requirement',heatAgedStd:'D573, 70h @ 150°C'},DE:{compSet:'+80% max, 22h @ 125°C',oilImmersion:'+80% max vol, 70h @ 150°C',heatAgedStd:'D573, 70h @ 150°C'},DF:{compSet:'80% max, 22h @ 150°C',oilImmersion:'+60% max vol, 70h @ 150°C',heatAgedStd:'D865, 70h @ 150°C'},DH:{compSet:'40–75% max, 22h @ 150°C',oilImmersion:'+30% max vol, 70h @ 150°C',heatAgedStd:'D865, 70h @ 150°C'},EE:{compSet:'75% max, 22h @ 150°C',oilImmersion:'+80% max vol, 70h @ 150°C',heatAgedStd:'D865, 70h @ 175°C'},EH:{compSet:'75% max, 22h @ 150°C',oilImmersion:'±30% vol, 70h @ 150°C',heatAgedStd:'D865, 70h @ 175°C'},EK:{compSet:'60% max, 22h @ 150°C',oilImmersion:'±10% max vol, 70h @ 150°C',heatAgedStd:'D573, 70h @ 150°C'},FC:{compSet:'60–80% max, 22h @ 175°C (plied)',oilImmersion:'+120% max vol',heatAgedStd:'D573, 70h @ 200°C'},FE:{compSet:'60–80% max, 22h @ 175°C',oilImmersion:'+80% max vol',heatAgedStd:'D573, 70h @ 200°C'},FK:{compSet:'50% max, 22h @ 175°C (plied)',oilImmersion:'+10% max vol',heatAgedStd:'D573, 70h @ 200°C'},GE:{compSet:'50–70% max, 22h @ 175°C (plied)',oilImmersion:'+80% max vol',heatAgedStd:'D573, 70h @ 225°C'},HK:{compSet:'35% max, 22h @ 175°C (plied)',oilImmersion:'+10% max vol',heatAgedStd:'D573, 70h @ 250°C'},KK:{compSet:'25% max, 22h @ 200°C (plied)',oilImmersion:'+10% max vol',heatAgedStd:'D573, 70h @ 300°C'}};
+const BASIC_REQS={AA:{compSet:'50% max, 22h @ 70°C',oilImmersion:'No requirement',heatAgedStd:'D573, 70h @ 70°C'},AK:{compSet:'50% max, 22h @ 70°C',oilImmersion:'+10% max vol, 70h @ 70°C',heatAgedStd:'D573, 70h @ 70°C'},BA:{compSet:'50% max, 22h @ 70°C',oilImmersion:'No requirement',heatAgedStd:'D573, 70h @ 100°C'},BC:{compSet:'80% max, 22h @ 100°C',oilImmersion:'+120% max vol, 70h @ 100°C',heatAgedStd:'D573, 70h @ 100°C'},BE:{compSet:'40–50% max, 22h @ 100°C',oilImmersion:'+80% max vol, 70h @ 100°C',heatAgedStd:'D573, 70h @ 100°C'},BF:{compSet:'50% max, 22h @ 100°C',oilImmersion:'+60% max vol, 70h @ 100°C',heatAgedStd:'D573, 70h @ 100°C'},BG:{compSet:'50% max, 22h @ 100°C',oilImmersion:'+40% max vol, 70h @ 100°C',heatAgedStd:'D573, 70h @ 100°C'},BK:{compSet:'50% max, 22h @ 100°C',oilImmersion:'+10% max vol, 70h @ 100°C',heatAgedStd:'D573, 70h @ 100°C'},CA:{compSet:'60% max, 22h @ 100°C',oilImmersion:'No requirement',heatAgedStd:'D573, 70h @ 125°C'},CE:{compSet:'80% max, 22h @ 70°C',oilImmersion:'+80% max vol, 70h @ 125°C',heatAgedStd:'D573, 70h @ 125°C'},CH:{compSet:'50% max, 22h @ 100°C',oilImmersion:'+30% max vol, 70h @ 125°C',heatAgedStd:'D865, 70h @ 125°C'},DA:{compSet:'50% max, 22h @ 150°C (plied)',oilImmersion:'No requirement',heatAgedStd:'D573, 70h @ 150°C'},DE:{compSet:'80% max, 22h @ 125°C',oilImmersion:'+80% max vol, 70h @ 150°C',heatAgedStd:'D573, 70h @ 150°C'},DF:{compSet:'80% max, 22h @ 150°C',oilImmersion:'+60% max vol, 70h @ 150°C',heatAgedStd:'D865, 70h @ 150°C'},DH:{compSet:'40–75% max, 22h @ 150°C',oilImmersion:'+30% max vol, 70h @ 150°C',heatAgedStd:'D865, 70h @ 150°C'},EE:{compSet:'75% max, 22h @ 150°C',oilImmersion:'+80% max vol, 70h @ 150°C',heatAgedStd:'D865, 70h @ 175°C'},EH:{compSet:'75% max, 22h @ 150°C',oilImmersion:'±30% vol, 70h @ 150°C',heatAgedStd:'D865, 70h @ 175°C'},EK:{compSet:'60% max, 22h @ 150°C',oilImmersion:'±10% max vol, 70h @ 150°C',heatAgedStd:'D573, 70h @ 175°C'},FC:{compSet:'60–80% max, 22h @ 175°C (plied)',oilImmersion:'+120% max vol',heatAgedStd:'D573, 70h @ 200°C'},FE:{compSet:'60–80% max, 22h @ 175°C',oilImmersion:'+80% max vol',heatAgedStd:'D573, 70h @ 200°C'},FK:{compSet:'50% max, 22h @ 175°C (plied)',oilImmersion:'+10% max vol',heatAgedStd:'D573, 70h @ 200°C'},GE:{compSet:'50–70% max, 22h @ 175°C (plied)',oilImmersion:'+80% max vol',heatAgedStd:'D573, 70h @ 225°C'},HK:{compSet:'35% max, 22h @ 175°C (plied)',oilImmersion:'+10% max vol',heatAgedStd:'D573, 70h @ 250°C'},KK:{compSet:'25% max, 22h @ 200°C (plied)',oilImmersion:'+10% max vol',heatAgedStd:'D573, 70h @ 300°C'}};
 const PSI_MAP={3:435,5:725,6:870,7:1015,8:1160,9:1305,10:1450,12:1740,14:2031,16:2320,17:2466,21:3046,24:3481,28:4061};
 
-const MOC_FAMILIES={'EPDM':['BA','CA','DA'],'NBR (Nitrile)':['BF','BG','BK','CH'],'Neoprene (CR)':['BC','BE'],'Silicone (VMQ)':['FC','FE','GE'],'FKM (Viton)':['HK'],'HNBR':['DH'],'ACM (Polyacrylate)':['EH','DF'],'AEM (Ethylene-acrylic)':['EE'],'Hypalon (CSM)':['CE','DE'],'Fluorosilicone (FVMQ)':['FK','EK'],'FFKM (Perfluoro)':['KK'],'NR / SBR':['AA'],'Polysulfide':['AK']};
+const MOC_FAMILIES={'EPDM':['BA','CA','DA'],'NBR (Nitrile)':['BF','BG','BK','CH'],'Neoprene (CR)':['BC','BE'],'Silicone (VMQ)':['FC','FE','GE'],'FKM (Viton)':['HK'],'HNBR':['DH'],'ACM (Polyacrylate)':['EH','DF'],'AEM (Ethylene-acrylic)':['EE'],'Hypalon (CSM)':['CE','DE'],'Fluorosilicone (FVMQ)':['FK'],'FFKM (Perfluoro)':['KK'],'NR / SBR':['AA'],'Polysulfide':['AK']};
+// Typical maximum tensile strength (MPa) achievable by each family — guidance only
+const FAMILY_MAX_TENSILE={'Silicone (VMQ)':9,'Fluorosilicone (FVMQ)':9,'ACM (Polyacrylate)':12,'Polysulfide':10,'AEM (Ethylene-acrylic)':17,'FFKM (Perfluoro)':17};
 const MOC_NOTES={'EPDM':'Excellent heat, weather, steam, and ozone resistance. Cannot be used in oil/hydrocarbon environments.','NBR (Nitrile)':'Best balance of oil and fuel resistance at moderate temperatures. Poor ozone and weathering.','Neoprene (CR)':'Good balance of oil, weather, and flame resistance. A classic general-purpose oil-resistant rubber.','Silicone (VMQ)':'Outstanding temperature range (−60°C to +225°C), excellent low-temp flex. Poor abrasion, tensile, and fuel resistance.','FKM (Viton)':'Top-tier heat, chemical, and oil resistance. Used in demanding chemical processing and aerospace sealing.','HNBR':'Hydrogenated NBR — significantly better heat and ozone than standard NBR while retaining oil resistance.','ACM (Polyacrylate)':'Excellent hot oil (ATF) resistance. Poor low-temperature and water resistance. Standard in automatic transmission seals.','AEM (Ethylene-acrylic)':'Good balance of heat, oil, and low-temperature resistance. Used in powertrain and exhaust systems.','Hypalon (CSM)':'Excellent UV, ozone, acid, and chemical resistance. Used in tank linings and chemical hose.','Fluorosilicone (FVMQ)':'Combines silicone temperature range with fuel and oil resistance. High cost. Used in aerospace.','FFKM (Perfluoro)':'Ultimate chemical and heat resistance. Extremely expensive. Used in semiconductor and extreme chemical processing.','NR / SBR':'General purpose, low cost. Good mechanical properties. Poor oil, ozone, and heat.','Polysulfide':'Outstanding resistance to solvent and fuel permeation. Low-cost sealant for aerospace fuel tanks.'};
 
 // ══════════════════════════════════════════════════════════
@@ -609,7 +557,7 @@ function buildSuffix(suffixes,typeCode,fluids,lowTemp,env,mech){
   const methodMap={A:'D573 or D865 (70h/168h/1000h)',B:'D395, Method B',C:'D1171',D:'D575',EA:'D471 (water/glycol)',EF:'D471 (Ref Fuels)',EO:'D471 (IRM 902/903)',F:'D2137 or D1329',G:'D624',H:'D430',J:'(specify)',K:'D429',M:'(specify)',N:'(specify)',P:'D925',R:'D945',Z:'(specify)'};
   suffixes.forEach(s=>{
     if(s==='A') parts.push(`A1${sTempNum(tt)}`);
-    else if(s==='B') parts.push(`B1${sTempNum(Math.min(tt,100))}`);
+    else if(s==='B') parts.push(`B1${sTempNum(Math.min(tt,200))}`);
     else if(s==='C') parts.push('C12');
     else if(s==='D') parts.push('D11');
     else if(s==='EA') parts.push('EA14');
@@ -627,7 +575,7 @@ function buildSuffix(suffixes,typeCode,fluids,lowTemp,env,mech){
     else if(s==='Z') parts.push('Z (specify)');
   });
   const ot=sTempNum(Math.min(tt,150));
-  if(mech.includes('compression')&&!suffixes.includes('B')) parts.push(`B1${sTempNum(Math.min(tt,100))}`);
+  if(mech.includes('compression')&&!suffixes.includes('B')) parts.push(`B1${sTempNum(Math.min(tt,200))}`);
   if((env.includes('ozone')||env.includes('outdoor'))&&!suffixes.includes('C')) parts.push('C12');
   if(lowTemp&&!suffixes.includes('F')) parts.push(`F1${ltNum(lowTemp)}`);
   if((fluids.includes('oil1')||fluids.includes('oil3'))&&!suffixes.includes('EO')) parts.push(fluids.includes('oil3')?`EO3${ot}`:`EO1${ot}`);
@@ -687,7 +635,7 @@ function configure(){
       </div>
       <div class="des-meta">
         <div class="des-label">Reference</div>
-        <div>ASTM D 2000–01 / SAE J200</div>
+        <div>ASTM D2000-18 (R2024) / SAE J200</div>
         <div style="color:#888">SI Units · Grade ${grade}</div>
       </div>
     </div>
@@ -800,6 +748,7 @@ function runMocEquivalent(){
     const tType=tgt[0],tClass=tgt[1],tTI=TYPES[tType],tCI=CLASSES[tClass],tBR=BASIC_REQS[tgt]||{};
     const hm=tType===tc,om=tClass===cc;
     const newDes=`M${grade}${tgt}${hd}${tensCode}`;
+    const tMax=FAMILY_MAX_TENSILE[fam]; const tWarn=(tMax&&t>tMax)?`⚠ ${fam} compounds typically reach only about ${tMax} MPa — a ${t} MPa call-out may not be achievable; check Table 6 for this designation.<br>`:'';
     const ml=tgt===md?'full':(hm&&om?'full':(hm||om?'partial':'diff'));
     const mlabel=tgt===md?'Same designation':(hm&&om?'Exact equivalent':(hm?'Same heat, different oil class':(om?'Same oil class, different heat':'Closest available — verify suitability')));
 
@@ -819,6 +768,7 @@ function runMocEquivalent(){
         <div class="moc-prop"><div class="pk">Oil Immersion Std</div><div class="pv">${tBR.oilImmersion||'—'}</div></div>
         <div class="moc-prop"><div class="pk">Heat Aging Std</div><div class="pv">${tBR.heatAgedStd||'—'}</div></div>
       </div>
+      ${tWarn?`<div class="moc-warn">${tWarn}</div>`:''}
       ${(!hm||!om)?`<div class="moc-warn">${!hm?`⚠ Heat resistance changed: ${tc} (${ti?ti.label:'?'}) → ${tType} (${tTI?tTI.label:'?'}). Verify application temperature suitability.<br>`:''}${!om?`⚠ Oil class changed: ${cc} (${ci?ci.swell:'?'}) → ${tClass} (${tCI?tCI.swell:'?'}). Requalification against Table 6 required.`:''}</div>`:''}
       <div class="moc-note">${MOC_NOTES[fam]||''}</div>
     </div>`;
@@ -848,5 +798,6 @@ function resetMoc(){
 document.getElementById('suffix-container').innerHTML=SUFFIX_DEFS.map(s=>`<div class="suffix-item" onclick="this.classList.toggle('active')"><span class="suffix-code">${s.code}</span><span class="suffix-desc">${s.desc}</span></div>`).join('');
 document.getElementById('moc-polymer-checkboxes').innerHTML=Object.keys(MOC_FAMILIES).map(k=>`<div class="moc-check" data-family="${k}" onclick="this.classList.toggle('active')"><div class="moc-dot"></div><span>${k}</span></div>`).join('');
 </script>
+<script src="../tool-kit.js"></script>
 </body>
 </html>

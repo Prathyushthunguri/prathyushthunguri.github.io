@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pipe Fittings — B16.9 / BSP</title>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+  <link rel="stylesheet" href="../Notes-styles.css" />
+  <style>
+    .main-container { max-width: 1400px; }
+    .page-note {
+      font-size: 12.5px; color: var(--text-dim); margin: 0 0 16px;
+      padding: 10px 14px; background: var(--panel2); border-left: 4px solid #888;
+      border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+    }
+    .filter-row {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 14px;
+    }
+    .filter-row label {
+      display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 4px;
+    }
+    .filter-row input, .filter-row select {
+      padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-xs);
+      font-family: var(--font); font-size: 13px; min-width: 140px; background: #fff;
+    }
+    .filter-row input:focus, .filter-row select:focus {
+      outline: none; border-color: #888; box-shadow: 0 0 0 2px rgba(0,0,0,0.08);
+    }
+    .section-h {
+      font-size: 12px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 1.2px;
+      margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #e0e0e0;
+    }
+    .section-h:first-child { margin-top: 0; }
+    .formula-list { font-size: 13.5px; line-height: 1.75; color: #444; padding-left: 18px; }
+    .formula-list li { margin-bottom: 6px; }
+    .formula-list code {
+      font-family: var(--font-mono); background: #f2f2f2; padding: 1px 6px;
+      border-radius: 3px; font-size: 12.5px;
+    }
+    table.filterable tbody tr.hidden { display: none; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+
+
+    .dim-diagram {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      margin: 0 0 16px; align-items: stretch;
+    }
+    .dim-card {
+      background: #fafafa; border: 1px solid #ddd; border-radius: 8px;
+      padding: 10px 12px 8px; flex: 1 1 260px; max-width: 720px;
+    }
+    .dim-card.wide { flex: 1 1 100%; max-width: 920px; }
+    .dim-card img {
+      display: block; width: 100%; height: auto; max-height: 480px;
+      object-fit: contain; background: #fff; border-radius: 4px;
+    }
+    .dim-card .cap {
+      font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.4;
+    }
+    .dim-card .cap strong { color: #222; }
+    .ref-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; margin: 0 0 16px;
+    }
+    .ref-gallery .tile {
+      background: #fafafa; border: 1px solid #ddd; border-radius: 8px;
+      padding: 8px; text-align: center;
+    }
+    .ref-gallery .tile img {
+      width: 100%; height: auto; max-height: 260px; object-fit: contain;
+      background: #fff; border-radius: 4px; display: block;
+    }
+    .ref-gallery .tile .cap {
+      font-size: 11px; color: #555; margin-top: 6px; line-height: 1.35;
+    }
+    .ref-gallery .tile .cap strong { color: #222; }
+
+</style>
+</head>
+<body>
+<nav class="top-navbar">
+  <div class="navbar-left">Pipe Fittings</div>
+  <div class="navbar-right">
+    <button onclick='location.href = "../secret.html"'>Home</button>
+  </div>
+</nav>
+<div class="main-container">
+  <p class="page-note">Reference tables from Mini-Tech Pocket Book (Vikas Y. Tawade). Theoretical values — verify against current standards / catalogs for critical work.</p>
+
+  <div class="tab-bar">
+    <button class="active" onclick="showTab('elbow',this)">Elbows B16.9</button>
+    <button onclick="showTab('tee',this)">Tees &amp; Caps</button>
+    <button onclick="showTab('reducer',this)">Reducers</button>
+    <button onclick="showTab('stub',this)">Stub Ends</button>
+    <button onclick="showTab('bsp',this)">BSP Threads</button>
+    <button onclick="showTab('glossary',this)">Terminology &amp; Formulae</button>
+  </div>
+
+  <div class="tab-panel" id="tab-glossary"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>Nominal pipe size</b>: A size name (NPS in inches, DN in mm) rather than an actual diameter. The outside diameter is fixed for each size; the bore changes with schedule.</div><div style="margin:0 0 9px"><b>Long and short radius elbow</b>: A long-radius elbow has a centre radius of 1.5 D, a short-radius elbow 1.0 D. Long radius gives lower pressure loss and less wear.</div><div style="margin:0 0 9px"><b>Butt-weld and socket-weld</b>: Butt-weld fittings are bevelled and welded end to end; socket-weld fittings take the pipe inside a socket and are used for small bores.</div><div style="margin:0 0 9px"><b>Centre-to-end dimension</b>: The distance from the fitting centre line to the welding end, used to lay out the piping.</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>NPS / DN</b></td><td>Nominal pipe size (inch) / nominal diameter (mm)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>LR / SR</b></td><td>Long-radius / short-radius elbow</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>A</b></td><td>Centre-to-end of a 90° elbow (or of a tee run)</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>B</b></td><td>Centre-to-end of a 45° elbow</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>O</b></td><td>Centre-to-centre of a 180° return</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>C, M</b></td><td>Tee: centre-to-end of run, of outlet</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>E</b></td><td>Cap length</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>H</b></td><td>Reducer end-to-end length</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>F, G, O</b></td><td>Stub end: length, lap fillet radius, lap outside diameter</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>BSP</b></td><td>British Standard Pipe thread (BS 21 / ISO 7 taper, ISO 228 parallel): 55° Whitworth form</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>TPI, P</b></td><td>Threads per inch; pitch = 25.4/TPI</td><td style="white-space:nowrap">–; mm</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">Elbows (ASME B16.9)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>LR: R = 1.5 × NPS × 25.4</code> (NPS ≥ ¾")</li><li style="margin-bottom:6px"><code>SR: R = 1.0 × NPS × 25.4</code></li><li style="margin-bottom:6px"><code>90°: A = R</code></li><li style="margin-bottom:6px"><code>45° LR: B ≈ R tan 22.5° = 0.414 R</code></li><li style="margin-bottom:6px"><code>180° return: O = 2 R</code> (centre-to-centre)</li><li style="margin-bottom:6px"><code>Elbow at angle θ: centre-to-end = R tan(θ/2)</code></li></ol></div><div class="tk-sub">BSP thread form (Whitworth 55°)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>P = 25.4 / TPI</code></li><li style="margin-bottom:6px"><code>Fundamental triangle H = 0.960491 P</code></li><li style="margin-bottom:6px"><code>Thread depth h = 0.640327 P</code></li><li style="margin-bottom:6px"><code>Minor Ø = Major Ø − 2h</code></li><li style="margin-bottom:6px"><code>Crest / root radius r = 0.137329 P</code></li><li style="margin-bottom:6px">Taper threads (R / Rc): 1 in 16 on diameter</li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">Dimensions from ASME B16.9 and BS 21 / ISO 7. Check the latest edition for critical work.</div></div></div></div>
+  <div class="tab-panel active" id="tab-elbow">
+    <div class="section-h">Butt-weld Elbows — center-to-end (mm) ANSI B16.9</div>
+<div class="dim-diagram"><div class="dim-card"><div class="sketch" data-sketch="elbow"></div><div class="cap"><strong>90° elbow:</strong> A = centre-to-end. LR radius = 1.5 D, SR = 1.0 D; 45° LR uses B, 180° return uses O (centre-to-centre)</div></div></div>
+
+
+    <div class="filter-row"><div><label>Filter NPS</label><input type="search" placeholder="e.g. 4" oninput="filterTable('elbowTable', this.value)" /></div></div>
+    <table id="elbowTable" class="filterable">
+      <thead><tr><th>NPS</th><th>DN</th><th>90° LR (A)</th><th>90° SR (A)</th><th>45° LR (B)</th><th>180° LR (A)</th><th>180° LR (O)</th></tr></thead>
+      <tbody id="elbowBody"></tbody>
+    </table>
+  </div>
+
+  <div class="tab-panel" id="tab-tee">
+    <div class="section-h">Equal Tees &amp; Caps — B16.9 (mm)</div>
+<div class="dim-diagram"><div class="dim-card"><div class="sketch" data-sketch="tee"></div><div class="cap"><strong>Equal tee:</strong> C = centre-to-end of run, M = centre-to-end of outlet</div></div><div class="dim-card"><div class="sketch" data-sketch="cap"></div><div class="cap"><strong>Cap:</strong> E = length</div></div></div>
+
+
+
+    <table id="teeTable" class="filterable">
+      <thead><tr><th>NPS</th><th>DN</th><th>Tee C (run)</th><th>Tee M (outlet)</th><th>Cap Length E</th></tr></thead>
+      <tbody id="teeBody"></tbody>
+    </table>
+  </div>
+
+  <div class="tab-panel" id="tab-reducer">
+    <div class="section-h">Concentric / Eccentric Reducers — end-to-end H (mm)</div>
+<div class="dim-diagram"><div class="dim-card wide"><div class="sketch" data-sketch="reducer"></div><div class="cap"><strong>Reducer:</strong> H = end-to-end length (same for concentric and eccentric)</div></div></div>
+
+
+    <div class="filter-row"><div><label>Filter</label><input type="search" placeholder="e.g. 4×2" oninput="filterTable('redTable', this.value)" /></div></div>
+    <table id="redTable" class="filterable">
+      <thead><tr><th>Large × Small (NPS)</th><th>Length H (mm)</th></tr></thead>
+      <tbody id="redBody"></tbody>
+    </table>
+  </div>
+
+  <div class="tab-panel" id="tab-stub">
+    <div class="section-h">Lap-joint Stub Ends — MSS / B16.9 Type A (mm)</div>
+<div class="dim-diagram"><div class="dim-card"><div class="sketch" data-sketch="stub"></div><div class="cap"><strong>Stub end:</strong> F = length, G = lap fillet radius, O = OD of lap</div></div></div>
+
+
+
+    <table>
+      <thead><tr><th>NPS</th><th>DN</th><th>Length F (long)</th><th>Length F (short)</th><th>Lap radius G</th><th>OD of lap O</th></tr></thead>
+      <tbody id="stubBody"></tbody>
+    </table>
+  </div>
+
+  <div class="tab-panel" id="tab-bsp">
+    <div class="section-h">British Standard Pipe Threads — basic diameters (BS 21)</div>
+<div class="dim-diagram"><div class="dim-card"><div class="sketch" data-sketch="bsp"></div><div class="cap"><strong>BSP (BS 21 / ISO 7):</strong> major Ø at crest, minor Ø at root, P = pitch</div></div></div>
+
+
+
+    <table>
+      <thead><tr><th>Nominal</th><th>Major Ø (mm)</th><th>Minor Ø (mm)</th></tr></thead>
+      <tbody id="bspBody"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyAnM5WNhE7bZ0pX8eLnLYeR1XM2G6oPAdU",
+    authDomain: "personal-workspace-d39d0.firebaseapp.com",
+    projectId: "personal-workspace-d39d0",
+    appId: "1:452604878835:web:58eca163a927aa6d16fc86"
+  };
+  const auth = getAuth(initializeApp(firebaseConfig));
+  onAuthStateChanged(auth, (user) => {
+    if (!user) window.location.href = "../login.html";
+  });
+</script>
+
+<script>
+
+function showTab(id, btn) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-bar button").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  btn.classList.add("active");
+}
+function filterTable(tableId, q) {
+  q = (q || "").trim().toLowerCase();
+  document.querySelectorAll("#" + tableId + " tbody tr").forEach(tr => {
+    tr.classList.toggle("hidden", q && !tr.textContent.toLowerCase().includes(q));
+  });
+}
+
+
+const ELBOW = [
+  ["1/2",15,38,"—",16,76,48],["3/4",20,38,"—",19,76,51],["1",25,38,25,22,76,56],
+  ["1-1/4",32,48,32,25,95,70],["1-1/2",40,57,38,29,114,83],["2",50,76,51,35,152,106],
+  ["2-1/2",65,95,64,44,190,132],["3",80,114,76,51,229,159],["4",100,152,102,64,305,210],
+  ["5",125,190,127,79,381,262],["6",150,229,152,95,457,313],["8",200,305,203,127,610,414],
+  ["10",250,381,254,159,762,518],["12",300,457,305,190,914,619],["14",350,533,356,222,1067,711],
+  ["16",400,610,406,254,1219,813],["18",450,686,457,286,1372,914],["20",500,762,508,318,1524,1016],
+  ["24",600,914,610,381,1829,1219],
+];
+const TEES = [
+  ["1/2",15,25,25,25],["3/4",20,29,29,25],["1",25,38,38,38],["1-1/4",32,48,48,38],
+  ["1-1/2",40,57,57,38],["2",50,64,64,38],["2-1/2",65,76,76,38],["3",80,86,86,51],
+  ["4",100,105,105,51],["5",125,124,124,64],["6",150,143,143,64],["8",200,178,178,76],
+  ["10",250,216,216,89],["12",300,254,254,102],["14",350,279,279,127],["16",400,305,305,127],
+  ["18",450,343,343,152],["20",500,381,381,152],["24",600,432,432,178],
+];
+const RED = [
+  ["3/4×1/2",38],["1×1/2",51],["1×3/4",51],["1-1/4×1/2",51],["1-1/4×3/4",51],["1-1/4×1",51],
+  ["1-1/2×3/4",64],["1-1/2×1",64],["1-1/2×1-1/4",64],["2×1",76],["2×1-1/4",76],["2×1-1/2",76],
+  ["2-1/2×1-1/4",89],["2-1/2×1-1/2",89],["2-1/2×2",89],["3×1-1/2",89],["3×2",89],["3×2-1/2",89],
+  ["4×2",102],["4×2-1/2",102],["4×3",102],["6×3",140],["6×4",140],["6×5",140],
+  ["8×4",152],["8×6",152],["10×6",178],["10×8",178],["12×8",203],["12×10",203],
+  ["14×10",330],["14×12",330],["16×12",356],["16×14",356],["18×14",381],["18×16",381],
+  ["20×16",508],["20×18",508],["24×18",508],["24×20",508],
+];
+const STUB = [
+  ["1/2",15,76,51,3.0,35],["3/4",20,76,51,3.0,43],["1",25,102,51,3.0,51],
+  ["1-1/4",32,102,51,5.0,64],["1-1/2",40,102,51,6.5,73],["2",50,152,64,8.0,92],
+  ["2-1/2",65,152,64,8.0,105],["3",80,152,64,10.0,127],["4",100,152,76,11.0,157],
+  ["5",125,203,89,11.0,186],["6",150,203,89,13.0,216],["8",200,203,102,13.0,270],
+  ["10",250,254,127,13.0,324],["12",300,254,152,13.0,381],["14",350,305,152,13.0,413],
+  ["16",400,305,152,13.0,470],["18",450,305,152,13.0,533],["20",500,305,152,13.0,584],
+  ["24",600,305,152,13.0,692],
+];
+const BSP = [
+  ["1/16\"",7.723,6.561],["1/8\"",9.728,8.566],["1/4\"",13.157,11.445],
+  ["3/8\"",16.662,14.950],["1/2\"",20.955,18.631],["3/4\"",26.441,24.117],
+  ["1\"",33.249,30.291],["1-1/4\"",41.910,38.952],["1-1/2\"",47.803,44.845],
+  ["2\"",59.614,56.656],["2-1/2\"",75.184,72.226],["3\"",87.884,84.926],
+  ["4\"",113.030,110.072],["5\"",138.430,135.472],["6\"",163.830,160.872],
+];
+document.getElementById("elbowBody").innerHTML = ELBOW.map(r => `<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+document.getElementById("teeBody").innerHTML = TEES.map(r => `<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+document.getElementById("redBody").innerHTML = RED.map(([a,h]) => `<tr><td>${a}</td><td>${h}</td></tr>`).join("");
+document.getElementById("stubBody").innerHTML = STUB.map(r => `<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+document.getElementById("bspBody").innerHTML = BSP.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+
+</script>
+<script src="../diagrams/sketches.js"></script>
+<script src="../tool-kit.js"></script>
+</body>
+</html>

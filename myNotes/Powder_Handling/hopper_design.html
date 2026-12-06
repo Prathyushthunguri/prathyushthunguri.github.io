@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hopper Design (Jenike)</title>
+  <link rel="stylesheet" href="../Notes-styles.css" />
+  <style>.main-container{max-width:1400px} .page-note{font-size:12.5px;color:#666;margin:0 0 16px;padding:10px 14px;background:#f9f9f9;border-left:4px solid #888;border-radius:0 4px 4px 0}</style>
+</head>
+<body>
+<nav class="top-navbar">
+  <div class="navbar-left">Hopper Design</div>
+  <div class="navbar-right">
+    <button onclick='location.href = "../secret.html"'>Home</button>
+  </div>
+</nav>
+<div class="main-container">
+  <p class="page-note">Mass-flow hopper angle, critical outlet size for no arching (Jenike method) and discharge rate. Needs shear-cell test data (δ, φw, flow function).</p>
+<div class="tk-tabs" data-group="main"><button class="active" data-pane="calc">Calculator</button><button data-pane="docs">Terminology &amp; Formulae</button></div><div class="tk-pane active" data-group="main" data-pane="calc"><div class="tk-wrap"><div><div class="tk-card"><h3>Inputs</h3><div class="tk-sub">Shear-test data</div><div class="tk-f"><label for="delta">Effective angle of internal friction δ</label><input id="delta" type="number" step="any" value=""/><span class="u">°</span></div><div class="tk-f"><label for="phiw">Wall friction angle φ<sub>w</sub></label><input id="phiw" type="number" step="any" value=""/><span class="u">°</span></div><div class="tk-f"><label for="rhob">Bulk density</label><input id="rhob" type="number" step="any" value=""/><span class="u">kg/m³</span></div><div class="tk-sub">Flow function f<sub>c</sub>(σ<sub>1</sub>), two points</div><div class="tk-f"><label for="s1a">σ<sub>1</sub> point 1</label><input id="s1a" type="number" step="any" value=""/><span class="u">kPa</span></div><div class="tk-f"><label for="fca">f<sub>c</sub> point 1</label><input id="fca" type="number" step="any" value=""/><span class="u">kPa</span></div><div class="tk-f"><label for="s1b">σ<sub>1</sub> point 2</label><input id="s1b" type="number" step="any" value=""/><span class="u">kPa</span></div><div class="tk-f"><label for="fcb">f<sub>c</sub> point 2</label><input id="fcb" type="number" step="any" value=""/><span class="u">kPa</span></div><div class="tk-sub">Hopper</div><div class="tk-f"><label for="geo">Geometry</label><select id="geo" class="wide"><option value="cone" selected>Conical</option><option value="plane">Wedge / slot (plane flow)</option></select></div><div class="tk-f"><label for="margin">Safety margin on angle <span style="font-weight:400;color:#888">(blank = 3)</span></label><input id="margin" type="number" step="any" value="" data-opt="3"/><span class="u">°</span></div><div class="tk-f" title="Read from Jenike charts for δ, φw and θ; mass-flow hoppers typically 1.2–1.5"><label for="ff">Flow factor ff</label><input id="ff" type="number" step="any" value=""/><span class="u">–</span></div><div class="tk-sub">Discharge</div><div class="tk-f"><label for="B">Outlet size used</label><input id="B" type="number" step="any" value=""/><span class="u">mm</span></div><div class="tk-f"><label for="dp">Mean particle size</label><input id="dp" type="number" step="any" value=""/><span class="u">µm</span></div></div></div><div><div class="tk-card"><h3>Results</h3><div class="tk-res" id="kpis"></div><div id="msgs" style="margin-top:10px"></div></div><div class="grid-2" style="gap:16px"><div class="tk-card"><h3>Flow function</h3><div class="tk-chart" id="ch1"></div></div><div class="tk-card"><h3>Hopper sketch</h3><div id="sk"></div></div></div></div></div></div><div class="tk-pane" data-group="main" data-pane="docs"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>Mass flow</b>: All material in the hopper moves whenever any is discharged, first in, first out. Needs steep, smooth walls; avoids dead zones and segregation.</div><div style="margin:0 0 9px"><b>Funnel (core) flow</b>: Only a central channel moves while material at the walls stays still. Allows shallow hoppers but causes rat-holing, segregation and stale product.</div><div style="margin:0 0 9px"><b>Wall friction angle (φ<sub>w</sub>)</b>: The angle of friction between the bulk material and the hopper wall surface, from a wall-friction test. It decides how steep the walls must be for mass flow.</div><div style="margin:0 0 9px"><b>Arching (bridging)</b>: A stable dome of cohesive material forms across the outlet and stops flow. The minimum outlet size prevents it.</div><div style="margin:0 0 9px"><b>Rat-holing</b>: In funnel flow, an empty vertical channel forms above the outlet while the rest of the material stays stuck to the walls.</div><div style="margin:0 0 9px"><b>Flow function (ff)</b>: The ratio of consolidating stress to the stress acting on an arch, set by hopper geometry. Flow occurs if the material’s strength is below the arch stress.</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>δ</b></td><td>Effective angle of internal friction (from shear test)</td><td style="white-space:nowrap">°</td></tr><tr><td style="white-space:nowrap"><b>φ<sub>w</sub></b></td><td>Wall friction angle between powder and hopper wall</td><td style="white-space:nowrap">°</td></tr><tr><td style="white-space:nowrap"><b>σ<sub>1</sub></b></td><td>Major consolidation stress</td><td style="white-space:nowrap">kPa</td></tr><tr><td style="white-space:nowrap"><b>f<sub>c</sub></b></td><td>Unconfined yield strength of the powder at σ<sub>1</sub></td><td style="white-space:nowrap">kPa</td></tr><tr><td style="white-space:nowrap"><b>Flow function</b></td><td>Line f<sub>c</sub>(σ<sub>1</sub>) from shear tests (here fitted through two points)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>ff</b></td><td>Hopper flow factor: ratio of σ<sub>1</sub> to the stress acting on an arch</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>ff<sub>c</sub></b></td><td>Flowability index = σ<sub>1</sub>/f<sub>c</sub></td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>θ<sub>c</sub></b></td><td>Maximum hopper half angle (from vertical) for mass flow</td><td style="white-space:nowrap">°</td></tr><tr><td style="white-space:nowrap"><b>H(θ)</b></td><td>Jenike function relating outlet size to arch stress</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>B</b></td><td>Outlet diameter (cone) or width (slot)</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>B<sub>min</sub></b></td><td>Smallest outlet that prevents a stable arch</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>Mass flow</b></td><td>All material moves when any is withdrawn; first-in, first-out</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>Funnel flow</b></td><td>Only a central channel moves; risk of ratholes and stagnant zones</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>W</b></td><td>Discharge rate</td><td style="white-space:nowrap">t/h</td></tr><tr><td style="white-space:nowrap"><b>d</b></td><td>Mean particle size</td><td style="white-space:nowrap">m</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">Mass-flow angle (Arnold &amp; McLean fit to Jenike charts)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>θ<sub>c</sub> = ½[180° − cos⁻¹((1 − sin δ)/(2 sin δ))] − ½[φ<sub>w</sub> + sin⁻¹(sin φ<sub>w</sub> / sin δ)]</code> (conical)</li><li style="margin-bottom:6px"><code>θ<sub>p</sub> ≈ θ<sub>c</sub> + 10°</code> (plane flow, rule of thumb)</li><li style="margin-bottom:6px"><code>θ<sub>design</sub> = θ<sub>c</sub> − margin</code></li></ol></div><div class="tk-sub">Critical outlet (no arching)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>f<sub>c</sub> = m σ<sub>1</sub> + c</code> (two test points)</li><li style="margin-bottom:6px"><code>σ<sub>crit</sub> = c / (1/ff − m)</code> (intersection with <code>f<sub>c</sub> = σ<sub>1</sub>/ff</code>)</li><li style="margin-bottom:6px"><code>f<sub>c,crit</sub> = σ<sub>crit</sub> / ff</code></li><li style="margin-bottom:6px"><code>H(θ) = 2 + θ/60</code> (cone), <code>1 + θ/180</code> (plane)</li><li style="margin-bottom:6px"><code>B<sub>min</sub> = H(θ) f<sub>c,crit</sub> / (ρ<sub>b</sub> g)</code></li><li style="margin-bottom:6px">If 1/ff ≤ m or c ≤ 0 the powder cannot arch (free-flowing)</li></ol></div><div class="tk-sub">Discharge rate (coarse, free-flowing)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>W = 0.58 ρ<sub>b</sub> √g (B − 1.5 d)<sup>2.5</sup></code> (Beverloo, circular orifice)</li><li style="margin-bottom:6px"><code>W = ρ<sub>b</sub> (π B²/4) √(B g / (4 tan θ))</code> (Johanson, mass-flow cone)</li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">Method: Jenike (1964), Arnold &amp; McLean (1976) approximations. Flow factor ff from Jenike charts (typically 1.2–1.5 for mass flow). Fine powders discharge more slowly than Beverloo/Johanson predict because air must flow back into the bed. Ratholing in funnel flow is not checked.</div></div></div></div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyAnM5WNhE7bZ0pX8eLnLYeR1XM2G6oPAdU",
+    authDomain: "personal-workspace-d39d0.firebaseapp.com",
+    projectId: "personal-workspace-d39d0",
+    appId: "1:452604878835:web:58eca163a927aa6d16fc86"
+  };
+  const auth = getAuth(initializeApp(firebaseConfig));
+  onAuthStateChanged(auth, (user) => {
+    if (!user) window.location.href = "../login.html";
+  });
+</script>
+<script src="../tool-kit.js"></script>
+<script>
+
+const d2r=Math.PI/180;
+function run(){
+  const delta=TK.v('delta'),phiw=TK.v('phiw'),rhob=TK.v('rhob'),s1a=TK.v('s1a'),fca=TK.v('fca'),s1b=TK.v('s1b'),fcb=TK.v('fcb'),geo=TK.s('geo'),mg=TK.v('margin'),ff=TK.v('ff'),B=TK.v('B')/1000,dp=TK.v('dp')*1e-6;
+  const sd=Math.sin(delta*d2r);
+  if(phiw>=delta){TK.set('kpis',TK.kpi('Mass flow','not possible','','bad'));TK.set('msgs',TK.msg('Wall friction angle ≥ δ: mass flow is not possible with this wall. Use a smoother liner.','e'));return;}
+  let thc=0.5*(180-Math.acos((1-sd)/(2*sd))/d2r)-0.5*(phiw+Math.asin(Math.sin(phiw*d2r)/sd)/d2r);
+  if(geo==='plane') thc+=10;
+  const th=Math.max(thc-mg,0), H=geo==='cone'?2+th/60:1+th/180;
+  const m=(fcb-fca)/(s1b-s1a), c=fca-m*s1a;
+  let scrit=null, fcrit=0, Bmin=0;
+  if(1/ff>m){ scrit=c/(1/ff-m); if(scrit>0){ fcrit=scrit/ff; Bmin=H*fcrit*1000/(rhob*TK.g);} else scrit=null; }
+  const Wbev=0.58*rhob*Math.sqrt(TK.g)*Math.pow(Math.max(B-1.5*dp,0),2.5)*3.6;
+  const Wjoh=geo==='cone'?rhob*Math.PI*B*B/4*Math.sqrt(B*TK.g/(4*Math.tan(Math.max(th,1)*d2r)))*3.6:NaN;
+  TK.set('kpis',TK.kpi('Max. mass-flow half angle',TK.fmt(thc,1),'° from vertical')+TK.kpi('Design half angle',TK.fmt(th,1),'°','ok')+
+    TK.kpi('Critical major stress',scrit?TK.fmt(scrit,2):'–','kPa')+TK.kpi('Min. outlet (no arching)',scrit?TK.fmt(Bmin*1000,0):'free-flowing','mm',scrit&&B<Bmin?'bad':'ok')+
+    TK.kpi('Discharge, Beverloo',TK.fmt(Wbev,1),'t/h')+(geo==='cone'?TK.kpi('Discharge, Johanson',TK.fmt(Wjoh,1),'t/h'):''));
+  let msg='';
+  if(scrit&&B<Bmin) msg+=TK.msg(`Outlet ${TK.fmt(B*1000,0)} mm is below the arching limit ${TK.fmt(Bmin*1000,0)} mm. Increase the outlet, use a flow aid, or a steeper and smoother hopper.`,'e');
+  if(geo==='plane'&&scrit) msg+=TK.msg(`For a slot outlet, keep the slot length at least 3 × the width (${TK.fmt(Bmin*3000,0)} mm).`,'i');
+  if(dp<200e-6) msg+=TK.msg('Fine powder: the discharge rates shown are upper limits (air counter-flow limits fine powders). Consider aeration or a feeder-controlled outlet.','w');
+  if(th<10) msg+=TK.msg('Very steep hopper needed. Consider a smoother wall liner (lower φ<sub>w</sub>) or an insert.','w');
+  TK.set('msgs',msg);
+  const xs=Math.max(s1b*1.5,scrit?scrit*1.5:0,5), fcl=[[0,c],[xs,c+m*xs]], ffl=[[0,0],[xs,xs/ff]];
+  TK.chart('ch1',[{pts:fcl,color:'#2c6fbb',label:'f_c (flow function)'},{pts:ffl,color:'#c0392b',label:'σ₁/ff',dash:'6 4'},{pts:[[s1a,fca],[s1b,fcb]],color:'#2c6fbb',dots:true}],{xlab:'σ₁ (kPa)',ylab:'f_c (kPa)',ymin:0,marks:scrit?[{x:scrit,y:fcrit,label:'critical'}]:[]});
+  // sketch
+  const Hh=170, half=Math.tan(th*d2r)*Hh, bo=Math.max(Bmin,B)*1000, sc=0.12, ob=Math.min(Math.max(B*1000*sc,6),60);
+  const topW=ob/2+half;
+  TK.set('sk',`<svg viewBox="0 0 320 260" style="width:100%"><path d="M${160-topW-30},20 H${160+topW+30}" stroke="#2c3e50"/><path d="M${160-topW},40 L${160-ob/2},${40+Hh} M${160+topW},40 L${160+ob/2},${40+Hh}" stroke="#2c3e50" stroke-width="3" fill="none"/>
+  <path d="M${160-topW},40 H${160+topW} L${160+ob/2},${40+Hh} H${160-ob/2} Z" fill="#f6d7a7" opacity=".5"/>
+  <line x1="${160+ob/2}" y1="${40+Hh}" x2="${160+ob/2}" y2="30" stroke="#999" stroke-dasharray="4 3"/>
+  <text x="${160+ob/2+half*0.5+14}" y="${40+Hh*0.5}" font-size="13" fill="#c0392b" font-weight="600">θ = ${TK.fmt(th,1)}°</text>
+  <text x="160" y="${40+Hh+22}" font-size="13" text-anchor="middle" fill="#c0392b" font-weight="600">B = ${TK.fmt(B*1000,0)} mm</text>
+  <text x="160" y="252" font-size="11" text-anchor="middle" fill="#666">${geo==='cone'?'Conical':'Plane-flow (wedge)'} hopper, angle to scale</text></svg>`);
+}
+TK.bind(run);
+
+</script>
+</body>
+</html>

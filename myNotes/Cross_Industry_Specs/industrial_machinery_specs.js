@@ -22,7 +22,7 @@ mech: [
     ["Operating Pressure","0.5–6 bar g","0.5–6 bar g","1–100 bar g (varies by process)","0.5–5 bar g","1–20 bar g"],
     ["Pressure Rating Standard","ASME B16.5 / EN 1092 Class 150 (PN 20)","ASME BPE / ASME B16.5 Class 150–300","ASME B16.5 Class 150–2500 / EN 1092 PN 16–400","ASME B16.5 Class 150 / PN 10–16","ASME B16.5 Class 150–600 / PN 16–100"],
     ["Equipment Design Standard","ASME VIII Div. 1, FDA 21 CFR, EHEDG","ASME BPE-2022, ASME VIII, FDA / EU GMP Annex 1","ASME VIII Div. 1 & 2, AD-2000, PED 2014/68/EU","IS 2825 / ASME VIII, BS EN 14015","ASME VIII, IS 2825, Mine Safety Regulations"],
-    ["Flange Standard","ASME B16.5 / DIN 11851 (hygienic tri-clamp)","ASME BPE Tri-clamp (SF1/SF4 finish)","ASME B16.5 / ANSI RTJ / Spiral Wound","ASME B16.5 / EN 1092 Raised Face (RF)","ASME B16.5 / ANSI Flat Face (FF) / RF"],
+    ["Flange Standard","ASME B16.5 / DIN 32676 / ISO 2852 (hygienic tri-clamp); DIN 11851 (dairy screw union)","ASME BPE Tri-clamp (SF1/SF4 finish)","ASME B16.5 / ANSI RTJ / Spiral Wound","ASME B16.5 / EN 1092 Raised Face (RF)","ASME B16.5 / ANSI Flat Face (FF) / RF"],
     ["Connection Type","Tri-clamp (hygienic), Threaded SS (small bore)","Tri-clamp (ASME BPE), Orbital-welded tubing","Flanged (ANSI/DIN), Buttwelds, screwed NPT","Flanged (ANSI/DIN), Threaded","Flanged heavy-duty, Mechanical grooved joints"],
     ["Weld Joint Efficiency","100% (full penetration, NDE on all welds)","100% (orbital weld, 100% borescope inspection)","85–100% (ASME VIII Category A/B/C welds)","85% (spot radiography)","85% (visual + MPT/UT)"],
 ],
@@ -72,24 +72,30 @@ const summaryData = [
     { name:"Minerals & Mining", driver:"Abrasion / impact resistance + continuous availability", challenge:"Extreme wear on impellers, liners and piping requiring frequent replacement", compliance:"MSHA, IS 4693, Dust explosion (ATEX Zone 21), Mine Safety Act", critical:"Liner hardness (HRC 55–68); wear monitoring; Hardox / Hi-Chrome construction" },
 ];
 
+// Part G — same comparison-table shape as A–F
+tables.summary = [
+    ["Defining Design Driver", ...summaryData.map(s => s.driver)],
+    ["Biggest Engineering Challenge", ...summaryData.map(s => s.challenge)],
+    ["Critical Compliance", ...summaryData.map(s => s.compliance)],
+    ["Most Critical Equipment Parameter", ...summaryData.map(s => s.critical)],
+];
+
 // Build tables
 Object.entries(tables).forEach(([key, rows]) => {
     const tbl = document.getElementById('tbl-' + key);
     if (!tbl) return;
 
-// Header
-const thead = tbl.createTHead();
-const hr = thead.insertRow();
-['Technical Parameter', ...industries.map(i => i.label)].forEach((lbl, i) => {
-    const th = document.createElement('th');
-    th.textContent = lbl;
-    if (i > 0) th.className = industries[i-1].cls;
-    hr.appendChild(th);
-});
+    const thead = tbl.createTHead();
+    const hr = thead.insertRow();
+    ['Technical Parameter', ...industries.map(i => i.label)].forEach((lbl, i) => {
+        const th = document.createElement('th');
+        th.textContent = lbl;
+        if (i > 0) th.className = industries[i-1].cls;
+        hr.appendChild(th);
+    });
 
-// Body
-const tbody = tbl.createTBody();
-rows.forEach(row => {
+    const tbody = tbl.createTBody();
+    rows.forEach(row => {
         const tr = tbody.insertRow();
         row.forEach((cell, ci) => {
             const td = tr.insertCell();
@@ -97,18 +103,6 @@ rows.forEach(row => {
             if (ci === 0) td.style.fontWeight = 'bold';
         });
     });
-});
-
-// Build summary
-const sc = document.getElementById('summary-container');
-summaryData.forEach(s => {
-    sc.innerHTML += `<div class="summary-card">
-    <h3>${s.name}</h3>
-    <div class="row"><div class="lbl">Defining Design Driver</div><div class="val">${s.driver}</div></div>
-    <div class="row"><div class="lbl">Biggest Engineering Challenge</div><div class="val">${s.challenge}</div></div>
-    <div class="row"><div class="lbl">Critical Compliance</div><div class="val">${s.compliance}</div></div>
-    <div class="row"><div class="lbl">Most Critical Equipment Parameter</div><div class="val">${s.critical}</div></div>
-    </div>`;
 });
 
 function showTab(id, btn) {

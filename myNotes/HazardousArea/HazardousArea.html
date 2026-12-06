@@ -6,110 +6,39 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
 <title>ATEX Basis of Safety — Reference &amp; Configurator</title>
+<link rel="stylesheet" href="../Notes-styles.css" />
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f4; color: #333; font-size: 14px; line-height: 1.6; }
-
-/* ── Navbar ── */
-.top-navbar {
-  position: fixed; top: 0; width: 100%;
-  background-color: #222; color: #fff;
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 12px 20px; z-index: 1000;
-}
-.navbar-left { font-size: 20px; font-weight: bold; }
-.navbar-right { display: flex; gap: 6px; flex-wrap: wrap; }
-.navbar-right button {
-  background: #444; color: #fff; border: none;
-  padding: 8px 14px; cursor: pointer; font-size: 14px;
-  margin-left: 10px; transition: background 0.2s;
-}
-.navbar-right button:hover { background-color: #666; }
-
-/* ── Layout ── */
-.main-container {
-  max-width: 1800px; margin: 80px auto 40px auto;
-  padding: 20px; background-color: #ffffff;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  border-radius: 12px;
-}
-@media (max-width: 768px) { .main-container { margin: 100px 10px 20px 10px; padding: 15px; } }
-
-/* ── Tab bar ── */
-.tab-bar {
-  display: flex; flex-wrap: wrap; gap: 4px;
-  margin-bottom: 20px; border-bottom: 2px solid #ccc;
-}
-.tab-bar button {
-  background: #eeeeee; color: #444; border: 1px solid #ccc;
-  border-bottom: none; padding: 8px 16px; cursor: pointer;
-  font-size: 13px; border-radius: 6px 6px 0 0;
-  font-family: 'Segoe UI', sans-serif; transition: background 0.2s;
-}
-.tab-bar button:hover { background: #dddddd; }
-.tab-bar button.active {
-  background: #ffffff; color: #222; font-weight: bold;
-  border-bottom: 2px solid #fff; margin-bottom: -2px;
-}
-.tab-panel { display: none; }
-.tab-panel.active { display: block; }
-
-/* ── Section headings ── */
-h2 { color: #222; margin-bottom: 12px; font-size: 18px; }
-h3 { margin-top: 20px; margin-bottom: 8px; color: #444; font-size: 15px; }
+.main-container { max-width: 1800px; }
 h4 { margin-top: 14px; margin-bottom: 6px; color: #555; font-size: 13px; font-weight: 600; }
 p { margin-bottom: 8px; color: #444; }
 ul { padding-left: 24px; margin-bottom: 10px; }
 li { margin-bottom: 6px; font-size: 13.5px; line-height: 1.6; color: #444; }
 li > ul li { color: #555; font-size: 13px; }
-strong { color: #222; }
 
-/* ── Tables ── */
-table {
-  width: 100%; border-collapse: collapse;
-  background: #fff; box-shadow: 0 0 6px rgba(0,0,0,0.08);
-  margin-bottom: 18px; border-radius: 8px; overflow: hidden;
-}
-thead { color: #222; }
-th { background-color: #f2f2f2; color: #222; padding: 8px 12px; text-align: left; font-weight: bold; border: 1px solid #ccc; font-size: 12px; }
-td { border: 1px solid #ccc; padding: 8px 12px; vertical-align: top; font-size: 13px; }
-tr:nth-child(even) td { background-color: #fafafa; }
-tr:hover td { background: #f5f5f5; }
-
-/* ── Badges ── */
 .badge {
   display: inline-block; padding: 2px 8px; border-radius: 3px;
   font-size: 11px; font-weight: bold; white-space: nowrap; border: 1px solid #ccc;
 }
-.bg  { background: #eaf4ea; color: #2d6a2d; border-color: #b0d4b0; }
+.bg  { background: var(--green-bg); color: var(--green); border-color: #b0d4b0; }
 .bw  { background: #fefce8; color: #7a6000; border-color: #ddd09a; }
-.bb  { background: #fdecea; color: #9b2c2c; border-color: #f0b8b8; }
-.bn  { background: #f0f0f0; color: #444;    border-color: #ccc; }
+.bb  { background: var(--danger-bg); color: #9b2c2c; border-color: #f0b8b8; }
+.bn  { background: #f0f0f0; color: #444; border-color: #ccc; }
 .br  { background: #fff0e0; color: #7a3a00; border-color: #e8c090; }
 
-/* ── Note/Warn boxes ── */
-.note-box {
-  background: #f9f9f9; border-left: 4px solid #aaa;
-  padding: 12px 16px; margin: 8px 0; font-size: 13px; color: #333;
-  border-radius: 0 4px 4px 0;
-}
-.warn-box {
-  background: #fff8f2; border-left: 4px solid #b85c00;
-  padding: 12px 16px; margin: 8px 0; font-size: 13px; color: #333;
-  border-radius: 0 4px 4px 0;
-}
-.warn-box strong { color: #b85c00; }
+.warn-box strong { color: var(--warn); }
 .info-box {
-  background: #f9f9f9; border-left: 4px solid #aaa;
-  padding: 12px 16px; margin: 8px 0; font-size: 13px; color: #333;
-  border-radius: 0 4px 4px 0;
+  background: var(--panel2); border-left: 4px solid var(--note-border);
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  padding: 12px 16px; margin: 8px 0; font-size: 13px; color: var(--text);
 }
 
-/* ── Two-column grid ── */
 .two-col { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
 .two-col > div { flex: 1; padding: 14px; background: #f9f9f9; border: 1px solid #ddd; border-radius: 8px; }
 .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 16px; }
-@media(max-width:768px) { .two-col, .three-col { flex-direction: column; grid-template-columns: 1fr; } }
+@media (max-width: 768px) {
+  .two-col { flex-direction: column; }
+  .three-col { grid-template-columns: 1fr; }
+}
 .col-card {
   background: #fff; border: 1px solid #ddd; border-radius: 10px;
   padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.06);
@@ -119,43 +48,46 @@ tr:hover td { background: #f5f5f5; }
   margin-bottom: 14px; border-bottom: 2px solid #eee; padding-bottom: 8px;
 }
 
-/* ── Zone cards ── */
-.zone-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 18px; }
-.zone-row-dust { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 18px; }
-@media(max-width:640px) { .zone-row, .zone-row-dust { grid-template-columns: 1fr; } }
+.zone-row, .zone-row-dust { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 18px; }
+@media (max-width: 640px) { .zone-row, .zone-row-dust { grid-template-columns: 1fr; } }
 .zone-card {
   border-radius: 10px; padding: 20px 24px;
   border: 1px solid #ddd; box-shadow: 0 2px 6px rgba(0,0,0,0.06);
 }
-.zone-card.z0   { background: #fff0f0; border-color: #f0b8b8; }
-.zone-card.z1   { background: #fefce8; border-color: #ddd09a; }
-.zone-card.z2   { background: #eaf4ea; border-color: #b0d4b0; }
-.zone-card.z20  { background: #fff0f0; border-color: #f0b8b8; }
-.zone-card.z21  { background: #fefce8; border-color: #ddd09a; }
-.zone-card.z22  { background: #eaf4ea; border-color: #b0d4b0; }
+.zone-card.z0, .zone-card.z20 { background: #fff0f0; border-color: #f0b8b8; }
+.zone-card.z1, .zone-card.z21 { background: #fefce8; border-color: #ddd09a; }
+.zone-card.z2, .zone-card.z22 { background: #eaf4ea; border-color: #b0d4b0; }
 .zone-num { font-size: 26px; font-weight: bold; margin-bottom: 4px; }
-.z0 .zone-num, .z20 .zone-num  { color: #9b2c2c; }
-.z1 .zone-num, .z21 .zone-num  { color: #7a6000; }
-.z2 .zone-num, .z22 .zone-num  { color: #2d6a2d; }
+.z0 .zone-num, .z20 .zone-num { color: #9b2c2c; }
+.z1 .zone-num, .z21 .zone-num { color: #7a6000; }
+.z2 .zone-num, .z22 .zone-num { color: #2d6a2d; }
 .zone-label { font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; color: #666; }
 .zone-body { font-size: 12.5px; color: #444; line-height: 1.55; }
 .zone-eg { font-size: 11.5px; color: #888; margin-top: 6px; font-style: italic; }
-.zone-hrs { font-size: 11px; font-family: 'Courier New', monospace; background: #fff; border: 1px solid #ddd; border-radius: 3px; padding: 2px 7px; display: inline-block; margin-top: 6px; color: #555; }
+.zone-hrs {
+  font-size: 11px; font-family: var(--font-mono); background: #fff;
+  border: 1px solid #ddd; border-radius: 3px; padding: 2px 7px;
+  display: inline-block; margin-top: 6px; color: #555;
+}
 
-/* ── Configurator ── */
 .config-section {
   background: #fff; border: 1px solid #ddd; border-radius: 10px;
   padding: 20px 24px; margin-bottom: 20px;
   box-shadow: 0 2px 6px rgba(0,0,0,0.06);
 }
-.config-section h3 { margin-top: 0; color: #222; font-size: 14px; font-weight: 700; border-bottom: 2px solid #eee; padding-bottom: 8px; margin-bottom: 14px; }
+.config-section h3 {
+  margin-top: 0; color: #222; font-size: 14px; font-weight: 700;
+  border-bottom: 2px solid #eee; padding-bottom: 8px; margin-bottom: 14px;
+}
 .form-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
 .form-group { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 160px; }
-.form-label { font-size: 11px; color: #888; letter-spacing: 0.5px; text-transform: uppercase; font-weight: 600; }
+.form-label {
+  font-size: 11px; color: #888; letter-spacing: 0.5px;
+  text-transform: uppercase; font-weight: 600;
+}
 .form-select, .form-input {
   background: #f9f9f9; border: 1px solid #ccc; color: #333;
-  padding: 7px 10px; border-radius: 4px;
-  font-family: 'Segoe UI', sans-serif; font-size: 13px; outline: none;
+  padding: 7px 10px; border-radius: 4px; font-size: 13px; outline: none;
 }
 .form-select:focus, .form-input:focus { border-color: #888; }
 .btn-primary {
@@ -166,38 +98,47 @@ tr:hover td { background: #f5f5f5; }
 }
 .btn-primary:hover { background: #222; }
 
-/* ── Result panel ── */
 .result-panel {
   background: #f9f9f9; border: 1px solid #ddd; border-radius: 8px;
   padding: 16px 18px; margin-top: 14px;
 }
-.result-title { font-size: 11px; color: #999; font-weight: bold; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 12px; }
+.result-title {
+  font-size: 11px; color: #999; font-weight: bold;
+  letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 12px;
+}
 .result-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
 .result-cell {
   background: #fff; border: 1px solid #ddd; border-radius: 5px;
   padding: 9px 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);
 }
 .result-cell-label { font-size: 10px; color: #999; font-weight: 600; letter-spacing: 0.4px; margin-bottom: 3px; }
-.result-cell-value { font-size: 14px; font-family: 'Courier New', monospace; font-weight: bold; color: #222; }
-.result-cell.red-border { border-left: 3px solid #b85c00; }
-.result-cell.red-border .result-cell-value { color: #b85c00; }
+.result-cell-value { font-size: 14px; font-family: var(--font-mono); font-weight: bold; color: #222; }
+.result-cell.red-border { border-left: 3px solid var(--warn); }
+.result-cell.red-border .result-cell-value { color: var(--warn); }
 .result-steps {
   margin-top: 12px; font-size: 12.5px; color: #555; line-height: 1.9;
-  font-family: 'Courier New', monospace;
+  font-family: var(--font-mono);
   background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 10px 14px;
 }
 .result-hidden { display: none; }
 
-/* ── Ignition source matrix ── */
 .ign-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
-@media(max-width:640px) { .ign-grid { grid-template-columns: 1fr; } }
-.ign-card { background: #f9f9f9; border: 1px solid #ddd; border-radius: 8px; padding: 12px 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+@media (max-width: 640px) { .ign-grid { grid-template-columns: 1fr; } }
+.ign-card {
+  background: #f9f9f9; border: 1px solid #ddd; border-radius: 8px;
+  padding: 12px 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
 .ign-card-title { font-weight: bold; color: #222; margin-bottom: 6px; font-size: 13px; }
 .ign-card-body { font-size: 12.5px; color: #555; }
-.ign-card-control { font-size: 11.5px; color: #2d6a2d; margin-top: 6px; padding-top: 5px; border-top: 1px solid #eee; }
+.ign-card-control {
+  font-size: 11.5px; color: var(--green); margin-top: 6px;
+  padding-top: 5px; border-top: 1px solid #eee;
+}
 
-/* ── Print styles ── */
-@media print { .top-navbar { display: none; } .main-container { margin-top: 0; box-shadow: none; } }
+@media print {
+  .top-navbar { display: none; }
+  .main-container { margin-top: 0; box-shadow: none; }
+}
 </style>
 </head>
 <body>
@@ -219,14 +160,16 @@ tr:hover td { background: #f5f5f5; }
     <button onclick="showTab('prevention',this)" id="btn-prevention">Prevention</button>
     <button onclick="showTab('protection',this)" id="btn-protection">Protection</button>
     <button onclick="showTab('configurator',this)" id="btn-configurator">⚙ Hazard Configurator</button>
+    <button onclick="showTab('glossary',this)">Terminology &amp; Formulae</button>
   </div>
 
   <!-- ══ TAB 1: HAZARDOUS ZONES ══ -->
+  <div class="tab-panel" id="tab-glossary"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>Hazardous area</b>: A place where an explosive atmosphere of gas, vapour or dust may be present, so equipment must not become an ignition source.</div><div style="margin:0 0 9px"><b>Zones</b>: Zones 0/1/2 for gas and 20/21/22 for dust grade how often and how long the explosive atmosphere is present.</div><div style="margin:0 0 9px"><b>Equipment protection level (EPL)</b>: The level of protection of the equipment (Ga/Gb/Gc, Da/Db/Dc), matched to the zone.</div><div style="margin:0 0 9px"><b>Temperature class (T-class)</b>: The maximum surface temperature of the equipment, T1 (450 °C) to T6 (85 °C). It must be below the ignition temperature of the gas or dust.</div><div style="margin:0 0 9px"><b>Protection concepts</b>: Methods of making equipment safe, such as flameproof (Ex d), increased safety (Ex e), intrinsic safety (Ex i) and dust enclosure (Ex t).</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>Zone 0 / 1 / 2</b></td><td>Gas, vapour or mist present continuously / likely in normal operation / not likely and only briefly</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>Zone 20 / 21 / 22</b></td><td>Same for combustible dust clouds</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>Grade of release</b></td><td>Continuous, primary or secondary: sets the zone</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>EPL</b></td><td>Equipment protection level: Ga/Gb/Gc (gas), Da/Db/Dc (dust)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>Category 1/2/3</b></td><td>ATEX 2014/34/EU equipment categories (≈ EPL a/b/c)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>IIA / IIB / IIC</b></td><td>Gas groups by ease of ignition (IIC most severe: hydrogen, acetylene)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>IIIA / IIIB / IIIC</b></td><td>Dust groups: combustible flyings / non-conductive / conductive dust</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>T1 … T6</b></td><td>Gas temperature classes: max. surface temperature 450, 300, 200, 135, 100, 85 °C</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>MIE</b></td><td>Minimum ignition energy</td><td style="white-space:nowrap">mJ</td></tr><tr><td style="white-space:nowrap"><b>MIT<sub>cloud</sub>, MIT<sub>5mm</sub></b></td><td>Minimum ignition temperature of a dust cloud / of a 5 mm dust layer</td><td style="white-space:nowrap">°C</td></tr><tr><td style="white-space:nowrap"><b>LEL / UEL</b></td><td>Lower / upper explosive limit</td><td style="white-space:nowrap">vol %</td></tr><tr><td style="white-space:nowrap"><b>Flash point</b></td><td>Lowest liquid temperature giving a flammable vapour</td><td style="white-space:nowrap">°C</td></tr><tr><td style="white-space:nowrap"><b>K<sub>St</sub>, K<sub>G</sub></b></td><td>Deflagration index of dust / gas</td><td style="white-space:nowrap">bar·m/s</td></tr><tr><td style="white-space:nowrap"><b>Ex d, e, i, p, t, n …</b></td><td>Protection concepts: flameproof, increased safety, intrinsic safety, pressurisation, dust enclosure, non-sparking …</td><td style="white-space:nowrap">–</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">Dust equipment surface temperature (IEC 60079-14)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>T<sub>max,cloud</sub> = ⅔ × MIT<sub>cloud</sub></code></li><li style="margin-bottom:6px"><code>T<sub>max,layer</sub> = MIT<sub>5mm</sub> − 75 K</code> (layers up to 5 mm)</li><li style="margin-bottom:6px"><code>T<sub>max</sub> = min(T<sub>max,cloud</sub>, T<sub>max,layer</sub>)</code>; equipment is marked with a temperature, e.g. Ex tb IIIC T135°C</li></ol></div><div class="tk-sub">Gas</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px">Equipment T-class maximum surface temperature &lt; auto-ignition temperature of the gas</li><li style="margin-bottom:6px">Flammable vapour possible when liquid temperature ≥ flash point (with margin, typically 5–15 K)</li><li style="margin-bottom:6px"><code>Le Chatelier (mixtures): LEL<sub>mix</sub> = 1 / Σ (y<sub>i</sub> / LEL<sub>i</sub>)</code></li></ol></div><div class="tk-sub">Dust explosion classes</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px">St 1: K<sub>St</sub> ≤ 200; St 2: 201–300; St 3: &gt; 300 bar·m/s</li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">Standards: IEC 60079-10-1 / -10-2 (classification), IEC 60079-14 (selection), ATEX 2014/34/EU and 1999/92/EC, EN 1127-1:2019, India: PESO / Petroleum Rules.</div></div></div></div>
   <div class="tab-panel active" id="tab-zones">
     <h2>Hazardous Area Classification — Zone Definitions</h2>
-    <p style="color:#555;margin-bottom:14px;">Per EN 60079-10 / DSEAR 2002 / ATEX Directive. Area classification deals with <strong>reasonably foreseeable events only</strong> — catastrophic failures (vessel rupture, unpredictable events) are outside scope and require separate risk assessment.</p>
+    <p style="color:#555;margin-bottom:14px;">Per IEC/EN 60079-10-1 (gas) and 60079-10-2 (dust), ATEX 2014/34/EU &amp; 1999/92/EC (UK: DSEAR 2002; India: PESO / Petroleum Rules 2002 and IS/IEC 60079 series). Area classification deals with <strong>reasonably foreseeable events only</strong> — catastrophic failures (vessel rupture, unpredictable events) are outside scope and require separate risk assessment.</p>
 
-    <h3>Gas / Vapour / Mist Zones (EN 60079-10)</h3>
+    <h3>Gas / Vapour / Mist Zones (IEC/EN 60079-10-1)</h3>
     <div class="zone-row">
       <div class="zone-card z0">
         <div class="zone-num">0</div>
@@ -251,7 +194,7 @@ tr:hover td { background: #f5f5f5; }
       </div>
     </div>
 
-    <h3>Combustible Dust Zones (ATEX / IEC 61241)</h3>
+    <h3>Combustible Dust Zones (IEC/EN 60079-10-2; IEC 61241 is withdrawn)</h3>
     <div class="zone-row-dust">
       <div class="zone-card z20">
         <div class="zone-num">20</div>
@@ -305,7 +248,7 @@ tr:hover td { background: #f5f5f5; }
       </div>
     </div>
 
-    <div class="note-box">⚠️ <strong>Catastrophic failures</strong> (vessel rupture, unpredictable events) are outside the scope of area classification per EN 60079-10 §1.1(d). Such events may cause explosive atmospheres in areas classified as non-hazardous and require risk assessment under separate legislation.</div>
+    <div class="note-box">⚠️ <strong>Catastrophic failures</strong> (vessel rupture, unpredictable events) are outside the scope of area classification per IEC/EN 60079-10-1 (scope). Such events may cause explosive atmospheres in areas classified as non-hazardous and require risk assessment under separate legislation.</div>
 
     <h3>Dust Layer Risks</h3>
     <div class="three-col">
@@ -353,9 +296,9 @@ tr:hover td { background: #f5f5f5; }
           <thead><tr><th>Class</th><th>Kst (bar·m/s)</th><th>Explosion Hazard</th><th>Example</th></tr></thead>
           <tbody>
             <tr><td><span class="badge bg">ST 0</span></td><td>0</td><td>No explosion</td><td>Table salt, sand</td></tr>
-            <tr><td><span class="badge bw">ST 1</span></td><td>1–200</td><td>Weak explosion</td><td>Sugar (80), Coal (85), Starch (150)</td></tr>
-            <tr><td><span class="badge bb">ST 2</span></td><td>201–300</td><td>Strong explosion</td><td>Cellulose (160→), Dextrin (200)</td></tr>
-            <tr><td><span class="badge" style="background:#3a0000;color:#ff8080;border-color:#880000">ST 3</span></td><td>&gt;300</td><td>Very strong explosion</td><td>Aluminium (555), Hydrogen (503)</td></tr>
+            <tr><td><span class="badge bw">ST 1</span></td><td>1–200</td><td>Weak explosion</td><td>Sugar (80), Coal (85), Starch (150), Cellulose (160), Dextrin (200)</td></tr>
+            <tr><td><span class="badge bb">ST 2</span></td><td>201–300</td><td>Strong explosion</td><td>Many organic powders with fine fractions, e.g. some pigments (201–300 bar·m/s)</td></tr>
+            <tr><td><span class="badge" style="background:#3a0000;color:#ff8080;border-color:#880000">ST 3</span></td><td>&gt;300</td><td>Very strong explosion</td><td>Aluminium (555), magnesium</td></tr>
           </tbody>
         </table>
 
@@ -363,12 +306,12 @@ tr:hover td { background: #f5f5f5; }
         <table>
           <thead><tr><th>Material</th><th>Pmax (bar)</th><th>Kst (bar·m/s)</th><th>Class</th></tr></thead>
           <tbody>
-            <tr><td>Methane (gas)</td><td>8.4</td><td>58</td><td><span class="badge bw">ST1 equiv</span></td></tr>
-            <tr><td>Hydrogen (gas)</td><td>8.2</td><td>503</td><td><span class="badge" style="background:#3a0000;color:#ff8080;border-color:#880000">ST3</span></td></tr>
+            <tr><td>Methane (gas)</td><td>8.4</td><td>55 (K<sub>G</sub>)</td><td>Gas — no St class</td></tr>
+            <tr><td>Hydrogen (gas)</td><td>8.2</td><td>~550 (K<sub>G</sub>)</td><td>Gas — no St class</td></tr>
             <tr><td>Sugar</td><td>8.0</td><td>80</td><td><span class="badge bw">ST1</span></td></tr>
             <tr><td>Coal</td><td>7.7</td><td>85</td><td><span class="badge bw">ST1</span></td></tr>
             <tr><td>Starch</td><td>9.4</td><td>150</td><td><span class="badge bw">ST1</span></td></tr>
-            <tr><td>Cellulose</td><td>10.0</td><td>160</td><td><span class="badge bb">ST2</span></td></tr>
+            <tr><td>Cellulose</td><td>10.0</td><td>160</td><td><span class="badge bw">ST1</span></td></tr>
             <tr><td>Milk Powder</td><td>8.2</td><td>147</td><td><span class="badge bw">ST1</span></td></tr>
             <tr><td>Dextrin</td><td>8.7</td><td>200</td><td><span class="badge bb">ST2</span></td></tr>
             <tr><td>Aluminium</td><td>11.5</td><td>555</td><td><span class="badge" style="background:#3a0000;color:#ff8080;border-color:#880000">ST3</span></td></tr>
@@ -405,7 +348,7 @@ tr:hover td { background: #f5f5f5; }
   <!-- ══ TAB 3: IGNITION SOURCES ══ -->
   <div class="tab-panel" id="tab-ignition">
     <h2>Section 4 &amp; 5 — Potential Sources of Ignition</h2>
-    <p>Per BS EN 1127-1:2011, 13 types of ignition source are distinguished. Equipment must be matched to the zone to control effective ignition sources.</p>
+    <p>Per EN 1127-1:2019, 13 types of ignition source are distinguished. Equipment must be matched to the zone to control effective ignition sources.</p>
 
     <h3>Equipment Category vs. Zone vs. Ignition Control</h3>
     <table>
@@ -487,9 +430,9 @@ tr:hover td { background: #f5f5f5; }
             <tr><td><strong>T1</strong></td><td>450°C</td><td>Methane, most common gases</td></tr>
             <tr><td><strong>T2</strong></td><td>300°C</td><td>General industrial gases</td></tr>
             <tr><td><strong>T3</strong></td><td>200°C</td><td>Petroleum products, solvents</td></tr>
-            <tr><td><strong>T4</strong></td><td>135°C</td><td>Acetaldehyde, many solvents</td></tr>
-            <tr><td><strong>T5</strong></td><td>100°C</td><td>Carbon disulphide</td></tr>
-            <tr><td><strong>T6</strong></td><td>85°C</td><td>Diethyl ether, some dusts</td></tr>
+            <tr><td><strong>T4</strong></td><td>135°C</td><td>Acetaldehyde, diethyl ether</td></tr>
+            <tr><td><strong>T5</strong></td><td>100°C</td><td>(few common gases)</td></tr>
+            <tr><td><strong>T6</strong></td><td>85°C</td><td>Carbon disulphide (AIT ≈ 90°C)</td></tr>
           </tbody>
         </table>
 
@@ -501,16 +444,16 @@ tr:hover td { background: #f5f5f5; }
             <tr><td>Max surface temp vs. MIT Layer</td><td><span class="badge bb">&gt; 75K below MIT5mm layer</span></td></tr>
           </tbody>
         </table>
-        <div class="note-box"><strong>Example — Typical wood fines:</strong><br>MITcloud = 470°C → 2/3 × 470 = <strong>313°C</strong><br>MIT5mm layer = 260°C → 260 − 75 = <strong>185°C</strong><br>∴ Required rating: <strong>T4 to T6</strong> (for max 5mm thickness)</div>
+        <div class="note-box"><strong>Example — Typical wood fines:</strong><br>MITcloud = 470°C → 2/3 × 470 = <strong>313°C</strong><br>MIT5mm layer = 260°C → 260 − 75 = <strong>185°C</strong><br>∴ Max surface temperature ≤ <strong>185°C</strong> → mark dust equipment as <strong>T135°C</strong> (dust equipment is marked with a temperature, e.g. "Ex tb IIIC T135°C", not a gas T-class) (for max 5mm thickness)</div>
       </div>
       <div>
         <h3>Hot Surface Max Temperatures per Category (Gases)</h3>
-        <p style="font-size:12.5px;color:#555;margin-bottom:8px;">Per BS EN 1127-1:1998</p>
+        <p style="font-size:12.5px;color:#555;margin-bottom:8px;">Per EN 1127-1:2019</p>
         <table>
           <thead><tr><th>Category</th><th>Zone</th><th>Max Surface Temp</th><th>When?</th></tr></thead>
           <tbody>
             <tr><td><strong>Cat. 1</strong></td><td><span class="badge bb">Zone 0</span></td><td>80% of AIT</td><td>Even in case of rare malfunctions</td></tr>
-            <tr><td><strong>Cat. 2</strong></td><td><span class="badge bw">Zone 1</span></td><td>80% of AIT</td><td>Normal operation AND rare malfunctions</td></tr>
+            <tr><td><strong>Cat. 2</strong></td><td><span class="badge bw">Zone 1</span></td><td>80% of AIT</td><td>Normal operation AND expected malfunctions</td></tr>
             <tr><td><strong>Cat. 3</strong></td><td><span class="badge bg">Zone 2</span></td><td>100% of AIT</td><td>Normal operation only</td></tr>
           </tbody>
         </table>
@@ -541,7 +484,7 @@ tr:hover td { background: #f5f5f5; }
       <tbody>
         <tr><td><strong>Group IIA</strong></td><td><span class="badge bg">Least sensitive</span></td><td>Propane, butane, ammonia, acetone</td><td>&gt;0.2 mJ</td></tr>
         <tr><td><strong>Group IIB</strong></td><td><span class="badge bw">Medium sensitivity</span></td><td>Ethylene, diethyl ether, ethylene oxide</td><td>0.07–0.2 mJ</td></tr>
-        <tr><td><strong>Group IIC</strong></td><td><span class="badge bb">Most sensitive</span></td><td>Hydrogen, acetylene, carbon disulphide</td><td>&lt;0.017 mJ</td></tr>
+        <tr><td><strong>Group IIC</strong></td><td><span class="badge bb">Most sensitive</span></td><td>Hydrogen, acetylene, carbon disulphide</td><td>≤ 0.02 mJ (H₂ ≈ 0.017)</td></tr>
       </tbody>
     </table>
   </div>
@@ -662,7 +605,7 @@ tr:hover td { background: #f5f5f5; }
           <td><strong>Isolation / Decoupling</strong></td>
           <td>Prevents propagation of flame, pressure and burning particles between interconnected equipment.</td>
           <td>Depends on method</td>
-          <td>Options: ATEX rotary valve, rapid-action slam-shut valve, chemical barrier, product choke. Per prEN 15089. All interconnections must be covered.</td>
+          <td>Options: ATEX rotary valve, rapid-action slam-shut valve, chemical barrier, product choke. Per EN 15089:2009. All interconnections must be covered.</td>
         </tr>
       </tbody>
     </table>
@@ -974,7 +917,7 @@ function runConfig() {
     actions.push('Inerting (maintaining O₂ below MOC with 2–3% safety margin) may be a viable prevention strategy — eliminates hazardous zone if effectively maintained.');
   }
   if (isDust && !isNaN(kst) && kst > 0) {
-    actions.push('Implement explosion protection: venting (per NFPA 68 / EN 14491), suppression, or containment. Provide isolation on all interconnections (per prEN 15089).');
+    actions.push('Implement explosion protection: venting (per NFPA 68 / EN 14491), suppression, or containment. Provide isolation on all interconnections (per EN 15089).');
   }
   actions.push('Conduct formal HAZOP study to examine ALL conditions that could form extensive flammable atmospheres inside plant equipment.');
   actions.push('Ensure all ATEX-certified equipment is properly maintained, inspected, and documented. Implement regular DSEAR/ATEX training with attendance certificates.');
@@ -1040,5 +983,6 @@ Earthing: ${earthing||'not specified'} | Hot Work Permit: ${hotWork||'not specif
   `;
 }
 </script>
+<script src="../tool-kit.js"></script>
 </body>
 </html>

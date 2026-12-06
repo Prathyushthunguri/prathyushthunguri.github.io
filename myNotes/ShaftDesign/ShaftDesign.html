@@ -1,119 +1,355 @@
-<!-- secret.html -->
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shaft Design</title>
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
   <link rel="stylesheet" href="../Notes-styles.css" />
+  <style>.main-container{max-width:1400px} .page-note{font-size:12.5px;color:#666;margin:0 0 16px;padding:10px 14px;background:#f9f9f9;border-left:4px solid #888;border-radius:0 4px 4px 0}</style><style>
+.sd-add{background:#f3f3f3;border:1px solid #ccc;border-radius:5px;padding:5px 10px;font-size:12.5px;cursor:pointer}
+.sd-add:hover{background:#e8eef6;border-color:#2c6fbb}
+table.sd{width:100%;border-collapse:collapse;font-size:12.5px} table.sd td{padding:4px 4px;border-bottom:1px solid #eee;vertical-align:middle}
+table.sd input{width:70px;padding:3px 5px;border:1px solid #ccc;border-radius:4px;font-size:12.5px} table.sd select{font-size:12.5px;padding:3px}
+table.sd .lb{color:#777;font-size:11.5px;margin-right:2px} table.sd .del{border:none;background:none;color:#c0392b;cursor:pointer;font-size:15px}
+table.sd th{font-size:11px;color:#777;text-align:left;font-weight:600;padding:3px 4px;border-bottom:1px solid #ddd}
+#sgTable input{width:56px} #sgTable select{width:92px}
+#sdSvg svg{width:100%;height:auto;display:block;touch-action:none} #sdSvg .drag{cursor:ew-resize}
+</style>
 </head>
 <body>
-    <nav class="top-navbar">
-        <div class="navbar-left">Shaft Design</div>
-        <div class="navbar-right">
-            <button onclick='location.href = "../secret.html"'>Home</button>
-        </div>
-    </nav>
-    <main class="main-container">  
-        <h2>Torsional Rigidity Criterion</h2>
-        <ul>
-            <li>&tau; / r = T / J = G × &theta; / L</li>
-        </ul>
-        <table>
-            <thead>
-                <tr>
-                    <td>Symbol</td>
-                    <td>Input Parameters</td>
-                    <td>units</td>
-                    <td>Value</td>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>L</td>
-                    <td>Span Length</td>
-                    <td>mm</td>
-                    <td><input type="number" id="Span_len" oninput="Torsion()"></td>
-                </tr>
-                <tr>
-                    <td>P</td>
-                    <td>Power</td>
-                    <td>Hp</td>
-                    <td><input type="number" id="Power_hp" oninput="Torsion()"></td>
-                </tr>
-                <tr>
-                    <td></td>
-                    <td></td>
-                    <td>Watt</td>
-                    <td><input type="number" id="Power_watt" readonly></td>
-                </tr>
-                <tr>
-                    <td>N</td>
-                    <td>Shaft Speed</td>
-                    <td>RPM</td>
-                    <td><input type="number" id="Shaft_rpm" oninput="Torsion()"></td>
-                </tr>
-                <tr>
-                    <td>T</td>
-                    <td>Twisting Moment</td>
-                    <td>N-m</td>
-                    <td><input type="number" id="Twist_moment_Nm" readonly></td>
-                </tr>
-                <tr>
-                    <td></td>
-                    <td></td>
-                    <td>N-mm</td>
-                    <td><input type="number" id="Twist_moment_Nmm" readonly></td>
-                </tr>
-                <tr>
-                    <td>G</td>
-                    <td>Modulus of Rigidity</td>
-                    <td>N/mm&sup2</td>
-                    <td><input type="number" id="Mod_rigidity" oninput="Torsion()"></td>
-                </tr>
-                <tr>
-                    <td>&theta;<sub>max</sub></td>
-                    <td>Allowable angle of twist for shaft material</td>
-                    <td>deg</td>
-                    <td><input type="number" id="theta_deg" oninput="Torsion()"></td>
-                </tr>
-                <tr>
-                    <td></td>
-                    <td></td>
-                    <td>rad</td>
-                    <td><input type="number" id="theta_rad" readonly></td>
-                </tr>
-                <tr>
-                    <td>D</td>
-                    <td>Diameter of shaft</td>
-                    <td>mm</td>
-                    <td><input type="number" id="Dia" readonly></td>
-                </tr>
-            </tbody>
-        </table>
-    </main>
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+<nav class="top-navbar">
+  <div class="navbar-left">Shaft Design</div>
+  <div class="navbar-right">
+    <button onclick='location.href = "../secret.html"'>Home</button>
+  </div>
+</nav>
+<div class="main-container">
+  <p class="page-note">Build the shaft with any supports (bearings, simple supports, fixed / cantilever, springs, sliding clamps) and loads. <b>Find diameter</b> sizes a plain shaft; <b>Safety factor check</b> takes your stepped shaft dimensions and gives the fatigue and yield safety factors at every section. Drag supports and loads on the drawing.</p>
+<div class="tk-wrap"><div><div class="tk-card"><h3>Shaft & material</h3><div class="tk-f"><label for="L">Shaft length</label><input id="L" type="number" step="any" value=""/><span class="u">mm</span></div><div class="tk-f"><label for="mat">Material</label><select id="mat" class="wide"><option value="mild">Mild steel IS 2062 E250 (Sy 250, Su 410)</option><option value="en8" selected>EN8 / C45 normalised (Sy 280, Su 550)</option><option value="en19">EN19 / 42CrMo4 H&T (Sy 650, Su 850)</option><option value="en24">EN24 / 34CrNiMo6 H&T (Sy 680, Su 850)</option><option value="ss304">SS 304 (Sy 205, Su 515)</option><option value="ss410">SS 410 H&T (Sy 550, Su 760)</option></select></div><div class="tk-f"><label for="sw">Shaft self weight</label><select id="sw" class="wide"><option value="uniform" selected>Uniform – follows the shaft diameter(s)</option><option value="lumped">Lumped at the shaft centre of gravity</option><option value="custom">Custom: mass spread over a range</option><option value="off">Ignore</option></select></div><div class="tk-f"><label for="swm">Custom mass</label><input id="swm" type="number" step="any" value=""/><span class="u">kg</span></div><div class="tk-f"><label for="swa">Custom range from <span class="tk-opt">(blank = 0)</span></label><input id="swa" type="number" step="any" value="" data-opt="0"/><span class="u">mm</span></div><div class="tk-f"><label for="swb">Custom range to <span class="tk-opt">(blank = shaft end)</span></label><input id="swb" type="number" step="any" value="" data-optx="1"/><span class="u">mm</span></div></div><div class="tk-card"><h3>Drive</h3><div class="tk-f"><label for="P">Power <span class="tk-opt">(blank = 0, no torque)</span></label><input id="P" type="number" step="any" value="" data-opt="0"/><span class="u">kW</span></div><div class="tk-f"><label for="n">Speed <span class="tk-opt">(blank = 0)</span></label><input id="n" type="number" step="any" value="" data-opt="0"/><span class="u">rpm</span></div><div class="tk-f"><label for="tin">Torque enters at</label><input id="tin" type="number" step="any" value=""/><span class="u">mm</span></div><div class="tk-f"><label for="tout">Torque leaves at</label><input id="tout" type="number" step="any" value=""/><span class="u">mm</span></div><div class="tk-f"><label for="twl">Twist limit <span class="tk-opt">(blank = 0.25)</span></label><input id="twl" type="number" step="any" value="" data-opt="0.25"/><span class="u">°/m</span></div></div></div><div><div class="tk-card"><h3>Shaft layout<span style="font-weight:400;text-transform:none;letter-spacing:0;color:#888"> — drag supports and loads along the shaft</span></h3><div style="display:flex;gap:8px;margin-bottom:6px;flex-wrap:wrap"><button type="button" id="sdPlay" class="sd-add">▶ Animate rotation and deflection</button><label style="font-size:12px;color:#555;display:flex;align-items:center;gap:4px">Deflection shown × <select id="sdAmp"><option value="auto">auto</option><option value="1">1</option><option value="50">50</option><option value="200">200</option></select></label></div><div id="sdSvg"></div></div><div class="tk-card"><h3>Supports<span style="font-weight:400;text-transform:none;letter-spacing:0;color:#888"> — bearings are optional: use any mix of supports; set which supports take axial thrust and in which direction</span></h3><div id="spTable"></div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"><button type="button" class="sd-add sp-add" data-t="bearing">+ Bearing</button><button type="button" class="sd-add sp-add" data-t="pin">+ Simple support (pin)</button><button type="button" class="sd-add sp-add" data-t="fixed">+ Fixed / cantilever root</button><button type="button" class="sd-add sp-add" data-t="spring">+ Spring (elastic) support</button><button type="button" class="sd-add sp-add" data-t="guided">+ Sliding clamp (slope fixed)</button></div></div><div class="tk-card"><h3>Loads<span style="font-weight:400;text-transform:none;letter-spacing:0;color:#888"> — angle θ: 0° = acting downward, 90° = horizontal, 180° = upward</span></h3><div id="ldTable"></div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"><button type="button" class="sd-add ld-add" data-t="point">+ Point force</button><button type="button" class="sd-add ld-add" data-t="moment">+ Moment (couple)</button><button type="button" class="sd-add ld-add" data-t="udl">+ UDL</button><button type="button" class="sd-add ld-add" data-t="linear">+ Varying load (w₁→w₂)</button><button type="button" class="sd-add ld-add" data-t="pressure">+ Pressure load</button><button type="button" class="sd-add ld-add" data-t="pulley">+ Pulley / sprocket</button><button type="button" class="sd-add ld-add" data-t="gear">+ Gear (spur / helical)</button><button type="button" class="sd-add ld-add" data-t="mass">+ Mass (rotor, hub)</button><button type="button" class="sd-add ld-add" data-t="unbal">+ Unbalance (rotating)</button><button type="button" class="sd-add ld-add" data-t="axial">+ Axial force</button></div></div></div></div><div class="tk-tabs" data-group="mode" style="margin-top:8px"><button class="active" data-pane="design">Find diameter</button><button data-pane="check">Safety factor check</button><button data-pane="docs">Terminology &amp; Formulae</button></div><div class="tk-pane active" data-group="mode" data-pane="design"><div class="tk-wrap"><div><div class="tk-card"><h3>Design settings</h3><div class="tk-f"><label for="shock">Load type</label><select id="shock" class="wide"><option value="1.5|1.0" selected>Steady load (Kb 1.5, Kt 1.0)</option><option value="2.0|1.5">Minor shock (Kb 2.0, Kt 1.5)</option><option value="3.0|3.0">Heavy shock (Kb 3.0, Kt 3.0)</option></select></div><div class="tk-f"><label for="key">Keyway at critical section</label><select id="key" class="wide"><option value="1" selected>Yes (allowable stress × 0.75)</option><option value="0">No</option></select></div><div class="tk-f"><label for="dch">Chosen diameter <span class="tk-opt">(blank = auto)</span></label><input id="dch" type="number" step="any" value="" data-opt="0"/><span class="u">mm</span></div></div></div><div><div class="tk-card"><h3>Results</h3><div class="tk-res" id="kpis"></div><div id="msgs" style="margin-top:10px"></div><div id="rxD" style="margin-top:10px"></div></div></div></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:16px"><div class="tk-card"><h3>Shear force</h3><div class="tk-chart" id="chV"></div></div><div class="tk-card"><h3>Bending moment</h3><div class="tk-chart" id="chM"></div></div><div class="tk-card"><h3>Required diameter along the shaft</h3><div class="tk-chart" id="chD"></div></div><div class="tk-card"><h3>Deflection</h3><div class="tk-chart" id="chY"></div></div></div></div><div class="tk-pane" data-group="mode" data-pane="check"><div class="tk-wrap"><div><div class="tk-card"><h3>Shaft geometry<span style="font-weight:400;text-transform:none;letter-spacing:0;color:#888"> — stepped shaft; steps get a shoulder fillet factor</span></h3><div id="sgTable"></div><div style="margin-top:8px"><button type="button" class="sd-add sg-add" data-t="seg">+ Segment</button></div></div><div class="tk-card"><h3>Fatigue and safety settings</h3><div class="tk-f"><label for="fin">Surface finish</label><select id="fin" class="wide"><option value="ground">Ground</option><option value="machined" selected>Machined / cold-drawn</option><option value="hot">Hot-rolled</option><option value="forged">As forged</option></select></div><div class="tk-f"><label for="rel">Reliability</label><select id="rel" class="wide"><option value="1">50 %</option><option value="0.897" selected>90 %</option><option value="0.868">95 %</option><option value="0.814">99 %</option><option value="0.753">99.9 %</option></select></div><div class="tk-f"><label for="fil">Fillet at shoulders</label><select id="fil" class="wide"><option value="sharp">Sharp (r/d ≈ 0.02): Kt 2.7, Kts 2.2</option><option value="well" selected>Well rounded (r/d ≈ 0.1): Kt 1.7, Kts 1.5</option></select></div><div class="tk-f" title="Comma-separated positions, e.g. 120, 980"><label for="grv">Retaining-ring grooves at x</label><input id="grv" type="text" value=""/><span class="u">mm</span></div><div class="tk-f"><label for="tfl">Torque fluctuation (±) <span class="tk-opt">(blank = 0)</span></label><input id="tfl" type="number" step="any" value="" data-opt="0"/><span class="u">%</span></div><div class="tk-f"><label for="sf">Load service factor <span class="tk-opt">(blank = 1)</span></label><input id="sf" type="number" step="any" value="" data-opt="1"/><span class="u">–</span></div><div class="tk-f"><label for="tgt">Target safety factor <span class="tk-opt">(blank = 1.5)</span></label><input id="tgt" type="number" step="any" value="" data-opt="1.5"/><span class="u">–</span></div></div></div><div><div class="tk-card"><h3>Results</h3><div class="tk-res" id="ckK"></div><div id="ckM" style="margin-top:10px"></div><div id="ckT" style="margin-top:10px"></div><div id="rxC" style="margin-top:10px"></div></div></div></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:16px"><div class="tk-card"><h3>Safety factor along the shaft</h3><div class="tk-chart" id="ckF"></div></div><div class="tk-card"><h3>Bending moment (resultant) and torque</h3><div class="tk-chart" id="ckMT"></div></div><div class="tk-card"><h3>Deflection</h3><div class="tk-chart" id="ckY"></div></div><div class="tk-card"><h3>Stresses at the surface</h3><div class="tk-chart" id="ckS"></div></div></div></div><div class="tk-pane" data-group="mode" data-pane="docs"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>Support types</b>: A bearing or simple support stops sideways movement but lets the shaft tilt. A fixed support (cantilever root) stops both movement and tilt. A spring support moves in proportion to force. A sliding clamp stops tilt but lets the shaft move sideways.</div><div style="margin:0 0 9px"><b>Statically indeterminate</b>: A layout with more supports than statics alone can solve, such as three bearings. Reactions then depend on shaft stiffness; the FE solver handles this.</div><div style="margin:0 0 9px"><b>Bending moment</b>: The internal moment that bends the shaft at a section. For a rotating shaft it reverses every turn, which drives fatigue.</div><div style="margin:0 0 9px"><b>Stress concentration (K<sub>t</sub>)</b>: How much a shoulder, keyseat or groove raises local stress above the nominal value. Fatigue cracks usually start at these points.</div><div style="margin:0 0 9px"><b>Endurance limit (S<sub>e</sub>)</b>: The alternating stress a steel shaft can carry indefinitely, corrected for surface finish, size and reliability.</div><div style="margin:0 0 9px"><b>Safety factor</b>: Strength divided by the stress (or load) the shaft actually sees. Fatigue and yield safety factors are checked separately and the lower one governs.</div><div style="margin:0 0 9px"><b>Critical speed</b>: The speed at which the shaft’s rotation matches its natural bending frequency, causing large whirling. Running speed is kept well below it.</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>L</b></td><td>Shaft length</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>x</b></td><td>Position from the left end</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>Support types</b></td><td>Bearing / pin: stops deflection, slope free. Fixed: stops deflection and slope (cantilever root). Spring: elastic, force = k·y. Sliding clamp: stops slope, deflection free</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>k</b></td><td>Spring support stiffness</td><td style="white-space:nowrap">N/mm</td></tr><tr><td style="white-space:nowrap"><b>F, θ</b></td><td>Load and its direction (0° down, 90° horizontal)</td><td style="white-space:nowrap">N, °</td></tr><tr><td style="white-space:nowrap"><b>C</b></td><td>Applied moment (couple), clockwise positive as drawn</td><td style="white-space:nowrap">N·m</td></tr><tr><td style="white-space:nowrap"><b>w, w₁, w₂</b></td><td>Distributed load intensity (uniform; start and end of a varying load)</td><td style="white-space:nowrap">N/mm</td></tr><tr><td style="white-space:nowrap"><b>p, b</b></td><td>Pressure and the projected width it acts on</td><td style="white-space:nowrap">bar, mm</td></tr><tr><td style="white-space:nowrap"><b>m, e</b></td><td>Mass; unbalance eccentricity</td><td style="white-space:nowrap">kg, mm</td></tr><tr><td style="white-space:nowrap"><b>P, n, ω</b></td><td>Power, speed, angular speed 2πn/60</td><td style="white-space:nowrap">kW, rpm, rad/s</td></tr><tr><td style="white-space:nowrap"><b>T, T<sub>m</sub>, T<sub>a</sub></b></td><td>Torque; mean and alternating torque</td><td style="white-space:nowrap">N·m</td></tr><tr><td style="white-space:nowrap"><b>D<sub>p</sub>, β</b></td><td>Pitch diameter; gear helix angle</td><td style="white-space:nowrap">mm, °</td></tr><tr><td style="white-space:nowrap"><b>F<sub>t</sub>, F<sub>r</sub>, F<sub>a</sub></b></td><td>Gear tangential, radial, axial force</td><td style="white-space:nowrap">N</td></tr><tr><td style="white-space:nowrap"><b>k<sub>belt</sub></b></td><td>Belt pull factor (1.0 chain, 1.5 V-belt, 2.5 flat)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>V, M, M<sub>R</sub></b></td><td>Shear, bending moment, resultant √(M<sub>V</sub>² + M<sub>H</sub>²)</td><td style="white-space:nowrap">N, N·m</td></tr><tr><td style="white-space:nowrap"><b>D, d<sub>i</sub></b></td><td>Segment outside diameter and bore</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>I, J, Z, Z<sub>p</sub>, A</b></td><td>π(D⁴−d<sub>i</sub>⁴)/64, 2I, 2I/D, 2Z, π(D²−d<sub>i</sub>²)/4</td><td style="white-space:nowrap">mm⁴, mm³, mm²</td></tr><tr><td style="white-space:nowrap"><b>K<sub>t</sub>, K<sub>ts</sub> (K<sub>f</sub>, K<sub>fs</sub>)</b></td><td>Stress concentration in bending / torsion (taken as the fatigue factors)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>S<sub>y</sub>, S<sub>ut</sub>, S<sub>e</sub></b></td><td>Yield, ultimate and corrected endurance strength</td><td style="white-space:nowrap">MPa</td></tr><tr><td style="white-space:nowrap"><b>k<sub>a</sub>, k<sub>b</sub>, k<sub>e</sub></b></td><td>Marin factors: surface, size, reliability</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>n<sub>f</sub>, n<sub>y</sub></b></td><td>Fatigue (DE-Goodman) and yield safety factors</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>K<sub>b</sub>, K<sub>t</sub></b></td><td>ASME code shock factors (design tab)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>y, y′</b></td><td>Deflection, slope</td><td style="white-space:nowrap">mm, rad</td></tr><tr><td style="white-space:nowrap"><b>n<sub>c</sub></b></td><td>First critical speed</td><td style="white-space:nowrap">rpm</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">Loads</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>F<sub>V</sub> = F cos θ, F<sub>H</sub> = F sin θ</code></li><li style="margin-bottom:6px"><code>T = 9550 P / n</code></li><li style="margin-bottom:6px"><code>Pulley: F = k<sub>belt</sub> · 2T / D<sub>p</sub></code></li><li style="margin-bottom:6px"><code>Gear: F<sub>t</sub> = 2T / D<sub>p</sub>, F<sub>r</sub> = F<sub>t</sub> tan 20° / cos β, F<sub>a</sub> = F<sub>t</sub> tan β</code>; radial force <code>√(F<sub>t</sub>² + F<sub>r</sub>²)</code> at θ, plus couple <code>F<sub>a</sub> D<sub>p</sub>/2</code></li><li style="margin-bottom:6px"><code>Unbalance: F = m e ω²</code></li><li style="margin-bottom:6px"><code>Pressure: w = 0.1 p b</code> (N/mm)</li><li style="margin-bottom:6px"><code>Varying load: w(x) = w₁ + (w₂ − w₁)(x − a)/(b − a)</code></li><li style="margin-bottom:6px">Self weight: <code>w = ρ g A(x)</code> (uniform), <code>W = ρ g Σ A L</code> at the centre of gravity (lumped), or a custom mass over a range</li></ol></div><div class="tk-sub">Solution method</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px">Finite-element beam model (Euler–Bernoulli, ≈ 300 elements) solved separately in the vertical and horizontal planes; handles any number and mix of supports, stepped diameters and statically indeterminate layouts</li><li style="margin-bottom:6px"><code>[K]{u} = {F}</code>; element stiffness <code>EI/h³ [12, 6h, −12, 6h; …]</code></li><li style="margin-bottom:6px">Distributed loads as consistent nodal loads <code>[wh/2, wh²/12, wh/2, −wh²/12]</code></li><li style="margin-bottom:6px">Reactions from the support constraints; <code>V(x), M(x)</code> from statics of everything to the left of x (forces, reactions, couples, distributed loads)</li><li style="margin-bottom:6px">Stability: at least two deflection supports, or one deflection support plus one slope restraint (fixed / clamp)</li></ol></div><div class="tk-sub">Find diameter (ASME code)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>τ<sub>all</sub> = min(0.30 S<sub>y</sub>, 0.18 S<sub>u</sub>)</code>, × 0.75 with keyway</li><li style="margin-bottom:6px"><code>d = [ (16 / (π τ<sub>all</sub>)) √((K<sub>b</sub> M<sub>R</sub>)² + (K<sub>t</sub> T)²) ]<sup>1/3</sup></code></li><li style="margin-bottom:6px"><code>d<sub>twist</sub> = [32 T L<sub>t</sub> / (π G θ<sub>allow</sub>)]<sup>1/4</sup></code></li></ol></div><div class="tk-sub">Safety factor (stepped shaft, Shigley ch. 6–7)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>σ<sub>a</sub> = K<sub>f</sub> M<sub>R</sub> / Z</code> (rotating shaft: bending fully reversed)</li><li style="margin-bottom:6px"><code>σ<sub>m</sub> = K<sub>f</sub> F<sub>a</sub> / A</code></li><li style="margin-bottom:6px"><code>τ<sub>m</sub> = K<sub>fs</sub> T<sub>m</sub> / Z<sub>p</sub>, τ<sub>a</sub> = K<sub>fs</sub> T<sub>a</sub> / Z<sub>p</sub></code></li><li style="margin-bottom:6px"><code>σ′<sub>a</sub> = √(σ<sub>a</sub>² + 3τ<sub>a</sub>²), σ′<sub>m</sub> = √(σ<sub>m</sub>² + 3τ<sub>m</sub>²)</code></li><li style="margin-bottom:6px"><code>1 / n<sub>f</sub> = σ′<sub>a</sub> / S<sub>e</sub> + σ′<sub>m</sub> / S<sub>ut</sub></code> (DE-Goodman)</li><li style="margin-bottom:6px"><code>n<sub>y</sub> = S<sub>y</sub> / √((σ<sub>a</sub> + σ<sub>m</sub>)² + 3(τ<sub>a</sub> + τ<sub>m</sub>)²)</code></li><li style="margin-bottom:6px"><code>S<sub>e</sub> = k<sub>a</sub> k<sub>b</sub> k<sub>e</sub> · 0.5 S<sub>ut</sub></code> (0.5 S<sub>ut</sub> ≤ 700 MPa)</li><li style="margin-bottom:6px"><code>k<sub>a</sub> = a S<sub>ut</sub><sup>b</sup></code>: ground 1.58/−0.085, machined 4.51/−0.265, hot-rolled 57.7/−0.718, forged 272/−0.995</li><li style="margin-bottom:6px"><code>k<sub>b</sub> = 1.24 D<sup>−0.107</sup></code> (D ≤ 51 mm), <code>1.51 D<sup>−0.157</sup></code> (51–254 mm)</li><li style="margin-bottom:6px">K<sub>t</sub> / K<sub>ts</sub>: sharp shoulder 2.7/2.2, well-rounded shoulder 1.7/1.5, end-mill keyseat 2.14/3.0, sled-runner keyseat 1.7/1.5, retaining-ring groove 5.0/3.0</li></ol></div><div class="tk-sub">Stiffness and speed</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>E I y″ = −M</code> (solved by the FE model with the real I(x))</li><li style="margin-bottom:6px">Bearing slope ≤ allowed misalignment of the bearing type</li><li style="margin-bottom:6px"><code>θ = ∫ T / (G J) dx</code> over the torque-carrying length</li><li style="margin-bottom:6px"><code>n<sub>c</sub> = (30/π) √( g Σ m y / Σ m y² )</code> (Rayleigh, gravity deflection)</li><li style="margin-bottom:6px">Guideline: deflection ≤ span/2000, ≤ 0.13 mm at gears; running speed < 0.7 n<sub>c</sub></li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">Allowed bearing misalignment: deep groove ball 6′ (0.0017 rad), self-aligning ball 2° (0.035), spherical roller 1.5° (0.026), cylindrical roller 3′ (0.0009), taper roller 3′ (0.0009), Y-bearing unit 6′, plain bush 0.0005 rad. K<sub>f</sub> is taken equal to K<sub>t</sub> (notch sensitivity q = 1), which is conservative. Each axial force (+ = towards the right end) is carried from its load point to the nearest support set to take thrust in that direction (both, → or ←). References: Shigley’s Mechanical Engineering Design ch. 6–7 (Table 7-1 first-iteration K<sub>t</sub>), ASME code for transmission shafting, Bhandari “Design of Machine Elements”, SKF catalogue.</div></div></div></div>
+</div>
 
-        const firebaseConfig = {
-        apiKey: "AIzaSyAnM5WNhE7bZ0pX8eLnLYeR1XM2G6oPAdU",
-        authDomain: "personal-workspace-d39d0.firebaseapp.com",
-        projectId: "personal-workspace-d39d0",
-        appId: "1:452604878835:web:58eca163a927aa6d16fc86"
-        };
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyAnM5WNhE7bZ0pX8eLnLYeR1XM2G6oPAdU",
+    authDomain: "personal-workspace-d39d0.firebaseapp.com",
+    projectId: "personal-workspace-d39d0",
+    appId: "1:452604878835:web:58eca163a927aa6d16fc86"
+  };
+  const auth = getAuth(initializeApp(firebaseConfig));
+  onAuthStateChanged(auth, (user) => {
+    if (!user) window.location.href = "../login.html";
+  });
+</script>
+<script src="../tool-kit.js"></script>
+<script>
+// ---- beam FE solver (Euler–Bernoulli), one plane. v positive DOWN, rotation/moment positive CLOCKWISE ----
+function feSolve(m){
+  // m: {L, EI:x=>N·mm², sup:[{t,x,k}], P:[{x,F}], C:[{x,C}], w:x=>N/mm, bp:[x...]}
+  const L=m.L, hmax=L/300;
+  const nT=m.sup.filter(s=>s.t!=='guided').length, nR=m.sup.filter(s=>s.t==='fixed'||s.t==='guided').length;
+  if(!(nT>=2||(nT>=1&&nR>=1)))return {ok:false};
+  let bp=[0,L].concat(m.bp||[],m.sup.map(s=>s.x),m.P.map(p=>p.x),m.C.map(c=>c.x)).filter(x=>isFinite(x)&&x>=0&&x<=L).sort((a,b)=>a-b);
+  const X=[];bp.forEach(x=>{if(!X.length||x-X[X.length-1]>1e-6){if(X.length){const a=X[X.length-1],n=Math.ceil((x-a)/hmax);for(let i=1;i<n;i++)X.push(a+(x-a)*i/n);}X.push(x);}});
+  const N=X.length, D=2*N, B=3; // half bandwidth
+  const K=Array.from({length:D},()=>new Float64Array(2*B+1)), F=new Float64Array(D);
+  const add=(i,j,v)=>{K[i][j-i+B]+=v;};
+  const we=[]; // element uniform loads
+  for(let e=0;e<N-1;e++){const h=X[e+1]-X[e], xm=(X[e]+X[e+1])/2, EI=m.EI(xm), w=m.w?m.w(xm):0; we.push(w);
+    const k=EI/h**3, ke=[[12,6*h,-12,6*h],[6*h,4*h*h,-6*h,2*h*h],[-12,-6*h,12,-6*h],[6*h,2*h*h,-6*h,4*h*h]], idx=[2*e,2*e+1,2*e+2,2*e+3];
+    for(let a=0;a<4;a++)for(let b=0;b<4;b++)add(idx[a],idx[b],k*ke[a][b]);
+    const fe=[w*h/2,w*h*h/12,w*h/2,-w*h*h/12]; for(let a=0;a<4;a++)F[idx[a]]+=fe[a];}
+  const node=x=>{let best=0;for(let i=1;i<N;i++)if(Math.abs(X[i]-x)<Math.abs(X[best]-x))best=i;return best;};
+  m.P.forEach(p=>F[2*node(p.x)]+=p.F); m.C.forEach(c=>F[2*node(c.x)+1]+=c.C);
+  let dmax=0;for(let i=0;i<D;i++)dmax=Math.max(dmax,Math.abs(K[i][B]));
+  const pen=dmax*1e8, cons=[];
+  m.sup.forEach((s,si)=>{const n=node(s.x);
+    if(s.t==='spring'){add(2*n,2*n,s.k);cons.push({si,dof:2*n,k:s.k});}
+    else{ if(s.t!=='guided'){add(2*n,2*n,pen);cons.push({si,dof:2*n,k:pen});}
+          if(s.t==='fixed'||s.t==='guided'){add(2*n+1,2*n+1,pen);cons.push({si,dof:2*n+1,k:pen});}}});
+  // banded Gaussian elimination
+  const A=K.map(r=>Float64Array.from(r)), b=Float64Array.from(F); let ok=true;
+  for(let i=0;i<D;i++){const piv=A[i][B]; if(!(Math.abs(piv)>dmax*1e-10)){ok=false;break;}
+    for(let r=i+1;r<=Math.min(D-1,i+B);r++){const f=A[r][i-r+B]/piv; if(!f)continue;
+      for(let c=i;c<=Math.min(D-1,i+B);c++)A[r][c-r+B]-=f*A[i][c-i+B]; b[r]-=f*b[i];}}
+  if(!ok)return {ok:false};
+  const u=new Float64Array(D);
+  for(let i=D-1;i>=0;i--){let s=b[i];for(let c=i+1;c<=Math.min(D-1,i+B);c++)s-=A[i][c-i+B]*u[c];u[i]=s/A[i][B];}
+  // check the solution isn't a near-mechanism (huge displacement)
+  const v=[],th=[];for(let i=0;i<N;i++){v.push(u[2*i]);th.push(u[2*i+1]);}
+  const R=m.sup.map(()=>({F:0,M:0}));
+  cons.forEach(c=>{const r=-c.k*u[c.dof]; if(c.dof%2===0)R[c.si].F+=r; else R[c.si].M+=r;});
+  // statics walk for V, M (sagging +). S = sum of downward forces to the left
+  const Pn=new Float64Array(N),Cn=new Float64Array(N);
+  m.P.forEach(p=>Pn[node(p.x)]+=p.F); m.C.forEach(c=>Cn[node(c.x)]+=c.C);
+  m.sup.forEach((s,i)=>{const n=node(s.x);Pn[n]+=R[i].F;Cn[n]+=R[i].M;});
+  const xs=[],Vs=[],Ms=[]; let S=0,M=0;
+  for(let i=0;i<N;i++){ xs.push(X[i]);Vs.push(-S);Ms.push(M); S+=Pn[i]; M+=Cn[i]; xs.push(X[i]);Vs.push(-S);Ms.push(M);
+    if(i<N-1){const h=X[i+1]-X[i],w=we[i]; M=M-S*h-w*h*h/2; S+=w*h;}}
+  return {ok:true,X,v,th,R,xs,Vs,Ms,node};
+}
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
 
-        onAuthStateChanged(auth, (user) => {
-        if (!user) {
-            window.location.href = "../login.html"; // Redirect if not logged in
-        }
-        });
-    </script>
-    <script src="ShaftDesign.js"></script>
+// ================= UI =================
+const MATS={mild:{Sy:250,Su:410,E:205000,G:79300,rho:7850},en8:{Sy:280,Su:550,E:205000,G:79300,rho:7850},en19:{Sy:650,Su:850,E:205000,G:79300,rho:7850},en24:{Sy:680,Su:850,E:205000,G:79300,rho:7850},ss304:{Sy:205,Su:515,E:193000,G:77000,rho:8000},ss410:{Sy:550,Su:760,E:200000,G:77000,rho:7750}};
+const BR={dgbb:{n:'Deep groove ball',mis:0.0017,ax:1},sabb:{n:'Self-aligning ball',mis:0.035,ax:1},srb:{n:'Spherical roller',mis:0.026,ax:1},crb:{n:'Cylindrical roller',mis:0.0009,ax:0},trb:{n:'Taper roller',mis:0.0009,ax:1},ucp:{n:'Y-bearing unit',mis:0.0017,ax:1},plain:{n:'Plain bush',mis:0.0005,ax:0}};
+const STD=[10,12,15,17,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,110,120,130,140,150,160,170,180,190,200,220,240,260,280,300];
+const SNAME={bearing:'Bearing',pin:'Simple support',fixed:'Fixed (cantilever)',spring:'Spring support',guided:'Sliding clamp'};
+const TNAME={point:'Point force',moment:'Moment',udl:'UDL',linear:'Varying load',pressure:'Pressure load',pulley:'Pulley / sprocket',gear:'Gear',mass:'Mass',unbal:'Unbalance',axial:'Axial force'};
+const FIELDS={point:[['F','F (N)',''],['x','x (mm)',''],['th','θ (°, blank 0)','']],moment:[['C','C (N·m)',''],['x','x (mm)',''],['th','plane θ (°, blank 0)','']],
+ udl:[['w','w (N/mm)',''],['a','from (mm)',''],['b','to (mm)',''],['th','θ (°, blank 0)','']],linear:[['w1','w₁ (N/mm)',''],['w2','w₂ (N/mm)',''],['a','from (mm)',''],['b','to (mm)',''],['th','θ (°, blank 0)','']],
+ pressure:[['p','p (bar)',''],['bw','width b (mm)',''],['a','from (mm)',''],['b','to (mm)',''],['th','θ (°)','']],pulley:[['D','D<sub>p</sub> (mm)',''],['k','k',''],['x','x (mm)',''],['th','θ (°, blank 0)','']],
+ gear:[['D','D<sub>p</sub> (mm)',''],['beta','helix β (°, blank 0)',''],['x','x (mm)',''],['th','θ (°, blank 0)','']],mass:[['m','m (kg)',''],['x','x (mm)','']],
+ unbal:[['m','m (kg)',''],['e','e (mm)',''],['x','x (mm)',''],['th','worst θ (°, blank 0)','']],axial:[['Fa','F<sub>a</sub> (N, + = →)',''],['x','x (mm)','']]};
+const SFIELDS={bearing:[['x','x (mm)','']],pin:[['x','x (mm)','']],fixed:[['x','x (mm)','']],spring:[['x','x (mm)',''],['k','k (N/mm)','']],guided:[['x','x (mm)','']]};
+let LOADS=[];
+let SUPS=[];
+let SEGS=[];
+let MODE='design';
+const inp=(tbl,i,k,v)=>`<input type="number" step="any" data-tbl="${tbl}" data-i="${i}" data-f="${k}" value="${v===''||v==null||Number.isNaN(v)?'':v}">`;
+function mkL(t){const o={t};FIELDS[t].forEach(([k])=>o[k]='');return o;}
+function mkS(t){const L=TK.v('L');const o={t,x:'',loc:''};if(t==='bearing')o.bt='dgbb';if(t==='spring')o.k='';if(!SUPS.some(s=>s.loc))o.loc='both';return o;}
+function renderLoads(){document.getElementById('ldTable').innerHTML='<table class="sd">'+LOADS.map((l,i)=>`<tr><td style="width:140px"><select data-tbl="L" data-i="${i}" data-f="t">${Object.keys(TNAME).map(k=>`<option value="${k}"${k===l.t?' selected':''}>${TNAME[k]}</option>`).join('')}</select></td><td>`+
+  FIELDS[l.t].map(([k,lab])=>`<span class="lb">${lab}</span>${inp('L',i,k,l[k])} `).join('')+`</td><td style="width:24px"><button class="del" data-del="L${i}" title="Remove">✕</button></td></tr>`).join('')+'</table>'+(LOADS.length?'':'<div class="tk-note">No loads yet.</div>');}
+function renderSups(){document.getElementById('spTable').innerHTML='<table class="sd"><tr><th>Type</th><th>Details</th><th title="Which supports take axial thrust, and in which direction (→ = towards the right end)">Axial thrust</th><th></th></tr>'+SUPS.map((s,i)=>`<tr><td style="width:150px"><select data-tbl="S" data-i="${i}" data-f="t">${Object.keys(SNAME).map(k=>`<option value="${k}"${k===s.t?' selected':''}>${SNAME[k]}</option>`).join('')}</select></td><td>`+
+  SFIELDS[s.t].map(([k,lab])=>`<span class="lb">${lab}</span>${inp('S',i,k,s[k])} `).join('')+(s.t==='bearing'?`<select data-tbl="S" data-i="${i}" data-f="bt">${Object.keys(BR).map(k=>`<option value="${k}"${k===s.bt?' selected':''}>${BR[k].n}</option>`).join('')}</select>`:'')+
+  `</td><td style="width:92px"><select data-tbl="S" data-i="${i}" data-f="loc">${[['','—'],['both','⇄ both'],['R','→ only'],['L','← only']].map(([v,l])=>`<option value="${v}"${(s.loc||'')===v?' selected':''}>${l}</option>`).join('')}</select></td><td style="width:24px"><button class="del" data-del="S${i}" title="Remove">✕</button></td></tr>`).join('')+'</table>'+(SUPS.length?'':'<div class="tk-note">No supports: add at least one.</div>');}
+function renderSegs(){document.getElementById('sgTable').innerHTML='<table class="sd"><tr><th>From (mm, blank = previous end)</th><th>To (mm)</th><th>OD (mm)</th><th>Bore (mm)</th><th>Keyseat</th><th></th></tr>'+SEGS.map((g,i)=>`<tr><td>${inp('G',i,'a',g.a)}</td><td>${inp('G',i,'b',g.b)}</td><td>${inp('G',i,'D',g.D)}</td><td>${inp('G',i,'di',g.di)}</td><td><select data-tbl="G" data-i="${i}" data-f="ks"><option value="none"${g.ks==='none'?' selected':''}>None</option><option value="endmill"${g.ks==='endmill'?' selected':''}>End-mill</option><option value="sled"${g.ks==='sled'?' selected':''}>Sled-runner</option></select></td><td><button class="del" data-del="G${i}" title="Remove">✕</button></td></tr>`).join('')+'</table>';}
+document.addEventListener('input',e=>{const d=e.target.dataset;if(!d||!d.tbl)return;const i=+d.i,arr=d.tbl==='L'?LOADS:d.tbl==='S'?SUPS:SEGS;
+  if(d.f==='t'){if(d.tbl==='L'){LOADS[i]=mkL(e.target.value);renderLoads();}else{const loc=SUPS[i].loc;SUPS[i]=mkS(e.target.value);SUPS[i].x=arr[i]?.x??SUPS[i].x;SUPS[i].loc=loc;renderSups();}}
+  else if(d.f==='bt'||d.f==='ks'||d.f==='loc')arr[i][d.f]=e.target.value; else arr[i][d.f]=e.target.value.trim()===''?'':parseFloat(e.target.value);
+  run();});
+document.addEventListener('click',e=>{const t=e.target;
+  if(t.dataset&&t.dataset.del!==undefined){const k=t.dataset.del[0],i=+t.dataset.del.slice(1);(k==='L'?LOADS:k==='S'?SUPS:SEGS).splice(i,1);renderLoads();renderSups();renderSegs();run();}
+  else if(t.classList.contains('ld-add')){LOADS.push(mkL(t.dataset.t));renderLoads();run();}
+  else if(t.classList.contains('sp-add')){SUPS.push(mkS(t.dataset.t));renderSups();run();}
+  else if(t.classList.contains('sg-add')){const last=SEGS[SEGS.length-1],L=TK.v('L');SEGS.push({a:'',b:'',D:'',di:'',ks:'none'});renderSegs();run();}
+  else if(t.closest&&t.closest('.tk-tabs[data-group=mode]')&&t.dataset.pane){MODE=t.dataset.pane==='check'?'check':'design';setTimeout(run,0);}});
+
+function ka(fin,Su){const t={ground:[1.58,-0.085],machined:[4.51,-0.265],hot:[57.7,-0.718],forged:[272,-0.995]}[fin];return t[0]*Su**t[1];}
+function kb(D){return D<=2.79?1:D<=51?1.24*D**-0.107:D<=254?1.51*D**-0.157:0.6;}
+let LAST=null,PLAY=false,PH=0,EMPTY=true;
+function model(dUni){ // build geometry + plane loads
+  const L=TK.v('L'),mat=MATS[TK.s('mat')],g=9.80665,c=Math.PI/180,n=TK.v('n'),T=9550*TK.v('P')/Math.max(n,1e-6)*1000;
+  const segs=MODE==='check'?SEGS.filter(s=>s.b>s.a).slice().sort((p,q)=>p.a-q.a):[{a:0,b:L,D:dUni,di:0,ks:'none'}];
+  const segAt=x=>segs.find(s=>x>=s.a-1e-9&&x<=s.b+1e-9)||segs.reduce((b,s)=>Math.min(Math.abs(x-s.a),Math.abs(x-s.b))<Math.min(Math.abs(x-b.a),Math.abs(x-b.b))?s:b,segs[0]);
+  const ODl=x=>segAt(x).D, IDl=x=>segAt(x).di||0;
+  const area=x=>Math.PI*(ODl(x)**2-IDl(x)**2)/4, Iof=x=>Math.PI*(ODl(x)**4-IDl(x)**4)/64;
+  const sw=TK.s('sw'), PV=[],PH=[],CV=[],CH=[],dV=[],dH=[],Pg=[],AX=[],bp=[];
+  let shaftMass=0,cg=0; segs.forEach(s=>{const A=Math.PI*(s.D**2-(s.di||0)**2)/4,m=mat.rho*A*(s.b-s.a)*1e-9;shaftMass+=m;cg+=m*(s.a+s.b)/2;}); cg/=shaftMass||1;
+  if(sw==='uniform'){dV.push({a:0,b:L,f:x=>mat.rho*g*area(x)*1e-9,grav:1});}
+  else if(sw==='lumped'){PV.push({x:cg,F:shaftMass*g});Pg.push({x:cg,m:shaftMass});bp.push(cg);}
+  else if(sw==='custom'){const a=TK.v('swa'),b=isNaN(TK.v('swb'))?L:TK.v('swb'),m=TK.v('swm');if(b>a){dV.push({a,b,f:()=>m*g/(b-a),grav:1});bp.push(a,b);}}
+  const w=(o)=>{const th=(o.th||0)*c;return [Math.cos(th),Math.sin(th)];};
+  LOADS.forEach(l=>{const [cs,sn]=w(l);
+    const pt=F=>{PV.push({x:l.x,F:F*cs});PH.push({x:l.x,F:F*sn});bp.push(l.x);};
+    if(l.t==='point')pt(l.F);
+    else if(l.t==='pulley'){l._F=l.k*2*T/l.D;pt(l._F);}
+    else if(l.t==='gear'){const b=(l.beta||0)*c,Ft=2*T/l.D,Fr=Ft*Math.tan(20*c)/Math.cos(b),Fa=Ft*Math.tan(b);l._F=Math.hypot(Ft,Fr);pt(l._F);if(Fa){AX.push({x:l.x,F:Fa});const C=Fa*l.D/2;CV.push({x:l.x,C:C*cs});CH.push({x:l.x,C:C*sn});}}
+    else if(l.t==='unbal'){const om=2*Math.PI*n/60;l._F=l.m*l.e/1000*om*om;pt(l._F);}
+    else if(l.t==='mass'){PV.push({x:l.x,F:l.m*g});PH.push({x:l.x,F:0});Pg.push({x:l.x,m:l.m});bp.push(l.x);}
+    else if(l.t==='moment'){CV.push({x:l.x,C:l.C*1000*cs});CH.push({x:l.x,C:l.C*1000*sn});bp.push(l.x);}
+    else if(l.t==='axial'){AX.push({x:l.x,F:l.Fa});bp.push(l.x);}
+    else if(l.b>l.a){let f; if(l.t==='udl')f=()=>l.w; else if(l.t==='linear')f=x=>l.w1+(l.w2-l.w1)*(x-l.a)/(l.b-l.a); else {l._w=0.1*l.p*l.bw;f=()=>l._w;}
+      dV.push({a:l.a,b:l.b,f:x=>f(x)*cs});dH.push({a:l.a,b:l.b,f:x=>f(x)*sn});bp.push(l.a,l.b);}});
+  const wsum=list=>x=>list.reduce((s,d)=>s+(x>=d.a&&x<=d.b?d.f(x):0),0);
+  const t1=Math.min(TK.v('tin'),TK.v('tout')),t2=Math.max(TK.v('tin'),TK.v('tout'));bp.push(t1,t2);segs.forEach(s=>bp.push(s.a,s.b));
+  const sup=SUPS.map(s=>({t:s.t==='bearing'?'pin':s.t,x:Math.min(Math.max(s.x,0),L),k:s.k}));
+  const EI=x=>mat.E*Iof(x);
+  const pad=(P,Q)=>P.concat(Q.map(q=>({x:q.x,F:0})));
+  const solV=feSolve({L,EI,sup,P:pad(PV,PH),C:CV.concat(CH.map(q=>({x:q.x,C:0}))),w:wsum(dV),bp});
+  const solH=feSolve({L,EI,sup,P:pad(PH,PV),C:CH.concat(CV.map(q=>({x:q.x,C:0}))),w:wsum(dH),bp});
+  // gravity (critical speed)
+  const gW=wsum(dV.filter(d=>d.grav)), solG=feSolve({L,EI,sup,P:Pg.map(p=>({x:p.x,F:p.m*g})),C:[],w:gW,bp});
+  let nc=NaN; if(solG.ok){let s1=0,s2=0;const X=solG.X;for(let i=0;i<X.length-1;i++){const h=X[i+1]-X[i],m=gW((X[i]+X[i+1])/2)*h/g,y=(solG.v[i]+solG.v[i+1])/2/1000;s1+=m*Math.abs(y);s2+=m*y*y;}
+    Pg.forEach(p=>{const y=solG.v[solG.node(p.x)]/1000;s1+=p.m*Math.abs(y);s2+=p.m*y*y;}); if(s2>0)nc=30/Math.PI*Math.sqrt(g*s1/s2);}
+  // each axial load goes to the nearest support set to take thrust in its direction
+  const AXA=AX.filter(a=>a.F).map(a=>{const dir=a.F>0?'R':'L';let si=-1,best=Infinity;SUPS.forEach((s,k)=>{if(s.loc==='both'||s.loc===dir){const d=Math.abs(s.x-a.x);if(d<best){best=d;si=k;}}});return {x:a.x,F:a.F,dir,si};});
+  const axialAt=SUPS.map((_,k)=>AXA.filter(a=>a.si===k).reduce((s,a)=>s+a.F,0));
+  const Fax=x=>AXA.reduce((s,a)=>s+(a.si>=0&&x>=Math.min(a.x,SUPS[a.si].x)&&x<=Math.max(a.x,SUPS[a.si].x)?Math.abs(a.F):0),0), FaTot=AXA.reduce((s,a)=>s+Math.abs(a.F),0);
+  const loc=null;
+  const Tx=x=>(x>=t1&&x<=t2)?T:0;
+  return {L,mat,T,n,t1,t2,segs,ODl,IDl,Iof,solV,solH,nc,Fax,FaTot,Tx,shaftMass,AXA,axialAt};
+}
+function supportOut(Mo){ // reactions + slopes
+  const {solV,solH}=Mo; return SUPS.map((s,i)=>{const RV=-solV.R[i].F,RH=-solH.R[i].F,MV=-solV.R[i].M,MH=-solH.R[i].M,k=solV.node(Math.min(Math.max(s.x,0),Mo.L));
+    return {s,RV,RH,R:Math.hypot(RV,RH),Mr:Math.hypot(MV,MH)/1000,slope:Math.hypot(solV.th[k],solH.th[k])};});
+}
+const z=(v,t)=>Math.abs(v)<t?0:v;
+function rxTable(id,rx,Fa,axialAt){document.getElementById(id).innerHTML='<table class="tk-table"><thead><tr><th>Support</th><th>x (mm)</th><th>Vertical (N)</th><th>Horizontal (N)</th><th>Radial (N)</th><th>Moment (N·m)</th><th>Axial (N)</th><th>Slope (mrad)</th></tr></thead><tbody>'+
+  rx.map((r,i)=>`<tr><td>${SNAME[r.s.t]}${r.s.t==='bearing'?' – '+BR[r.s.bt].n:''}</td><td>${TK.fmt(r.s.x,0)}</td><td>${TK.fmt(z(r.RV,0.5),0)}</td><td>${TK.fmt(z(r.RH,0.5),0)}</td><td><b>${TK.fmt(r.R,0)}</b></td><td>${r.s.t==='fixed'||r.s.t==='guided'?TK.fmt(r.Mr,1):'–'}</td><td>${axialAt&&axialAt[i]?TK.fmt(axialAt[i],0)+(axialAt[i]>0?' →':' ←'):'–'}</td><td>${r.s.t==='fixed'||r.s.t==='guided'?'0':TK.fmt(z(r.slope*1000,0.005),2)}</td></tr>`).join('')+'</tbody></table>';}
+function commonMsgs(Mo,rx,ymax,span){let m='';
+  rx.forEach((r,i)=>{if(r.s.t==='bearing'&&r.slope>BR[r.s.bt].mis)m+=TK.msg(`Slope at the ${BR[r.s.bt].n.toLowerCase()} bearing at x = ${r.s.x} is ${TK.fmt(r.slope*1000,2)} mrad; it tolerates about ${TK.fmt(BR[r.s.bt].mis*1000,1)} mrad.`,'e');});
+  Mo.AXA.filter(a=>a.si<0).forEach(a=>{m+=TK.msg(`The axial load at x = ${TK.fmt(a.x,0)} pushes ${a.dir==='R'?'→ (right)':'← (left)'} but no support is set to take thrust in that direction.`,'e');});
+  SUPS.forEach((s,k)=>{if(!Mo.axialAt[k])return;if(s.t==='bearing'&&!BR[s.bt].ax)m+=TK.msg(`The ${BR[s.bt].n.toLowerCase()} bearing at x = ${s.x} is set to take ${TK.fmt(Math.abs(Mo.axialAt[k]),0)} N axial, but this type cannot take axial load.`,'e');else if(s.t==='spring')m+=TK.msg(`The spring support at x = ${s.x} is set to take axial thrust; check it really can.`,'w');});
+  if(SUPS.filter(s=>s.loc==='both').length>1)m+=TK.msg('More than one support takes thrust both ways: the shaft is axially over-constrained and thermal growth will load those bearings. Usual practice is one locating bearing (both ways), or two bearings each taking one direction (cross-location).','w');
+  if(span>0&&ymax>span/2000)m+=TK.msg(`Max. deflection ${TK.fmt(ymax,2)} mm is above span/2000 = ${TK.fmt(span/2000,2)} mm (general guideline).`,'w');
+  if(isFinite(Mo.nc)&&Mo.n>0.7*Mo.nc)m+=TK.msg(`Running speed ${Mo.n} rpm is above 70 % of the first critical speed (${TK.fmt(Mo.nc,0)} rpm).`,'e');
+  const L=Mo.L; if(LOADS.some(l=>('x' in l&&(l.x<0||l.x>L))||('a' in l&&(l.a<0||l.b>L||l.b<=l.a))))m+=TK.msg('Some loads are outside the shaft or have "to" ≤ "from".','w');
+  if(SUPS.some(s=>s.x<0||s.x>L))m+=TK.msg('A support is outside the shaft length.','w');
+  return m;}
+function spanOf(){const xs=SUPS.filter(s=>s.t!=='guided').map(s=>s.x);return xs.length>1?Math.max(...xs)-Math.min(...xs):(SUPS.length?TK.v('L'):0);}
+function unstable(ids){ids.forEach(id=>TK.set(id,''));const m=TK.msg(SUPS.length?'The supports do not hold the shaft: it can still move or rotate as a rigid body. Use at least two supports, or one fixed support (cantilever), or a support plus a sliding clamp.':'Add at least one support.','e');return m;}
+function twistDeg(Mo,d){const X=Mo.solV.X;let th=0;for(let i=0;i<X.length-1;i++){const xm=(X[i]+X[i+1])/2,D=d||Mo.ODl(xm),di=d?0:Mo.IDl(xm),J=Math.PI*(D**4-di**4)/32;th+=Mo.Tx(xm)*(X[i+1]-X[i])/(Mo.mat.G*J);}return th*180/Math.PI;}
+
+const OPTF={th:1,beta:1,w1:1,di:1}, blank=v=>v===''||v==null||Number.isNaN(v);
+function missingList(){const m=[],L=TK.v('L');if(!(L>0))m.push('shaft length');
+  if(TK.s('sw')==='custom'&&isNaN(TK.v('swm')))m.push('custom self-weight mass');
+  if(TK.v('P')>0){if(!(TK.v('n')>0))m.push('speed');if(isNaN(TK.v('tin'))||isNaN(TK.v('tout')))m.push('torque in / out positions');}
+  if(!SUPS.length)m.push('at least one support');
+  SUPS.forEach((s,i)=>SFIELDS[s.t].forEach(([k,lab])=>{if(blank(s[k]))m.push(`support ${i+1} ${lab.replace(/ \(.*$/,'')}`);}));
+  LOADS.forEach((l,i)=>FIELDS[l.t].forEach(([k,lab])=>{if(!OPTF[k]&&blank(l[k]))m.push(`load ${i+1} (${TNAME[l.t]}) ${lab.replace(/<[^>]+>/g,'').replace(/ \(.*$/,'')}`);}));
+  if(MODE==='check'){if(!SEGS.length)m.push('shaft segments');SEGS.forEach((g,i)=>['b','D'].forEach(k=>{if(blank(g[k]))m.push(`segment ${i+1} ${{a:'from',b:'to',D:'OD'}[k]}`);}));}
+  return m;}
+function clean(){SEGS.forEach((g,i)=>{if(blank(g.a))g.a=i?(+SEGS[i-1].b||0):0;});LOADS.forEach(l=>FIELDS[l.t].forEach(([k])=>{if(OPTF[k]&&blank(l[k]))l[k]=0;}));}
+function run(){const m=missingList();
+  document.querySelectorAll('[data-tbl]').forEach(el=>{if(el.tagName==='INPUT'){const d=el.dataset;el.classList.toggle('tk-miss',el.value.trim()===''&&!OPTF[d.f]&&!(d.tbl==='G'&&(MODE!=='check'||d.f==='a')));}});
+  if(m.length){const h=TK.msg('Fill in to see results: '+m.slice(0,8).join(', ')+(m.length>8?` and ${m.length-8} more`:'')+'.','w');
+    ['kpis','rxD','ckK','ckT','rxC','chD','chM','chV','chY','ckF','ckMT','ckS','ckY'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='';});
+    TK.set('msgs',h);TK.set('ckM',h);LAST=null;EMPTY=true;draw();return;}
+  EMPTY=false;const sv=LOADS.map(l=>Object.assign({},l)),sg=SEGS.map(g=>g.a);clean();try{if(MODE==='check')runCheck(); else runDesign();}finally{LOADS.forEach((l,i)=>Object.assign(l,sv[i]));SEGS.forEach((g,i)=>g.a=sg[i]);}}
+function runDesign(){
+  const [Kb,Kt]=TK.s('shock').split('|').map(Number),key=TK.s('key')==='1',dch=TK.v('dch'),L=TK.v('L'),mat=MATS[TK.s('mat')];
+  const tauA=Math.min(0.3*mat.Sy,0.18*mat.Su)*(key?0.75:1);
+  let d=dch>0?dch:40,Mo,dreq,dmax,xcrit,MR;
+  for(let it=0;it<8;it++){Mo=model(d);if(!Mo.solV.ok){TK.set('msgs',unstable(['kpis','rxD']));LAST=null;draw();return;}
+    const {solV,solH}=Mo; MR=solV.Ms.map((m,i)=>Math.hypot(m,solH.Ms[i]));
+    dreq=solV.xs.map((x,i)=>Math.cbrt(16/(Math.PI*tauA)*Math.hypot(Kb*MR[i],Kt*Mo.Tx(x))));dmax=Math.max(...dreq);xcrit=solV.xs[dreq.indexOf(dmax)];
+    if(dch>0)break; const nd=Math.max(dmax,1); if(Math.abs(nd-d)<0.05)break; d=nd;}
+  const Lt=Mo.t2-Mo.t1,c=Math.PI/180,thAll=TK.v('twl')*c*Lt/1000,dTw=Lt>0&&Mo.T>0?Math.pow(32*Mo.T*Lt/(Math.PI*mat.G*thAll),0.25):0;
+  const dRec=STD.find(s=>s>=Math.max(dmax,dTw))||Math.ceil(Math.max(dmax,dTw)); d=dch>0?dch:dRec;
+  Mo=model(d); const {solV,solH}=Mo; MR=solV.Ms.map((m,i)=>Math.hypot(m,solH.Ms[i]));
+  const yR=solV.v.map((v,i)=>Math.hypot(v,solH.v[i])),ymax=Math.max(...yR),xy=solV.X[yR.indexOf(ymax)];
+  let worst=0;solV.xs.forEach((x,i)=>{const sb=32*Kb*MR[i]/(Math.PI*d**3),tau=16*Kt*Mo.Tx(x)/(Math.PI*d**3),sa=4*Mo.Fax(x)/(Math.PI*d*d),vm=Math.hypot(sb+sa,Math.sqrt(3)*tau);if(vm>worst)worst=vm;});
+  const FoS=mat.Sy/worst,rx=supportOut(Mo),tw=twistDeg(Mo,d),span=spanOf();
+  const bad=rx.some(r=>r.s.t==='bearing'&&r.slope>BR[r.s.bt].mis);
+  TK.set('kpis',TK.kpi('Torque',TK.fmt(Mo.T/1000,1),'N·m')+TK.kpi('Required Ø (strength)',TK.fmt(dmax,1),'mm')+TK.kpi('Required Ø (twist '+TK.fmt(TK.v('twl'),2)+'°/m)',TK.fmt(dTw,1),'mm')+
+    TK.kpi(dch>0?'Chosen Ø':'Recommended standard Ø',TK.fmt(d,0),'mm',dch>0&&dch<Math.max(dmax,dTw)?'bad':'ok')+TK.kpi('Critical section at x',TK.fmt(xcrit,0),'mm')+TK.kpi('Max. resultant moment',TK.fmt(Math.max(...MR)/1000,1),'N·m')+
+    TK.kpi('Von Mises (with Kb, Kt) / FoS yield',TK.fmt(worst,1)+' MPa · '+TK.fmt(FoS,2),'',FoS<1.5?'bad':'ok')+TK.kpi('Max. deflection (x = '+TK.fmt(xy,0)+')',TK.fmt(ymax,3),'mm',span&&ymax>span/2000?'bad':'ok')+
+    TK.kpi('Max. bearing slope',rx.filter(r=>r.s.t==='bearing').length?TK.fmt(Math.max(...rx.filter(r=>r.s.t==='bearing').map(r=>r.slope))*1000,2):'–','mrad',bad?'bad':'ok')+TK.kpi('Angle of twist',TK.fmt(tw,3),'°')+
+    TK.kpi('First critical speed',isFinite(Mo.nc)?TK.fmt(Mo.nc,0):'–','rpm',isFinite(Mo.nc)&&Mo.n>0.7*Mo.nc?'bad':'ok')+TK.kpi('Shaft mass',TK.fmt(Mo.shaftMass,1),'kg'));
+  let m='';if(dch>0&&dch<dmax)m+=TK.msg(`Chosen Ø ${dch} mm is below the strength requirement of ${TK.fmt(dmax,1)} mm.`,'e');if(dch>0&&dch<dTw)m+=TK.msg(`Chosen Ø ${dch} mm twists more than ${TK.v('twl')}°/m (needs ${TK.fmt(dTw,1)} mm).`,'w');
+  m+=commonMsgs(Mo,rx,ymax,span); if(!m)m=TK.msg('Shaft passes strength, stiffness, bearing slope and critical speed checks.','s');
+  m+=TK.msg('Next: enter the stepped shaft in the <b>Safety factor check</b> tab to get fatigue and yield safety factors at shoulders, keyseats and grooves.','i');
+  TK.set('msgs',m); rxTable('rxD',rx,Mo.FaTot,Mo.axialAt);
+  const sv=SUPS.map((s,i)=>({x:s.x,label:String.fromCharCode(65+i),color:'#2e8b57'})), xs=solV.xs;
+  TK.chart('chV',[{pts:xs.map((x,i)=>[x,solV.Vs[i]]),color:'#2c6fbb',label:'Vertical'},{pts:xs.map((x,i)=>[x,solH.Vs[i]]),color:'#e67e22',label:'Horizontal'}],{xlab:'x (mm)',ylab:'V (N)',vlines:sv});
+  TK.chart('chM',[{pts:xs.map((x,i)=>[x,solV.Ms[i]/1000]),color:'#2c6fbb',label:'Vertical'},{pts:xs.map((x,i)=>[x,solH.Ms[i]/1000]),color:'#e67e22',label:'Horizontal'},{pts:xs.map((x,i)=>[x,MR[i]/1000]),color:'#c0392b',label:'Resultant'}],{xlab:'x (mm)',ylab:'M (N·m)',vlines:sv});
+  TK.chart('chD',[{pts:xs.map((x,i)=>[x,dreq[i]]),color:'#2c6fbb',label:'Required Ø (strength)'}],{xlab:'x (mm)',ylab:'Ø (mm)',ymin:0,hlines:[{y:d,label:(dch>0?'chosen ':'recommended ')+d+' mm',color:'#2e8b57'}],vlines:sv,marks:[{x:xcrit,y:dmax,label:TK.fmt(dmax,1)+' mm'}]});
+  TK.chart('chY',[{pts:solV.X.map((x,i)=>[x,solV.v[i]]),color:'#2c6fbb',label:'Vertical'},{pts:solV.X.map((x,i)=>[x,solH.v[i]]),color:'#e67e22',label:'Horizontal'},{pts:solV.X.map((x,i)=>[x,yR[i]]),color:'#c0392b',label:'Resultant',dash:'5 4'}],{xlab:'x (mm)',ylab:'y (mm, + = down)',vlines:sv});
+  LAST={Mo,ymax,rx,dlab:'Ø '+d+' mm'}; draw();
+}
+function runCheck(){
+  const L=TK.v('L'),mat=MATS[TK.s('mat')],SF=TK.v('sf')||1,fl=TK.v('tfl')/100,tgt=TK.v('tgt');
+  if(!SEGS.length){TK.set('ckM',TK.msg('Add shaft segments.','e'));return;}
+  const Mo=model(0); if(!Mo.solV.ok){TK.set('ckM',unstable(['ckK','ckT','rxC']));LAST=null;draw();return;}
+  const {solV,solH}=Mo,xs=solV.xs, MR=solV.Ms.map((m,i)=>Math.hypot(m,solH.Ms[i]));
+  const Su=mat.Su,Sep=Su<=1400?0.5*Su:700,kA=ka(TK.s('fin'),Su),kE=+TK.s('rel');
+  const fil=TK.s('fil')==='sharp'?[2.7,2.2]:[1.7,1.5], KS={endmill:[2.14,3.0],sled:[1.7,1.5]};
+  const grooves=(document.getElementById('grv').value||'').split(/[,; ]+/).map(Number).filter(v=>isFinite(v)&&v>0);
+  const segs=Mo.segs, eps=1e-6;
+  const rows=xs.map((x,i)=>{const sl=segs.filter(s=>x>=s.a-eps&&x<=s.b+eps); const s0=sl.length?sl.reduce((p,q)=>q.D<p.D?q:p):segs[0];
+    const D=s0.D,di=s0.di||0; let Kt=1,Kts=1,feat=[];
+    if(sl.length>1&&Math.abs(sl[0].D-sl[sl.length-1].D)>eps){Kt=Math.max(Kt,fil[0]);Kts=Math.max(Kts,fil[1]);feat.push('shoulder');}
+    sl.forEach(s=>{if(KS[s.ks]){Kt=Math.max(Kt,KS[s.ks][0]);Kts=Math.max(Kts,KS[s.ks][1]);if(!feat.includes('keyseat'))feat.push('keyseat');}});
+    if(grooves.some(g=>Math.abs(g-x)<=1)){Kt=Math.max(Kt,5);Kts=Math.max(Kts,3);feat.push('ring groove');}
+    const Z=Math.PI*(D**4-di**4)/(32*D),Zp=2*Z,A=Math.PI*(D*D-di*di)/4,Ma=MR[i]*SF,Tm=Mo.Tx(x)*SF,Ta=Tm*fl,Fa=Mo.Fax(x)*SF;
+    const sa=Kt*Ma/Z,sm=Kt*Fa/A,ta=Kts*Ta/Zp,tm=Kts*Tm/Zp,Se=kA*kb(D)*kE*Sep;
+    const sap=Math.hypot(sa,Math.sqrt(3)*ta),smp=Math.hypot(sm,Math.sqrt(3)*tm),nf=(sap||smp)?1/(sap/Se+smp/Su):Infinity,ny=mat.Sy/Math.hypot(sa+sm,Math.sqrt(3)*(ta+tm));
+    return {x,D,di,feat:feat.join(', ')||'plain',Kt,Kts,M:Ma/1000,T:Tm/1000,sa,tm,Se,nf,ny};});
+  const fin=rows.filter(r=>isFinite(r.nf)), mnf=fin.length?fin.reduce((p,q)=>q.nf<p.nf?q:p):null, fy=rows.filter(r=>isFinite(r.ny)), mny=fy.length?fy.reduce((p,q)=>q.ny<p.ny?q:p):null;
+  const yR=solV.v.map((v,i)=>Math.hypot(v,solH.v[i])),ymax=Math.max(...yR),xy=solV.X[yR.indexOf(ymax)],rx=supportOut(Mo),tw=twistDeg(Mo,0),span=spanOf();
+  const bs=rx.filter(r=>r.s.t==='bearing'),bad=bs.some(r=>r.slope>BR[r.s.bt].mis), nmin=Math.min(mnf?mnf.nf:Infinity,mny?mny.ny:Infinity);
+  TK.set('ckK',TK.kpi('Minimum safety factor',isFinite(nmin)?TK.fmt(nmin,2):'–','',nmin<tgt?'bad':'ok')+
+    TK.kpi('Fatigue n<sub>f</sub> (DE-Goodman)',mnf?TK.fmt(mnf.nf,2):'–',mnf?'at x = '+TK.fmt(mnf.x,0)+' ('+mnf.feat+')':'',mnf&&mnf.nf<tgt?'bad':'ok')+
+    TK.kpi('Yield n<sub>y</sub>',mny?TK.fmt(mny.ny,2):'–',mny?'at x = '+TK.fmt(mny.x,0):'',mny&&mny.ny<tgt?'bad':'ok')+TK.kpi('Torque (× service factor)',TK.fmt(Mo.T*SF/1000,1),'N·m')+
+    TK.kpi('Endurance S<sub>e</sub> at that section',mnf?TK.fmt(mnf.Se,0):'–','MPa')+TK.kpi('Max. deflection (x = '+TK.fmt(xy,0)+')',TK.fmt(ymax,3),'mm',span&&ymax>span/2000?'bad':'ok')+
+    TK.kpi('Max. bearing slope',bs.length?TK.fmt(Math.max(...bs.map(r=>r.slope))*1000,2):'–','mrad',bad?'bad':'ok')+TK.kpi('Angle of twist',TK.fmt(tw,3),'°')+
+    TK.kpi('First critical speed',isFinite(Mo.nc)?TK.fmt(Mo.nc,0):'–','rpm',isFinite(Mo.nc)&&Mo.n>0.7*Mo.nc?'bad':'ok')+TK.kpi('Shaft mass',TK.fmt(Mo.shaftMass,1),'kg'));
+  let m=''; if(nmin<1)m+=TK.msg(`Safety factor below 1: the shaft is expected to fail at x = ${TK.fmt((mnf&&mnf.nf<=(mny?mny.ny:1e9)?mnf:mny).x,0)} mm.`,'e'); else if(nmin<tgt)m+=TK.msg(`Minimum safety factor ${TK.fmt(nmin,2)} is below the target ${tgt}.`,'w');
+  // geometry checks
+  const sg=SEGS.slice().sort((p,q)=>p.a-q.a); if(sg.length&&(sg[0].a>0.5||Math.abs(sg[sg.length-1].b-L)>0.5))m+=TK.msg(`Segments cover ${sg[0].a}–${sg[sg.length-1].b} mm but the shaft length is ${L} mm.`,'w');
+  for(let i=1;i<sg.length;i++)if(Math.abs(sg[i].a-sg[i-1].b)>0.5){m+=TK.msg(`Gap or overlap between segments at ${sg[i-1].b} / ${sg[i].a} mm.`,'w');break;}
+  if(SEGS.some(s=>(s.di||0)>=s.D))m+=TK.msg('A bore is equal to or larger than its outside diameter.','e');
+  m+=commonMsgs(Mo,rx,ymax,span); if(!m)m=TK.msg(`All sections meet the target safety factor of ${tgt}; stiffness, bearing slope and critical speed are OK.`,'s');
+  m+=TK.msg('K<sub>f</sub> = K<sub>t</sub> (no notch-sensitivity credit) and the rotating bending moment is fully reversed; this is conservative. Torque is steady unless you enter a fluctuation.','i');
+  TK.set('ckM',m);
+  // critical sections table: local minima of nf + feature points
+  const cand=[];let run0=null;rows.forEach(r=>{if(!isFinite(r.nf))return;const key=r.feat+'|'+r.D;if(!run0||run0.key!==key){if(run0)cand.push(run0.best);run0={key,best:r};}else if(r.nf<run0.best.nf)run0.best=r;});if(run0)cand.push(run0.best);
+  const seen={},top=cand.sort((p,q)=>p.nf-q.nf).filter(r=>{const k=Math.round(r.x);if(seen[k])return false;seen[k]=1;return true;}).slice(0,8);
+  document.getElementById('ckT').innerHTML='<div class="tk-sub">Critical sections</div><table class="tk-table"><thead><tr><th>x (mm)</th><th>Ø (mm)</th><th>Feature</th><th>K<sub>t</sub> / K<sub>ts</sub></th><th>M (N·m)</th><th>T (N·m)</th><th>σ<sub>a</sub> (MPa)</th><th>τ<sub>m</sub> (MPa)</th><th>n<sub>f</sub></th><th>n<sub>y</sub></th></tr></thead><tbody>'+
+    top.map(r=>`<tr><td>${TK.fmt(r.x,0)}</td><td>${TK.fmt(r.D,0)}${r.di?' / '+r.di:''}</td><td>${r.feat}</td><td>${r.Kt} / ${r.Kts}</td><td>${TK.fmt(r.M,1)}</td><td>${TK.fmt(r.T,1)}</td><td>${TK.fmt(r.sa,1)}</td><td>${TK.fmt(r.tm,1)}</td><td style="color:${r.nf<tgt?'#c0392b':'#2e7d32'};font-weight:700">${TK.fmt(r.nf,2)}</td><td>${TK.fmt(r.ny,2)}</td></tr>`).join('')+'</tbody></table>';
+  rxTable('rxC',rx,Mo.FaTot,Mo.axialAt);
+  const sv=SUPS.map((s,i)=>({x:s.x,label:String.fromCharCode(65+i),color:'#2e8b57'})),cap=v=>Math.min(v,10);
+  TK.chart('ckF',[{pts:rows.map(r=>[r.x,cap(r.nf)]),color:'#2c6fbb',label:'Fatigue n_f'},{pts:rows.map(r=>[r.x,cap(r.ny)]),color:'#8e44ad',label:'Yield n_y',dash:'5 4'}],{xlab:'x (mm)',ylab:'Safety factor (capped at 10)',ymin:0,ymax:10.5,hlines:[{y:tgt,label:'target '+tgt,color:'#c0392b'}],vlines:sv,marks:mnf?[{x:mnf.x,y:cap(mnf.nf),label:TK.fmt(mnf.nf,2)}]:[]});
+  TK.chart('ckMT',[{pts:xs.map((x,i)=>[x,MR[i]*SF/1000]),color:'#c0392b',label:'Resultant M'},{pts:xs.map(x=>[x,Mo.Tx(x)*SF/1000]),color:'#8e44ad',label:'Torque T',dash:'5 4'}],{xlab:'x (mm)',ylab:'N·m',vlines:sv});
+  TK.chart('ckY',[{pts:solV.X.map((x,i)=>[x,solV.v[i]]),color:'#2c6fbb',label:'Vertical'},{pts:solV.X.map((x,i)=>[x,solH.v[i]]),color:'#e67e22',label:'Horizontal'},{pts:solV.X.map((x,i)=>[x,yR[i]]),color:'#c0392b',label:'Resultant',dash:'5 4'}],{xlab:'x (mm)',ylab:'y (mm, + = down)',vlines:sv});
+  TK.chart('ckS',[{pts:rows.map(r=>[r.x,r.sa]),color:'#2c6fbb',label:'σa bending (with Kt)'},{pts:rows.map(r=>[r.x,r.tm]),color:'#8e44ad',label:'τm torsion (with Kts)'}],{xlab:'x (mm)',ylab:'MPa',ymin:0,vlines:sv});
+  LAST={Mo,ymax,rx,dlab:'stepped shaft'}; draw();
+}
+// ---------- drawing ----------
+const SW=900,SHh=320,X0=50,X1=850,YC=150;
+function draw(){
+  const el=document.getElementById('sdSvg'); const L=TK.v('L'); const X=x=>X0+(x/L)*(X1-X0), sc=(X1-X0)/L;
+  if(!LAST){el.innerHTML=`<svg viewBox="0 0 ${SW} ${SHh}"><rect x="${X0}" y="${YC-12}" width="${X1-X0}" height="24" fill="#eee" stroke="#bbb" stroke-dasharray="6 4"/><text x="${SW/2}" y="${YC+50}" text-anchor="middle" font-size="14" fill="${EMPTY?'#888':'#c0392b'}">${EMPTY?'Enter the shaft length, supports and loads':'Supports do not hold the shaft'}</text></svg>`;return;}
+  const {Mo,ymax,rx}=LAST, solV=Mo.solV;
+  const amp=document.getElementById('sdAmp').value, A=amp==='auto'?(ymax>0?26/ymax:0):+amp, wob=PLAY?Math.sin(PH*2):1;
+  const rOf=x=>Math.max(5,Math.min(30,Mo.ODl(x)*sc/2*2.2)); // exaggerated radius for visibility
+  const yAt=x=>{const k=solV.node(x);return solV.v[k]*A*wob;};
+  let g=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker>
+  <pattern id="rot" width="18" height="10" patternUnits="userSpaceOnUse" patternTransform="translate(0,${(PH*60)%18}) skewX(-30)"><rect width="18" height="10" fill="#cfd8e3"/><rect width="6" height="10" fill="#b4c2d3"/></pattern>
+  <pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#666" stroke-width="1.2"/></pattern></defs>`;
+  if(Mo.T>0&&Mo.t2>Mo.t1)g+=`<rect x="${X(Mo.t1)}" y="${YC-48}" width="${X(Mo.t2)-X(Mo.t1)}" height="5" fill="#8e44ad" opacity=".3"/><text x="${(X(Mo.t1)+X(Mo.t2))/2}" y="${YC-52}" font-size="10.5" fill="#8e44ad" text-anchor="middle">torque ${TK.fmt(Mo.T/1000,0)} N·m</text>`;
+  // shaft outline (stepped) following deflection
+  const pts=solV.X; const top=pts.map(x=>`${X(x).toFixed(1)},${(YC-rOf(x)+yAt(x)).toFixed(1)}`),bot=pts.map(x=>`${X(x).toFixed(1)},${(YC+rOf(x)+yAt(x)).toFixed(1)}`).reverse();
+  g+=`<polygon points="${top.concat(bot).join(' ')}" fill="${PLAY?'url(#rot)':'#cfd8e3'}" stroke="#556" stroke-width="1.2"/>`;
+  g+=`<line x1="${X0-10}" y1="${YC}" x2="${X1+10}" y2="${YC}" stroke="#999" stroke-dasharray="8 4 2 4"/>`;
+  if(A>0&&ymax>0)g+=`<polyline points="${pts.map(x=>X(x).toFixed(1)+','+(YC+yAt(x)).toFixed(1)).join(' ')}" stroke="#c0392b" stroke-width="1.2" fill="none" opacity=".7"/>`;
+  // supports
+  SUPS.forEach((s,i)=>{const bx=X(Math.min(Math.max(s.x,0),L)),r=rOf(s.x),y0=YC+r+2+yAt(s.x),R=rx[i];let gl='';
+    if(s.t==='bearing'){const t=s.bt;gl=t==='crb'||t==='trb'?`<rect x="${bx-6}" y="${y0+4}" width="12" height="10" fill="#555"/>`:t==='plain'?`<rect x="${bx-12}" y="${y0+2}" width="24" height="6" fill="#a0522d"/>`:`<circle cx="${bx}" cy="${y0+9}" r="6" fill="#555"/>`;
+      if(t==='sabb'||t==='srb')gl+=`<path d="M${bx-13},${y0+2} A16 16 0 0 0 ${bx+13},${y0+2}" fill="none" stroke="#555" stroke-width="2"/>`; gl+=`<path d="M${bx-16},${y0+22} H${bx+16} L${bx+10},${y0+30} H${bx-10} Z" fill="#888"/>`;}
+    else if(s.t==='pin')gl=`<path d="M${bx},${y0} L${bx-12},${y0+20} H${bx+12} Z" fill="#ddd" stroke="#555"/><rect x="${bx-16}" y="${y0+20}" width="32" height="7" fill="url(#hat)"/>`;
+    else if(s.t==='fixed'){const side=s.x<L/2?-1:1;gl=`<rect x="${side<0?bx-14:bx}" y="${YC-r-30}" width="14" height="${2*r+60}" fill="url(#hat)" stroke="#555"/>`;}
+    else if(s.t==='spring'){let z=`M${bx},${y0}`;for(let k=0;k<6;k++)z+=` L${bx+(k%2?-8:8)},${y0+4+k*4}`;z+=` L${bx},${y0+28}`;gl=`<path d="${z}" fill="none" stroke="#555" stroke-width="1.6"/><rect x="${bx-14}" y="${y0+28}" width="28" height="6" fill="url(#hat)"/>`;}
+    else if(s.t==='guided')gl=`<circle cx="${bx-8}" cy="${y0+5}" r="4" fill="none" stroke="#555"/><circle cx="${bx+8}" cy="${y0+5}" r="4" fill="none" stroke="#555"/><rect x="${bx-16}" y="${y0+10}" width="32" height="6" fill="url(#hat)"/><circle cx="${bx-8}" cy="${YC-r-5}" r="4" fill="none" stroke="#555"/><circle cx="${bx+8}" cy="${YC-r-5}" r="4" fill="none" stroke="#555"/>`;
+    const lab=String.fromCharCode(65+i)+': '+TK.fmt(R.R,0)+' N'+((s.t==='fixed'||s.t==='guided')&&R.Mr>0.05?' · '+TK.fmt(R.Mr,0)+' N·m':'');
+    g+=`<g class="drag" data-drag="S${i}"><rect x="${bx-18}" y="${y0-4}" width="36" height="40" fill="transparent"/>${gl}${s.t!=='guided'?`<line x1="${bx}" y1="${y0+72}" x2="${bx}" y2="${y0+40}" stroke="#2e8b57" stroke-width="2.5" marker-end="url(#ag)"/>`:''}
+      <text x="${bx}" y="${y0+86}" font-size="11.5" text-anchor="middle" fill="#2e8b57">${lab}${Mo.axialAt[i]?' · axial '+TK.fmt(Math.abs(Mo.axialAt[i]),0)+' N':''}</text><text x="${bx}" y="${y0+99}" font-size="10" text-anchor="middle" fill="#666">${s.t==='bearing'?BR[s.bt].n:SNAME[s.t]}</text></g>`;});
+  // loads
+  LOADS.forEach((l,i)=>{const th=(l.th||0),side=Math.abs(Math.sin(th*Math.PI/180))>0.7,up=Math.cos(th*Math.PI/180)<-0.2,col=side?'#e67e22':'#c0392b';
+    if('a' in l&&l.b>l.a){const a=X(Math.max(0,l.a)),b=X(Math.min(L,l.b));const f=l.t==='linear'?(x=>{const t=(x-a)/(b-a||1);return Math.abs(l.w1+(l.w2-l.w1)*t)/Math.max(Math.abs(l.w1),Math.abs(l.w2),1e-9);}):(()=>1);let s='';
+      for(let x=a;x<=b+0.1;x+=Math.max(14,(b-a)/12)){const len=6+26*f(x);s+=`<line x1="${x}" y1="${YC-28-len}" x2="${x}" y2="${YC-28}" stroke="${col}" stroke-width="1.3" marker-end="url(#ah)"/>`;}
+      const lab=l.t==='linear'?l.w1+'→'+l.w2+' N/mm':l.t==='pressure'?l.p+' bar':l.w+' N/mm';
+      g+=`<g>${s}${l.t!=='linear'?`<line x1="${a}" y1="${YC-60}" x2="${b}" y2="${YC-60}" stroke="${col}" stroke-width="1.3"/>`:''}<text x="${(a+b)/2}" y="${YC-66}" font-size="10.5" text-anchor="middle" fill="${col}">${TNAME[l.t]} ${lab}${th?' @'+th+'°':''}</text></g>`;return;}
+    if(!('x' in l))return; const x=X(l.x);
+    if(l.t==='axial'){g+=`<g class="drag" data-drag="L${i}"><line x1="${x-40}" y1="${YC}" x2="${x-6}" y2="${YC}" stroke="#8e44ad" stroke-width="2.5" marker-end="url(#ah)"/><text x="${x-40}" y="${YC-6}" font-size="10.5" fill="#8e44ad">${TK.fmt(l.Fa,0)} N axial</text></g>`;return;}
+    if(l.t==='moment'){const cw=l.C>=0;g+=`<g class="drag" data-drag="L${i}"><path d="M${x-16},${YC-24} A20 20 0 1 ${cw?1:0} ${x+16},${YC-24}" fill="none" stroke="#16a085" stroke-width="2.2" marker-end="url(#ah)"/><rect x="${x-20}" y="${YC-48}" width="40" height="30" fill="transparent"/><text x="${x}" y="${YC-50}" font-size="10.5" text-anchor="middle" fill="#16a085">${TK.fmt(l.C,0)} N·m${th?' @'+th+'°':''}</text></g>`;return;}
+    let deco='',lab;
+    if(l.t==='pulley'||l.t==='gear'){const R=Math.min(55,Math.max(18,l.D*sc/2*1.5));deco=`<rect x="${x-7}" y="${YC-R}" width="14" height="${2*R}" rx="3" fill="${l.t==='gear'?'#f5d7a1':'#ddd'}" stroke="#666"/>`+(l.t==='gear'&&l.beta?`<path d="M${x-7},${YC-R+6} l14,8 M${x-7},${YC-R+16} l14,8" stroke="#a67c3d"/>`:'');lab=TK.fmt(l._F||0,0)+' N';}
+    else if(l.t==='mass'){deco=`<rect x="${x-14}" y="${YC-rOf(l.x)-10}" width="28" height="${2*rOf(l.x)+20}" rx="4" fill="#bbb" stroke="#666" opacity=".85"/>`;lab=l.m+' kg';}
+    else if(l.t==='unbal'){deco=`<path d="M${x+14},${YC+4} A14 14 0 1 1 ${x+10},${YC-10}" fill="none" stroke="#c0392b" stroke-dasharray="3 2"/>`;lab=TK.fmt(l._F||0,0)+' N (rot.)';}
+    else lab=TK.fmt(l.F,0)+' N';
+    const y1=up?YC+60+30:YC-62-30,y2=up?YC+30:YC-32;
+    g+=`<g class="drag" data-drag="L${i}">${deco}<rect x="${x-14}" y="${Math.min(y1,y2)-12}" width="28" height="${Math.abs(y2-y1)+14}" fill="transparent"/><line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${col}" stroke-width="2.5" marker-end="url(#ah)"/><text x="${x}" y="${up?y1+13:y1-5}" font-size="10.5" text-anchor="middle" fill="${col}">${lab}${th&&l.t!=='mass'?' @'+th+'°':''}</text></g>`;});
+  g+=`<line x1="${X0}" y1="${SHh-12}" x2="${X1}" y2="${SHh-12}" stroke="#aaa"/><text x="${X0}" y="${SHh-1}" font-size="10" fill="#777">0</text><text x="${X1}" y="${SHh-1}" font-size="10" fill="#777" text-anchor="end">${L} mm</text><text x="${(X0+X1)/2}" y="${SHh-1}" font-size="10.5" fill="#555" text-anchor="middle">${LAST.dlab} (diameters exaggerated) · red line = vertical deflection × ${TK.fmt(A,0)}</text>`;
+  el.innerHTML=`<svg viewBox="0 0 ${SW} ${SHh}" font-family="Segoe UI,Arial,sans-serif">${g}</svg>`;
+}
+let DRAG=null;
+document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('[data-drag]');if(t){DRAG=t.dataset.drag;e.preventDefault();}});
+document.addEventListener('pointerup',()=>DRAG=null);
+document.addEventListener('pointermove',e=>{if(!DRAG)return;const svg=document.querySelector('#sdSvg svg');const b=svg.getBoundingClientRect();const L=TK.v('L');
+  const x=Math.round(Math.min(Math.max(((e.clientX-b.left)/b.width*SW-X0)/(X1-X0)*L,0),L)/5)*5, i=+DRAG.slice(1), tbl=DRAG[0];
+  (tbl==='S'?SUPS:LOADS)[i].x=x; const el=document.querySelector(`input[data-tbl="${tbl}"][data-i="${i}"][data-f="x"]`); if(el)el.value=x; run();});
+document.getElementById('sdPlay').addEventListener('click',e=>{PLAY=!PLAY;e.target.textContent=PLAY?'■ Stop':'▶ Animate rotation and deflection';if(PLAY)requestAnimationFrame(tick);else draw();});
+document.getElementById('sdAmp').addEventListener('change',draw);
+function tick(){if(!PLAY)return;PH+=0.05;draw();requestAnimationFrame(tick);}
+function swVis(){const c=TK.s('sw')==='custom';['swm','swa','swb'].forEach(id=>document.getElementById(id).closest('.tk-f').style.display=c?'':'none');}
+renderLoads();renderSups();renderSegs();swVis();
+document.querySelectorAll('input:not([data-tbl]),select:not([data-tbl])').forEach(el=>{if(el.id&&el.id!=='sdAmp')el.addEventListener('input',()=>{swVis();run();});});
+run();
+
+</script>
 </body>
 </html>

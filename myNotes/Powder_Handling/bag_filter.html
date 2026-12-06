@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bag Filter Sizing (Pulse-Jet)</title>
+  <link rel="stylesheet" href="../Notes-styles.css" />
+  <style>.main-container{max-width:1400px} .page-note{font-size:12.5px;color:#666;margin:0 0 16px;padding:10px 14px;background:#f9f9f9;border-left:4px solid #888;border-radius:0 4px 4px 0}</style>
+</head>
+<body>
+<nav class="top-navbar">
+  <div class="navbar-left">Bag Filter Sizing</div>
+  <div class="navbar-right">
+    <button onclick='location.href = "../secret.html"'>Home</button>
+  </div>
+</nav>
+<div class="main-container">
+  <p class="page-note">Pulse-jet bag filter sizing: cloth area, bag count and layout, can velocity and media temperature check.</p>
+<div class="tk-tabs" data-group="main"><button class="active" data-pane="calc">Calculator</button><button data-pane="docs">Terminology &amp; Formulae</button></div><div class="tk-pane active" data-group="main" data-pane="calc"><div class="tk-wrap"><div><div class="tk-card"><h3>Inputs</h3><div class="tk-sub">Gas & dust</div><div class="tk-f"><label for="Q">Gas flow (actual)</label><input id="Q" type="number" step="any" value=""/><span class="u">m³/h</span></div><div class="tk-f"><label for="T">Gas temperature</label><input id="T" type="number" step="any" value=""/><span class="u">°C</span></div><div class="tk-f"><label for="cin">Inlet dust load</label><input id="cin" type="number" step="any" value=""/><span class="u">g/m³</span></div><div class="tk-f"><label for="dust">Dust type (sets A/C range)</label><select id="dust" class="wide"><option value="0.6|0.9">Very fine / sticky: fumes, pigments, carbon black</option><option value="0.9|1.2">Fine chemicals, pharma, detergents</option><option value="1.0|1.4" selected>Cement, lime, fly ash, talc, minerals</option><option value="1.2|1.8">Flour, starch, sugar, food powders</option><option value="1.8|2.4">Coarse: grain, wood dust, granules</option></select></div><div class="tk-f"><label for="ac">Air-to-cloth ratio (0 = mid of range)</label><input id="ac" type="number" step="any" value="" data-opt="0"/><span class="u">m/min</span></div><div class="tk-sub">Bags</div><div class="tk-f"><label for="db">Bag diameter</label><input id="db" type="number" step="any" value=""/><span class="u">mm</span></div><div class="tk-f"><label for="Lb">Bag length</label><input id="Lb" type="number" step="any" value=""/><span class="u">m</span></div><div class="tk-f"><label for="gap">Clear gap between bags <span style="font-weight:400;color:#888">(blank = 60)</span></label><input id="gap" type="number" step="any" value="" data-opt="60"/><span class="u">mm</span></div><div class="tk-f"><label for="media">Filter media</label><select id="media" class="wide"><option value="90">Polypropylene (90 °C)</option><option value="125">Acrylic homopolymer (125 °C)</option><option value="135" selected>Polyester (135 °C)</option><option value="190">PPS / Ryton (190 °C)</option><option value="200">Meta-aramid / Nomex (200 °C)</option><option value="240">Polyimide / P84 (240 °C)</option><option value="260">PTFE (260 °C)</option><option value="260g">Fibreglass (260 °C)</option></select></div><div class="tk-f"><label for="bpv">Bags per pulse valve (row) <span style="font-weight:400;color:#888">(blank = 12)</span></label><input id="bpv" type="number" step="any" value="" data-opt="12"/><span class="u">no.</span></div><div class="tk-sub">Housing</div><div class="tk-f"><label for="wc">Wall clearance <span style="font-weight:400;color:#888">(blank = 100)</span></label><input id="wc" type="number" step="any" value="" data-opt="100"/><span class="u">mm</span></div><div class="tk-f"><label for="inlet">Gas inlet</label><select id="inlet" class="wide"><option value="hop" selected>Hopper inlet (gas rises past bags)</option><option value="side">High side inlet / baffled</option></select></div><div class="tk-f"><label for="caf">Compressed air (share of gas flow) <span style="font-weight:400;color:#888">(blank = 0.15)</span></label><input id="caf" type="number" step="any" value="" data-opt="0.15"/><span class="u">%</span></div></div></div><div><div class="tk-card"><h3>Results</h3><div class="tk-res" id="kpis"></div><div id="msgs" style="margin-top:10px"></div></div><div class="tk-card"><h3>Bag layout (plan view)</h3><div id="plan"></div></div></div></div></div><div class="tk-pane" data-group="main" data-pane="docs"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>Air-to-cloth ratio</b>: The gas flow divided by the total filter area (m³/min per m²), i.e. the face velocity through the media. Too high gives high pressure drop, poor cake release and short bag life.</div><div style="margin:0 0 9px"><b>Can velocity</b>: The upward gas velocity in the free space between the bags. If it is too high, dust released during cleaning is carried back onto the bags instead of falling into the hopper.</div><div style="margin:0 0 9px"><b>Pulse-jet cleaning</b>: Short bursts of compressed air sent down each bag row to flex the bag and knock off the dust cake while the filter stays on line.</div><div style="margin:0 0 9px"><b>Dust cake</b>: The layer of collected dust on the bag surface. It does most of the actual filtering, so a thin, stable cake is wanted; it is also the main source of pressure drop.</div><div style="margin:0 0 9px"><b>Pressure drop (ΔP)</b>: Resistance across the media and cake. It rises as the cake builds and falls after cleaning; a steady average ΔP is a sign of a healthy filter.</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>Q</b></td><td>Gas flow at actual conditions</td><td style="white-space:nowrap">m³/h</td></tr><tr><td style="white-space:nowrap"><b>T</b></td><td>Gas temperature</td><td style="white-space:nowrap">°C</td></tr><tr><td style="white-space:nowrap"><b>c<sub>in</sub></b></td><td>Inlet dust concentration</td><td style="white-space:nowrap">g/m³</td></tr><tr><td style="white-space:nowrap"><b>A/C</b></td><td>Air-to-cloth ratio (filtration velocity) = gas flow / cloth area</td><td style="white-space:nowrap">m³/(m²·min) = m/min</td></tr><tr><td style="white-space:nowrap"><b>A<sub>cloth</sub></b></td><td>Total filter cloth area needed</td><td style="white-space:nowrap">m²</td></tr><tr><td style="white-space:nowrap"><b>d, L<sub>b</sub></b></td><td>Bag diameter and length</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>A<sub>bag</sub></b></td><td>Cloth area of one bag</td><td style="white-space:nowrap">m²</td></tr><tr><td style="white-space:nowrap"><b>n</b></td><td>Number of bags installed</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>Pitch</b></td><td>Centre-to-centre bag spacing = d + clear gap</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>w<sub>c</sub></b></td><td>Clearance from outer bags to housing wall</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>Can velocity</b></td><td>Upward gas velocity between bags at the bag bottom (hopper inlet)</td><td style="white-space:nowrap">m/s</td></tr><tr><td style="white-space:nowrap"><b>Pulse valve / row</b></td><td>One diaphragm valve and blowpipe cleans one row of bags</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>Media limit</b></td><td>Maximum continuous operating temperature of the felt</td><td style="white-space:nowrap">°C</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">Cloth and bags</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>A<sub>cloth</sub> = Q / (60 · A/C)</code></li><li style="margin-bottom:6px"><code>A<sub>bag</sub> = π d L<sub>b</sub></code></li><li style="margin-bottom:6px"><code>n<sub>min</sub> = ⌈A<sub>cloth</sub> / A<sub>bag</sub>⌉</code></li><li style="margin-bottom:6px"><code>rows = ⌈n<sub>min</sub> / bags per valve⌉</code>, <code>cols = ⌈n<sub>min</sub> / rows⌉</code>, <code>n = rows × cols</code></li><li style="margin-bottom:6px"><code>Actual A/C = Q / (60 n A<sub>bag</sub>)</code></li></ol></div><div class="tk-sub">Housing and can velocity</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>W = cols · pitch − gap + 2 w<sub>c</sub></code>, <code>B = rows · pitch − gap + 2 w<sub>c</sub></code></li><li style="margin-bottom:6px"><code>A<sub>free</sub> = W B − n π d²/4</code></li><li style="margin-bottom:6px"><code>v<sub>can</sub> = Q / (3600 A<sub>free</sub>)</code></li></ol></div><div class="tk-sub">Dust and compressed air</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>Dust collected [kg/h] = Q c<sub>in</sub> / 1000</code></li><li style="margin-bottom:6px"><code>Compressed air [Nm³/h] ≈ Q × share × 273.15/(T + 273.15)</code> (share typically 0.1–0.3 %)</li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">Typical pulse-jet A/C for needle felt: 0.6–0.9 m/min (fumes, pigments), 0.9–1.2 (fine chemicals, pharma), 1.0–1.4 (cement, lime, minerals), 1.2–1.8 (flour, starch, sugar), 1.8–2.4 (coarse). Reduce 10–20 % for loads above 50 g/m³ or sticky dust. Can velocity guide: ≤ 1.0 m/s fine/light dust, ≤ 1.5 m/s heavier dust.</div></div></div></div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyAnM5WNhE7bZ0pX8eLnLYeR1XM2G6oPAdU",
+    authDomain: "personal-workspace-d39d0.firebaseapp.com",
+    projectId: "personal-workspace-d39d0",
+    appId: "1:452604878835:web:58eca163a927aa6d16fc86"
+  };
+  const auth = getAuth(initializeApp(firebaseConfig));
+  onAuthStateChanged(auth, (user) => {
+    if (!user) window.location.href = "../login.html";
+  });
+</script>
+<script src="../tool-kit.js"></script>
+<script>
+
+function run(){
+  const Q=TK.v('Q'),T=TK.v('T'),cin=TK.v('cin'),[a0,a1]=TK.s('dust').split('|').map(Number);let ac=TK.v('ac'); if(!(ac>0)) ac=(a0+a1)/2;
+  const db=TK.v('db')/1000,Lb=TK.v('Lb'),gap=TK.v('gap')/1000,tmax=parseFloat(TK.s('media')),bpv=Math.max(1,TK.v('bpv')),wc=TK.v('wc')/1000,caf=TK.v('caf');
+  const Acloth=Q/(ac*60), Abag=Math.PI*db*Lb, nb=Math.ceil(Acloth/Abag);
+  const rows=Math.ceil(nb/bpv), cols=Math.ceil(nb/rows), nInst=rows*cols, pitch=db+gap;
+  const W=cols*pitch-gap+2*wc, Dp=rows*pitch-gap+2*wc, Aplan=W*Dp, Afree=Aplan-nInst*Math.PI*db*db/4;
+  const vcan=Q/3600/Afree, acAct=Q/(nInst*Abag*60);
+  const dustkg=Q*cin/1000, air=Q*caf/100*273.15/(T+273.15);
+  TK.set('kpis',TK.kpi('Cloth area needed',TK.fmt(Acloth,1),'m²')+TK.kpi('Bags',nInst,'no.')+TK.kpi('Layout',rows+' rows × '+cols,'')+
+    TK.kpi('Actual A/C',TK.fmt(acAct,2),'m/min')+TK.kpi('Housing (plan)',TK.fmt(W*1000,0)+' × '+TK.fmt(Dp*1000,0),'mm')+
+    TK.kpi('Can velocity',TK.fmt(vcan,2),'m/s',TK.s('inlet')==='hop'?(vcan>1.5?'bad':vcan>1.0?'':'ok'):'')+TK.kpi('Pulse valves',rows,'no.')+
+    TK.kpi('Dust collected',TK.fmt(dustkg,1),'kg/h')+TK.kpi('Compressed air (est.)',TK.fmt(air,1),'Nm³/h'));
+  let m='';
+  if(T>tmax-10) m+=TK.msg(`Gas temperature is within 10 °C of the media limit (${tmax} °C continuous). Choose a higher-rated media or cool the gas, and check dew point.`, T>tmax?'e':'w');
+  if(TK.s('inlet')==='hop'&&vcan>1.0) m+=TK.msg(`Can velocity ${TK.fmt(vcan,2)} m/s is above 1.0 m/s. For fine or light dust, widen the bag spacing, use longer bags with a larger housing, or use a side inlet with baffle.`, vcan>1.5?'e':'w');
+  if(cin>50) m+=TK.msg('Inlet load above 50 g/m³: reduce A/C by 10–20 % and consider a pre-separator (cyclone or drop-out box).','w');
+  if(Lb/db>40) m+=TK.msg('Bag length / diameter above about 40: long bags clean poorly at the bottom and swing; check with the cage and venturi supplier.','w');
+  TK.set('msgs',m);
+  // plan view
+  const S=Math.min(560/W,360/Dp), pw=W*S, ph=Dp*S; let g=`<rect x="10" y="10" width="${pw}" height="${ph}" fill="#f4f6f8" stroke="#2c3e50" stroke-width="2"/>`;
+  for(let r=0;r<rows;r++){ for(let c=0;c<cols;c++){ const cx=10+(wc+db/2+c*pitch)*S, cy=10+(wc+db/2+r*pitch)*S; g+=`<circle cx="${cx}" cy="${cy}" r="${db/2*S}" fill="#dfe6ee" stroke="#2c3e50"/>`; }
+    const y=10+(wc+db/2+r*pitch)*S; g+=`<line x1="10" y1="${y}" x2="${10+pw}" y2="${y}" stroke="#c0392b" stroke-dasharray="4 3"/>`; }
+  g+=`<text x="${10+pw/2}" y="${ph+30}" font-size="12" text-anchor="middle">${TK.fmt(W*1000,0)} mm</text><text x="${pw+18}" y="${10+ph/2}" font-size="12">${TK.fmt(Dp*1000,0)} mm</text><text x="12" y="${ph+46}" font-size="11" fill="#c0392b">dashed = blowpipe / pulse valve per row</text>`;
+  TK.set('plan',`<svg viewBox="0 0 ${pw+90} ${ph+56}" style="width:100%;max-width:720px">${g}</svg>`);
+}
+TK.bind(run);
+
+</script>
+</body>
+</html>

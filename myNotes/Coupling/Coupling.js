@@ -15,7 +15,7 @@ function TorqueHp(){
     const Rpm = parseFloat(document.getElementById("Rpm").value)||0;
     const FOS = parseFloat(document.getElementById("FOS").value)||0;
 
-    const Power = Power_Hp*0.745;
+    const Power = Power_Hp*0.7457;  // hp (UK/US). Metric PS = 0.7355 kW
     const Tor_Hp = 9550*Power/Rpm;
     const Tor__Comp_Hp = Tor_Hp*FOS;
 

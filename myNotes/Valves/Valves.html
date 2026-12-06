@@ -6,87 +6,21 @@
   <title>Valves — Engineering Reference</title>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+  <link rel="stylesheet" href="../Notes-styles.css" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f0ee; color: #333; font-size: 14px; line-height: 1.6; }
-
-    .top-navbar {
-      position: fixed; top: 0; width: 100%;
-      background-color: #222; color: #fff;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 20px; z-index: 1000;
-    }
-    .navbar-left { font-size: 20px; font-weight: bold; }
-    .navbar-right button {
-      background: #444; color: white; border: none;
-      padding: 8px 14px; margin-left: 10px; cursor: pointer;
-      font-size: 14px; border-radius: 4px; transition: background 0.2s;
-    }
-    .navbar-right button:hover { background-color: #666; }
-
-    .main-container {
-      max-width: 1800px; margin: 80px auto 40px auto;
-      padding: 20px; background-color: #ffffff;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-radius: 12px;
-    }
-    @media (max-width: 768px) { .main-container { margin: 100px 10px 20px 10px; padding: 15px; } }
-
-    .tab-bar {
-      display: flex; flex-wrap: wrap; gap: 4px;
-      margin-bottom: 20px; border-bottom: 2px solid #ccc;
-    }
-    .tab-bar button {
-      background: #eeeeee; color: #444; border: 1px solid #ccc;
-      border-bottom: none; padding: 8px 14px; cursor: pointer;
-      font-size: 13px; border-radius: 6px 6px 0 0;
-      font-family: 'Segoe UI', sans-serif; transition: background 0.2s;
-    }
-    .tab-bar button:hover { background: #dddddd; }
-    .tab-bar button.active {
-      background: #ffffff; color: #222; font-weight: bold;
-      border-bottom: 2px solid #fff; margin-bottom: -2px;
-    }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    h2 { color: #222; margin-bottom: 14px; font-size: 18px; }
-    h3 { margin-top: 20px; margin-bottom: 8px; color: #444; font-size: 15px; }
+    .main-container { max-width: 1800px; }
     p { margin-bottom: 8px; color: #444; }
     ul { padding-left: 22px; margin-bottom: 6px; }
     li { margin-bottom: 4px; font-size: 13.5px; }
-    strong { color: #222; }
-
-    table {
-      width: 100%; border-collapse: collapse; background: #fff;
-      box-shadow: 0 0 6px rgba(0,0,0,0.08); margin-bottom: 20px;
-      border-radius: 8px; overflow: hidden; font-size: 13px;
-    }
-    th {
-      background-color: #f2f2f2; color: #222; font-weight: bold;
-      padding: 8px 12px; text-align: left; border: 1px solid #ccc; font-size: 12px;
-    }
-    td { border: 1px solid #ccc; padding: 8px 12px; vertical-align: top; }
-    tr:nth-child(even) td { background-color: #fafafa; }
-    tr:hover td { background-color: #f5f5f5; }
-
     .valve-prop-table td:first-child {
       width: 140px; font-weight: 600; color: #444;
       background-color: #f9f9f9; white-space: nowrap;
     }
-
-    .note-box {
-      background: #f9f9f9; border-left: 4px solid #aaa;
-      padding: 10px 14px; margin: 10px 0; font-size: 13px; color: #333;
-      border-radius: 0 4px 4px 0;
+    .warn-box strong { color: var(--warn); }
+    @media print {
+      .top-navbar { display: none; }
+      .main-container { margin-top: 0; box-shadow: none; }
     }
-    .warn-box {
-      background: #fff8f2; border-left: 4px solid #b85c00;
-      padding: 10px 14px; margin: 10px 0; font-size: 13px; color: #333;
-      border-radius: 0 4px 4px 0;
-    }
-    .warn-box strong { color: #b85c00; }
-
-    @media print { .top-navbar { display: none; } .main-container { margin-top: 0; box-shadow: none; } }
   </style>
 </head>
 <body>
@@ -139,7 +73,7 @@
         <tr><td>API 6D</td><td>Pipeline valves (gate, ball).</td></tr>
         <tr><td>ASME B16.34</td><td>Pressure/temperature ratings for valves.</td></tr>
         <tr><td>ANSI/ASME B16.10</td><td>Face-to-face dimensions; diaphragm valves often follow MSS SP-88.</td></tr>
-        <tr><td>FDA 177:2600</td><td>Hygienic valves in food and pharmaceutical industries.</td></tr>
+        <tr><td>FDA 21 CFR 177.2600, ASME BPE, 3-A, EHEDG</td><td>Hygienic valves in food and pharmaceutical industries (21 CFR 177.2600 covers rubber seal materials; BPE/3-A/EHEDG cover design and finish).</td></tr>
       </tbody>
     </table>
   </div>
@@ -147,6 +81,7 @@
   <!-- ══ GATE ══ -->
   <div class="tab-panel" id="tab-gate">
     <h2>Gate Valve</h2>
+    <div class="valve-anim" data-valve="gate"></div>
     <table class="valve-prop-table">
       <tbody>
         <tr><td>Function</td><td>Designed for on/off control, providing straight-line flow with minimal pressure drop when fully open. Not suitable for throttling due to potential damage to the gate and seat.</td></tr>
@@ -163,6 +98,7 @@
   <!-- ══ GLOBE ══ -->
   <div class="tab-panel" id="tab-globe">
     <h2>Globe Valve</h2>
+    <div class="valve-anim" data-valve="globe"></div>
     <table class="valve-prop-table">
       <tbody>
         <tr><td>Function</td><td>Excel in throttling and flow regulation, as well as on/off control, due to their linear motion design.</td></tr>
@@ -170,7 +106,7 @@
         <tr><td>Types</td><td><ul><li><strong>Tee Pattern (Z-body):</strong> Standard for throttling, with higher pressure drop.</li><li><strong>Angle Pattern:</strong> 90° flow redirection, used in piping elbows.</li><li><strong>Y-Pattern:</strong> Reduces pressure drop for high-flow applications.</li></ul></td></tr>
         <tr><td>Applications</td><td><ul><li>Flow regulation in refineries (mixing and separation processes).</li><li>Steam systems, chemical plants, and HVAC for precise control.</li><li>Breweries for regulating liquid and gas flow.</li></ul></td></tr>
         <tr><td>Advantages</td><td><ul><li>Precise flow control.</li><li>Good shutoff capability.</li><li>Shorter stroke than gate valves for faster operation.</li></ul></td></tr>
-        <tr><td>Disadvantages</td><td><ul><li>Higher pressure drop due to flow path.</li><li>Not ideal for slurries or viscous fluids.</li><li>Limited to moderate pressures (up to 300 PSI in some cases).</li></ul></td></tr>
+        <tr><td>Disadvantages</td><td><ul><li>Higher pressure drop due to flow path.</li><li>Not ideal for slurries or viscous fluids.</li><li>Higher actuator force needed at large sizes and high ΔP (pressure rating follows ASME B16.34 class).</li></ul></td></tr>
         <tr><td>Materials</td><td>Stainless steel, cast iron, or brass, with seats often made of PTFE or metal for sealing.</td></tr>
       </tbody>
     </table>
@@ -179,6 +115,7 @@
   <!-- ══ BALL ══ -->
   <div class="tab-panel" id="tab-ball">
     <h2>Ball Valve</h2>
+    <div class="valve-anim" data-valve="ball"></div>
     <table class="valve-prop-table">
       <tbody>
         <tr><td>Function</td><td>Provide quick on/off control with a 90° turn, offering excellent sealing for high-pressure applications.</td></tr>
@@ -195,6 +132,7 @@
   <!-- ══ CHECK ══ -->
   <div class="tab-panel" id="tab-check">
     <h2>Check Valve</h2>
+    <div class="valve-anim" data-valve="check"></div>
     <table class="valve-prop-table">
       <tbody>
         <tr><td>Function</td><td>Allow unidirectional flow and prevent backflow, protecting equipment from reverse flow damage. Also called non-return valves.</td></tr>
@@ -211,6 +149,7 @@
   <!-- ══ BUTTERFLY ══ -->
   <div class="tab-panel" id="tab-butterfly">
     <h2>Butterfly Valve</h2>
+    <div class="valve-anim" data-valve="butterfly"></div>
     <table class="valve-prop-table">
       <tbody>
         <tr><td>Function</td><td>Used for on/off and throttling, known for compact design and low cost.</td></tr>
@@ -227,6 +166,7 @@
   <!-- ══ PLUG ══ -->
   <div class="tab-panel" id="tab-plug">
     <h2>Plug Valve</h2>
+    <div class="valve-anim" data-valve="plug"></div>
     <table class="valve-prop-table">
       <tbody>
         <tr><td>Function</td><td>Provide on/off and limited throttling control with quarter-turn operation, similar to ball valves.</td></tr>
@@ -243,6 +183,7 @@
   <!-- ══ DIAPHRAGM ══ -->
   <div class="tab-panel" id="tab-diaphragm">
     <h2>Diaphragm Valve</h2>
+    <div class="valve-anim" data-valve="diaphragm"></div>
     <table class="valve-prop-table">
       <tbody>
         <tr><td>Function</td><td>Ideal for on/off and throttling in systems handling corrosive, abrasive, or hygienic fluids.</td></tr>
@@ -259,6 +200,7 @@
   <!-- ══ NEEDLE ══ -->
   <div class="tab-panel" id="tab-needle">
     <h2>Needle Valve</h2>
+    <div class="valve-anim" data-valve="needle"></div>
     <table class="valve-prop-table">
       <tbody>
         <tr><td>Function</td><td>Provide precise flow control in low-flow, high-pressure systems, ideal for fine adjustments.</td></tr>
@@ -275,6 +217,7 @@
   <!-- ══ PRESSURE RELIEF ══ -->
   <div class="tab-panel" id="tab-relief">
     <h2>Pressure Relief / Safety Valve</h2>
+    <div class="valve-anim" data-valve="relief"></div>
     <table class="valve-prop-table">
       <tbody>
         <tr><td>Function</td><td>Protect systems by releasing excess pressure to prevent equipment damage or catastrophic failure.</td></tr>
@@ -292,6 +235,7 @@
   <!-- ══ CONTROL ══ -->
   <div class="tab-panel" id="tab-control">
     <h2>Control Valve</h2>
+    <div class="valve-anim" data-valve="control"></div>
     <table class="valve-prop-table">
       <tbody>
         <tr><td>Function</td><td>Regulate flow, pressure, temperature, or liquid level in automated systems, often integrated with actuators.</td></tr>
@@ -308,6 +252,7 @@
   <!-- ══ SOLENOID ══ -->
   <div class="tab-panel" id="tab-solenoid">
     <h2>Solenoid Valve</h2>
+    <div class="valve-anim" data-valve="solenoid"></div>
     <table class="valve-prop-table">
       <tbody>
         <tr><td>Function</td><td>Provide precise on/off control in automated systems using electromagnetic actuation.</td></tr>
@@ -324,6 +269,7 @@
   <!-- ══ PINCH ══ -->
   <div class="tab-panel" id="tab-pinch">
     <h2>Pinch Valve</h2>
+    <div class="valve-anim" data-valve="pinch"></div>
     <table class="valve-prop-table">
       <tbody>
         <tr><td>Function</td><td>Control flow by pinching a flexible tube, ideal for slurries and abrasive fluids.</td></tr>
@@ -363,5 +309,6 @@ function showTab(id, btn) {
     if (!user) window.location.href = "../login.html";
   });
 </script>
+<script src="valve-anim.js"></script>
 </body>
 </html>

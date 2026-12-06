@@ -1,34 +1,221 @@
-<!-- login.html -->
- <!-- firebase deploy -->
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — myNotes</title>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+  <link rel="stylesheet" href="Notes-styles.css" />
   <style>
     body {
-      font-family: Arial;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(0, 0, 0, 0.04), transparent 45%),
+        radial-gradient(ellipse at 80% 90%, rgba(0, 0, 0, 0.03), transparent 40%),
+        var(--bg);
+    }
+
+    .login-shell {
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .login-brand h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-strong);
+      letter-spacing: 0.02em;
+      margin: 0 0 6px;
+    }
+
+    .login-brand p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-dim);
+    }
+
+    .login-card {
+      background: var(--panel);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 26px 24px;
+    }
+
+    .login-card label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0 0 6px;
+    }
+
+    .login-card .field {
+      margin-bottom: 14px;
+    }
+
+    .login-card input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      font-family: var(--font);
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .login-card input:focus {
+      outline: none;
+      border-color: #888;
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap input {
+      padding-right: 44px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: none;
+      border-radius: var(--radius-xs);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .toggle-password:hover {
+      color: var(--text-strong);
+      background: #f0f0f0;
+    }
+
+    .toggle-password svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .toggle-password .icon-hide {
+      display: none;
+    }
+
+    .toggle-password.is-visible .icon-show {
+      display: none;
+    }
+
+    .toggle-password.is-visible .icon-hide {
+      display: block;
+    }
+
+    .login-actions {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      margin-top: 100px;
+      gap: 10px;
+      margin-top: 18px;
     }
-    input, button {
-      margin: 10px;
-      padding: 10px;
-      width: 250px;
+
+    .login-actions button {
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      border-radius: var(--radius-xs);
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .login-actions .btn-login {
+      background: var(--nav);
+      color: #fff;
+    }
+
+    .login-actions .btn-login:hover {
+      background: #444;
+    }
+
+    .login-actions .btn-back {
+      background: #eeeeee;
+      color: #444;
+      border: 1px solid var(--border);
+    }
+
+    .login-actions .btn-back:hover {
+      background: #e0e0e0;
+    }
+
+    #error {
+      min-height: 1.2em;
+      margin: 12px 0 0;
+      font-size: 13px;
+      color: var(--danger);
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <h2>Login</h2>
-  <input type="email" id="email" placeholder="Email" />
-  <input type="password" id="password" placeholder="Password" />
-  <button onclick="login()">Login</button>
-  <button onclick="window.location.href='../index.html'">← Back to Home</button>
-  <p id="error" style="color:red;"></p>
+  <div class="login-shell">
+    <div class="login-brand">
+      <h1>myNotes</h1>
+      <p>Sign in to open your private workspace</p>
+    </div>
+
+    <div class="login-card">
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com" autocomplete="username" />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="password-wrap">
+          <input type="password" id="password" placeholder="Password" autocomplete="current-password" />
+          <button type="button" class="toggle-password" id="togglePassword" aria-label="Show password" title="Show password">
+            <svg class="icon-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg class="icon-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-7 0-11-7-11-7a18.45 18.45 0 0 1 5.06-5.94"/>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a18.5 18.5 0 0 1-2.16 3.19"/>
+              <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="login-actions">
+        <button type="button" class="btn-login" onclick="login()">Login</button>
+        <button type="button" class="btn-back" onclick="window.location.href='../index.html'">← Back to Home</button>
+      </div>
+
+      <p id="error"></p>
+    </div>
+  </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -49,12 +236,27 @@
       const password = document.getElementById("password").value;
       signInWithEmailAndPassword(auth, email, password)
         .then(() => {
-          window.location.href = "secret.html"; // go to protected page
+          window.location.href = "secret.html";
         })
         .catch((error) => {
           document.getElementById("error").innerText = error.message;
         });
     };
+
+    const passwordInput = document.getElementById("password");
+    const toggleBtn = document.getElementById("togglePassword");
+
+    passwordInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") window.login();
+    });
+
+    toggleBtn.addEventListener("click", () => {
+      const showing = passwordInput.type === "text";
+      passwordInput.type = showing ? "password" : "text";
+      toggleBtn.classList.toggle("is-visible", !showing);
+      toggleBtn.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+      toggleBtn.title = showing ? "Show password" : "Hide password";
+    });
   </script>
 </body>
 </html>

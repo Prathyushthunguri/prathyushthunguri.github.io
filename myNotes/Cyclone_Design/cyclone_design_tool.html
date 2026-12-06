@@ -4,81 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cyclone Design Tool</title>
+  <link rel="stylesheet" href="../Notes-styles.css" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f4; color: #333; }
-
-    /* ── Navbar ── */
-    .top-navbar {
-      position: fixed; top: 0; width: 100%;
-      background-color: #222; color: #fff;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 20px; z-index: 1000;
+    .main-container { max-width: 1800px; }
+    .navbar-left span {
+      font-size: 12px; font-weight: normal; color: #aaa; margin-left: 14px;
     }
-    .navbar-left { font-size: 18px; font-weight: bold; }
-    .navbar-left span { font-size: 12px; font-weight: normal; color: #aaa; margin-left: 14px; }
-
-    /* ── Main container ── */
-    .main-container {
-      max-width: 1800px;
-      margin: 70px auto 40px auto;
-      padding: 24px;
-      background-color: #ffffff;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      border-radius: 12px;
-      transition: all 0.3s ease-in-out;
-    }
-    @media (max-width: 768px) { .main-container { margin: 80px 10px 20px 10px; padding: 15px; } }
-
-    .main-container h2 { color: #222; margin-bottom: 10px; font-size: 17px; }
-    .main-container h3 { margin-top: 20px; margin-bottom: 8px; color: #444; font-size: 14px; }
-    .main-container p  { font-size: 13.5px; line-height: 1.7; color: #444; margin-bottom: 8px; }
-    .main-container ul { padding-left: 28px; margin-bottom: 10px; }
-    .main-container li { margin-bottom: 4px; font-size: 13.5px; color: #555; }
-
-    /* ── Tab bar ── */
-    .tab-bar {
-      display: flex; flex-wrap: wrap; gap: 4px;
-      margin-bottom: 20px; border-bottom: 2px solid #ccc;
-    }
-    .tab-bar button {
-      background: #eeeeee; color: #444; border: 1px solid #ccc;
-      border-bottom: none; padding: 8px 16px; cursor: pointer;
-      font-size: 13px; border-radius: 6px 6px 0 0;
-      font-family: 'Segoe UI', sans-serif; transition: background 0.2s;
-    }
-    .tab-bar button:hover { background: #dddddd; }
-    .tab-bar button.active { background: #ffffff; color: #222; font-weight: bold; border-bottom: 2px solid #fff; margin-bottom: -2px; }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    /* ── Tables ── */
     .table-wrap { overflow-x: auto; margin-bottom: 18px; }
-    table {
-      width: 100%; border-collapse: collapse;
-      background-color: white;
-      box-shadow: 0 0 8px rgba(0,0,0,0.07);
-      margin-bottom: 0; border-radius: 8px;
-      font-size: 13px;
-    }
-    th, td { border: 1px solid #ccc; padding: 7px 10px; vertical-align: top; text-align: left; }
-    th { background-color: #f2f2f2; font-weight: bold; color: #222; }
-    tr:nth-child(even) td { background-color: #fafafa; }
     td.param { font-weight: 600; color: #333; background: #f7f7f7; white-space: nowrap; }
-    td.val   { color: #444; }
-    td.hl    { background: #f0f3f0; font-weight: 600; color: #222; }
-
-    /* ── Note box ── */
-    .note-box {
-      background: #f9f9f9; border-left: 4px solid #aaa;
-      padding: 10px 14px; border-radius: 0 4px 4px 0;
-      margin: 10px 0 16px 0; font-size: 13px; color: #555; line-height: 1.6;
-    }
-    .note-box strong { color: #333; }
+    td.val { color: #444; }
+    td.hl { background: #f0f3f0; font-weight: 600; color: #222; }
     .note-warn { border-left-color: #b00; background: #fff8f8; }
     .note-warn strong { color: #900; }
 
-    /* ── Inputs ── */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -88,43 +26,35 @@
     .form-group label {
       font-size: 11px; font-weight: bold; color: #777;
       text-transform: uppercase; letter-spacing: 0.3px;
+      border: none; background: transparent; padding: 0;
     }
     .input-row {
       display: flex; align-items: stretch;
-      border: 1px solid #ccc; border-radius: 4px; overflow: hidden;
+      border: 1px solid var(--border); border-radius: var(--radius-xs); overflow: hidden;
       background: #fff; transition: border-color 0.15s;
     }
     .input-row:focus-within { border-color: #888; }
     .input-row input, .input-row select {
       flex: 1; border: none; outline: none;
       padding: 7px 10px; font-size: 13px;
-      font-family: 'Segoe UI', sans-serif;
-      background: transparent; color: #222;
+      background: transparent; color: var(--text-strong);
     }
-    .input-row select option { background: #fff; }
     .unit {
-      background: #f2f2f2; border-left: 1px solid #ccc;
+      background: var(--panel3); border-left: 1px solid var(--border);
       padding: 7px 9px; font-size: 11px; color: #999;
       white-space: nowrap; display: flex; align-items: center;
     }
 
-    /* ── Buttons ── */
-    .btn-row { display: flex; gap: 10px; margin: 4px 0 6px 0; flex-wrap: wrap; }
-    .btn {
-      padding: 8px 22px; border: none; border-radius: 4px;
-      cursor: pointer; font-size: 13px;
-      font-family: 'Segoe UI', sans-serif;
-      font-weight: 600; transition: background 0.15s;
-    }
-    .btn-dark   { background: #333; color: #fff; }
+    .btn-row { display: flex; gap: 10px; margin: 4px 0 6px; flex-wrap: wrap; }
+    .btn-dark { background: #333; color: #fff; }
     .btn-dark:hover { background: #555; }
     .btn-outline { background: #fff; color: #555; border: 1px solid #bbb; }
     .btn-outline:hover { background: #eee; }
 
-    /* ── Result cards ── */
     .container_two {
       display: flex; flex-wrap: wrap;
       gap: 12px; margin: 14px 0;
+      padding: 0; border: none; box-shadow: none; background: transparent;
     }
     .result-card {
       flex: 0 0 auto; min-width: 160px;
@@ -144,19 +74,15 @@
     .result-card.acc-red { border-left: 3px solid #c00; }
     .result-card.acc-red .val { color: #c00; }
 
-    /* ── Step divider ── */
     .step-hdr {
       font-size: 11px; font-weight: bold; color: #666;
       text-transform: uppercase; letter-spacing: 1px;
       margin: 22px 0 10px; padding-bottom: 5px;
       border-bottom: 1px solid #e0e0e0;
     }
-
-    /* ── Two-col layout ── */
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
 
-    /* ── Chart ── */
     .chart-wrap {
       background: #fff; border: 1px solid #ddd;
       border-radius: 6px; padding: 12px;
@@ -164,20 +90,13 @@
       margin-bottom: 18px;
     }
     canvas { display: block; width: 100% !important; }
-
-    /* ── Diagram box ── */
     .diagram-box {
       border: 1px solid #ddd; border-radius: 6px;
       background: #fafafa;
       display: flex; align-items: center; justify-content: center;
       padding: 16px;
     }
-
     .hidden { display: none !important; }
-
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #f4f4f4; }
-    ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
   </style>
 </head>
 <body>
@@ -185,7 +104,7 @@
 <nav class="top-navbar">
   <div class="navbar-left">
     Cyclone Design Tool
-    <span>Bohnet (1997) · Leith &amp; Licht · Grade Efficiency · Pressure Drop</span>
+    <span>Barth–Muschelknautz · Leith &amp; Licht · Grade Efficiency · Pressure Drop</span>
   </div>
   <div class="navbar-right">
     <button onclick='location.href = "../secret.html"'>Home</button>
@@ -196,7 +115,7 @@
 
   <h2>Cyclone Separator — Design &amp; Performance Calculation Tool</h2>
   <ul>
-    <li>Two independent methods: <strong>Bohnet (1997)</strong> and <strong>Leith &amp; Licht</strong></li>
+    <li>Two independent methods: <strong>Barth–Muschelknautz</strong> (Hoffmann &amp; Stein, 2008) and <strong>Leith &amp; Licht</strong> (Licht, 1980)</li>
     <li>Covers standard geometry selection, cut-off diameter d₅₀, grade efficiency curve and pressure drop</li>
     <li>Side-by-side method comparison available in Tab D</li>
   </ul>
@@ -205,14 +124,16 @@
 
   <div class="tab-bar">
     <button class="active" onclick="showTab('theory',this)">A · Theory &amp; Geometry</button>
-    <button onclick="showTab('bohnet',this)">B · Bohnet (1997)</button>
+    <button onclick="showTab('bohnet',this)">B · Barth–Muschelknautz</button>
     <button onclick="showTab('leith', this)">C · Leith &amp; Licht</button>
     <button onclick="showTab('compare',this)">D · Comparison</button>
+    <button onclick="showTab('glossary',this)">Terminology &amp; Formulae</button>
   </div>
 
   <!-- ══════════════════════════════════════════
        TAB A — THEORY & GEOMETRY
   ══════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-glossary"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>Cyclone separator</b>: A conical vessel where the gas spins and centrifugal force throws particles to the wall, where they slide down to the dust outlet.</div><div style="margin:0 0 9px"><b>Cut size (d<sub>50</sub>)</b>: The particle size collected with 50 % efficiency. Smaller cut size means better collection of fines.</div><div style="margin:0 0 9px"><b>Grade efficiency</b>: The collection efficiency for each particle size; overall efficiency weights it by the dust size distribution.</div><div style="margin:0 0 9px"><b>Vortex finder</b>: The central gas outlet pipe. Its diameter and length strongly influence pressure drop and cut size.</div><div style="margin:0 0 9px"><b>Solids loading</b>: The mass of dust per unit mass of gas entering. High loading improves collection (mass-loading effect) but changes pressure drop.</div><div style="margin:0 0 9px"><b>Pressure drop</b>: The loss of gas pressure across the cyclone, mostly from inlet acceleration and vortex friction. Higher velocity gives better collection but higher pressure drop.</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>Q</b></td><td>Gas flow rate</td><td style="white-space:nowrap">m³/s</td></tr><tr><td style="white-space:nowrap"><b>ρ, μ</b></td><td>Gas density and viscosity</td><td style="white-space:nowrap">kg/m³, Pa·s</td></tr><tr><td style="white-space:nowrap"><b>ρ<sub>p</sub></b></td><td>Particle density</td><td style="white-space:nowrap">kg/m³</td></tr><tr><td style="white-space:nowrap"><b>D, R</b></td><td>Cyclone barrel diameter and radius</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>a × b</b></td><td>Inlet height × width</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>D<sub>e</sub> (D<sub>x</sub>), R<sub>x</sub></b></td><td>Vortex-finder diameter, radius</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>S</b></td><td>Vortex-finder length below roof</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>h, H</b></td><td>Barrel height, overall height</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>B (D<sub>d</sub>)</b></td><td>Dust outlet diameter</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>c<sub>0</sub></b></td><td>Inlet solids loading</td><td style="white-space:nowrap">kg solids / kg gas</td></tr><tr><td style="white-space:nowrap"><b>v<sub>in</sub></b></td><td>Inlet velocity</td><td style="white-space:nowrap">m/s</td></tr><tr><td style="white-space:nowrap"><b>v<sub>θw</sub>, v<sub>θCS</sub></b></td><td>Tangential velocity at the wall, at the control surface (radius R<sub>x</sub>)</td><td style="white-space:nowrap">m/s</td></tr><tr><td style="white-space:nowrap"><b>α</b></td><td>Inlet constriction coefficient</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>f</b></td><td>Wall friction factor (incl. solids)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>A<sub>R</sub></b></td><td>Total inner friction area</td><td style="white-space:nowrap">m²</td></tr><tr><td style="white-space:nowrap"><b>H<sub>CS</sub></b></td><td>Height of the control surface = H − S</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>x<sub>50</sub>, d<sub>50</sub></b></td><td>Cut size: particle size collected with 50 % efficiency</td><td style="white-space:nowrap">µm</td></tr><tr><td style="white-space:nowrap"><b>γ</b></td><td>Slope of the grade-efficiency curve</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>K<sub>c</sub>, G</b></td><td>Leith–Licht volume and geometry configuration factors</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>n</b></td><td>Vortex exponent</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>l</b></td><td>Natural vortex length (Alexander)</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>N<sub>H</sub></b></td><td>Pressure drop in inlet velocity heads (Shepherd–Lapple)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>N<sub>e</sub></b></td><td>Effective number of gas turns (Lapple)</td><td style="white-space:nowrap">–</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">Barth–Muschelknautz (Hoffmann &amp; Stein, ch. 6)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>v<sub>in</sub> = Q / (a b)</code>; <code>v<sub>x</sub> = Q / (π R<sub>x</sub>²)</code></li><li style="margin-bottom:6px"><code>R<sub>in</sub> = R − b/2</code>; <code>α = 1 − 0.4 √(b/R)</code></li><li style="margin-bottom:6px"><code>v<sub>θw</sub> = v<sub>in</sub> R<sub>in</sub> / (α R)</code></li><li style="margin-bottom:6px"><code>A<sub>R</sub> = π(R² − R<sub>x</sub>²) + 2πR h + π(R + R<sub>d</sub>)√((H − h)² + (R − R<sub>d</sub>)²) + 2π R<sub>x</sub> S</code></li><li style="margin-bottom:6px"><code>f = 0.005 (1 + 2 √c<sub>0</sub>)</code></li><li style="margin-bottom:6px"><code>v<sub>θCS</sub> = v<sub>θw</sub> (R/R<sub>x</sub>) / [1 + f A<sub>R</sub> v<sub>θw</sub> √(R/R<sub>x</sub>) / (2Q)]</code></li><li style="margin-bottom:6px"><code>v<sub>rCS</sub> = Q / (2π R<sub>x</sub> H<sub>CS</sub>)</code></li><li style="margin-bottom:6px"><code>x<sub>50</sub> = √[18 μ (0.9 Q) / (2π (ρ<sub>p</sub> − ρ) v<sub>θCS</sub>² H<sub>CS</sub>)]</code></li><li style="margin-bottom:6px"><code>ΔP<sub>body</sub> = f A<sub>R</sub> ρ (v<sub>θw</sub> v<sub>θCS</sub>)<sup>1.5</sup> / (2 × 0.9 Q)</code></li><li style="margin-bottom:6px"><code>ΔP<sub>x</sub> = [2 + (v<sub>θCS</sub>/v<sub>x</sub>)² + 3 (v<sub>θCS</sub>/v<sub>x</sub>)<sup>4/3</sup>] ½ ρ v<sub>x</sub>²</code></li><li style="margin-bottom:6px"><code>ΔP = ΔP<sub>body</sub> + ΔP<sub>x</sub></code></li><li style="margin-bottom:6px"><code>Grade efficiency η(x) = 1 / [1 + (x<sub>50</sub>/x)<sup>γ</sup>]</code></li></ol></div><div class="tk-sub">Leith &amp; Licht (Licht 1980)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>l = 2.3 D<sub>e</sub> (D² / (a b))<sup>1/3</sup></code></li><li style="margin-bottom:6px"><code>V<sub>s</sub> = (π/4)(S − a/2)(D² − D<sub>e</sub>²)</code></li><li style="margin-bottom:6px">V<sub>nl</sub> = volume of the cyclone below the vortex-finder tip down to the natural length (or the whole cone if l &gt; H − S), minus the vortex-finder core</li><li style="margin-bottom:6px"><code>K<sub>c</sub> = (2 V<sub>s</sub> + V<sub>nl</sub>) / (2 D³)</code></li><li style="margin-bottom:6px"><code>G = 8 K<sub>c</sub> / [(a/D)² (b/D)²]</code></li><li style="margin-bottom:6px"><code>n = 1 − [1 − 0.67 D<sup>0.14</sup>] (T/283)<sup>0.3</sup></code></li><li style="margin-bottom:6px"><code>Ψ = ρ<sub>p</sub> d² v<sub>in</sub> (n + 1) / (18 μ D)</code></li><li style="margin-bottom:6px"><code>η(d) = 1 − exp[−2 (G Ψ)<sup>1/(2n+2)</sup>]</code></li><li style="margin-bottom:6px">d<sub>50</sub>: solve η = 0.5 by bisection</li></ol></div><div class="tk-sub">Lapple and Shepherd–Lapple</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>N<sub>e</sub> = [h + (H − h)/2] / a</code></li><li style="margin-bottom:6px"><code>d<sub>pc</sub> = √[9 μ b / (2π N<sub>e</sub> v<sub>in</sub> (ρ<sub>p</sub> − ρ))]</code></li><li style="margin-bottom:6px"><code>N<sub>H</sub> = K a b / D<sub>e</sub>²</code>, K = 16 (tangential inlet)</li><li style="margin-bottom:6px"><code>ΔP = N<sub>H</sub> ½ ρ v<sub>in</sub>²</code></li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">Leith–Licht typically predicts smaller cut sizes than Muschelknautz; Muschelknautz is generally the better predictor for modern designs. Validate against test data for fine or cohesive dusts.</div></div></div></div>
   <div class="tab-panel active" id="tab-theory">
 
     <h2>A. Theory, Applications &amp; Standard Geometry</h2>
@@ -235,10 +156,10 @@
 
         <h3>Calculation Methods</h3>
         <div class="note-box">
-          <strong>Bohnet (1997)</strong> — Uses K-ratio geometry factors. Valid for squared tangential inlets and dust loads ≤ 10 g/m³. Calculates velocities, friction coefficients, cut-off d₅₀, grade efficiency and pressure drop. Errors up to ±40% vs experiments.
+          <strong>Barth–Muschelknautz</strong> — Equilibrium-orbit model with wall friction. Finds the tangential velocity on the control surface below the vortex finder, then the cut size x₅₀ and the body + vortex-finder pressure drop. The usual design method in industry (Hoffmann &amp; Stein, 2008).
         </div>
         <div class="note-box">
-          <strong>Leith &amp; Licht (1970s)</strong> — Force-balance approach. Simpler and quicker. Domain of validity: flowrate 0.06–0.13 m³/s, temperature 310–422 K, atmospheric pressure. Not always the most precise method.
+          <strong>Leith &amp; Licht (1972)</strong> — Time-of-flight model with back-mixing. Uses a geometry factor G and a vortex exponent n to give efficiency for each particle size. Pressure drop by Shepherd–Lapple. Tends to predict a sharper curve and smaller d₅₀ than Barth–Muschelknautz.
         </div>
         <div class="note-box note-warn">
           <strong>⚠ Disclaimer:</strong> Both methods are for pre-design estimation only. Results carry up to ±40% uncertainty. Always engage a specialist manufacturer for detailed design before construction.
@@ -300,7 +221,7 @@
       <div class="form-group">
         <label>Body Diameter D</label>
         <div class="input-row">
-          <input type="number" id="geo-D" value="0.5" step="0.01" min="0.05" onchange="updateGeoDims()">
+          <input type="number" id="geo-D" step="0.01" min="0.05" onchange="updateGeoDims()">
           <span class="unit">m</span>
         </div>
       </div>
@@ -320,32 +241,32 @@
   ══════════════════════════════════════════ -->
   <div class="tab-panel" id="tab-bohnet">
 
-    <h2>B. Bohnet (1997) — Step-by-Step Calculator</h2>
+    <h2>B. Barth–Muschelknautz Method — Step-by-Step Calculator</h2>
     <div class="note-box">
-      Valid for standard cyclones with squared tangential inlets and dust loads ≤ 10 g/m³. Errors up to ±40% — for estimation and pre-design only. Reference: Bohnet (1997).
+      Equilibrium-orbit model: the cut size is the particle that orbits on the control surface (the cylinder below the vortex finder). Slot inlet, low solids loading (no mass-loading limit applied). Reference: Hoffmann &amp; Stein, <em>Gas Cyclones and Swirl Tubes</em>, 2nd ed. (2008), ch. 6. Pre-design accuracy ±30–40%.
     </div>
 
     <h3>Process Inputs</h3>
     <div class="form-grid">
       <div class="form-group">
         <label>Gas Flow V<sub>c</sub></label>
-        <div class="input-row"><input type="number" id="b-Vc" value="0.5" step="0.01" min="0.001"><span class="unit">m³/s</span></div>
+        <div class="input-row"><input type="number" id="b-Vc" step="0.01" min="0.001"><span class="unit">m³/s</span></div>
       </div>
       <div class="form-group">
         <label>Gas Density ρ<sub>c</sub></label>
-        <div class="input-row"><input type="number" id="b-rhoc" value="1.2" step="0.01" min="0.1"><span class="unit">kg/m³</span></div>
+        <div class="input-row"><input data-opt="1.2" type="number" id="b-rhoc" step="0.01" min="0.1"><span class="unit">kg/m³</span></div>
       </div>
       <div class="form-group">
         <label>Gas Viscosity μ<sub>c</sub></label>
-        <div class="input-row"><input type="number" id="b-muc" value="0.0000181" step="0.000001" min="1e-7"><span class="unit">Pa·s</span></div>
+        <div class="input-row"><input data-opt="0.0000181" type="number" id="b-muc" step="0.000001" min="1e-7"><span class="unit">Pa·s</span></div>
       </div>
       <div class="form-group">
         <label>Particle Density ρ<sub>p</sub></label>
-        <div class="input-row"><input type="number" id="b-rhop" value="1500" step="10" min="100"><span class="unit">kg/m³</span></div>
+        <div class="input-row"><input type="number" id="b-rhop" step="10" min="100"><span class="unit">kg/m³</span></div>
       </div>
       <div class="form-group">
         <label>Cyclone Diameter D<sub>c</sub></label>
-        <div class="input-row"><input type="number" id="b-Dc" value="0.5" step="0.01" min="0.05"><span class="unit">m</span></div>
+        <div class="input-row"><input type="number" id="b-Dc" step="0.01" min="0.05"><span class="unit">m</span></div>
       </div>
       <div class="form-group">
         <label>Standard Geometry</label>
@@ -360,8 +281,12 @@
         </div>
       </div>
       <div class="form-group">
-        <label>Gamma Γ factor (~3 ±1)</label>
-        <div class="input-row"><input type="number" id="b-gamma" value="3" step="0.5" min="1" max="6"><span class="unit">—</span></div>
+        <label>Curve slope β (≈ 2–6, typ. 3)</label>
+        <div class="input-row"><input data-opt="3" type="number" id="b-gamma" step="0.5" min="1" max="6"><span class="unit">—</span></div>
+      </div>
+      <div class="form-group">
+        <label>Solids loading c<sub>0</sub> (kg dust / kg gas)</label>
+        <div class="input-row"><input data-opt="0" type="number" id="b-c0" step="0.01" min="0"><span class="unit">—</span></div>
       </div>
     </div>
     <div class="btn-row">
@@ -379,21 +304,21 @@
 
       <div class="step-hdr">Step 4.3 — Inlet &amp; Outlet Velocities</div>
       <div class="container_two">
-        <div class="result-card acc"><div class="lbl">Inlet velocity u<sub>Ce</sub></div><div class="val" id="b-uce">—<span class="usm">m/s</span></div></div>
-        <div class="result-card">    <div class="lbl">Outlet velocity u<sub>Ci</sub></div><div class="val" id="b-uci">—<span class="usm">m/s</span></div></div>
+        <div class="result-card acc"><div class="lbl">Inlet velocity v<sub>in</sub></div><div class="val" id="b-uce">—<span class="usm">m/s</span></div></div>
+        <div class="result-card">    <div class="lbl">Vortex-finder velocity v<sub>x</sub></div><div class="val" id="b-uci">—<span class="usm">m/s</span></div></div>
       </div>
 
-      <div class="step-hdr">Step 4.4 — Friction Coefficients</div>
+      <div class="step-hdr">Step 4.4 — Inlet Constriction &amp; Wall Friction</div>
       <div class="container_two">
-        <div class="result-card"><div class="lbl">Reynolds no. Re<sub>c</sub></div><div class="val" id="b-Rec">—</div></div>
-        <div class="result-card"><div class="lbl">Friction coeff. C<sub>f</sub></div><div class="val" id="b-Cf">—</div></div>
-        <div class="result-card"><div class="lbl">Contraction coeff. C<sub>e</sub></div><div class="val" id="b-Ce">—</div></div>
+        <div class="result-card"><div class="lbl">Wall tangential velocity v<sub>θw</sub></div><div class="val" id="b-Rec">—</div></div>
+        <div class="result-card"><div class="lbl">Wall friction factor f</div><div class="val" id="b-Cf">—</div></div>
+        <div class="result-card"><div class="lbl">Constriction coeff. α</div><div class="val" id="b-Ce">—</div></div>
       </div>
 
       <div class="step-hdr">Step 4.5 — Characteristic Velocities</div>
       <div class="container_two">
-        <div class="result-card"><div class="lbl">u<sub>Cri</sub> (radial at R<sub>i</sub>)</div><div class="val" id="b-ucri">—<span class="usm">m/s</span></div></div>
-        <div class="result-card"><div class="lbl">u<sub>Cθi</sub> (tangential)</div><div class="val" id="b-ucti">—<span class="usm">m/s</span></div></div>
+        <div class="result-card"><div class="lbl">v<sub>rCS</sub> (radial, control surface)</div><div class="val" id="b-ucri">—<span class="usm">m/s</span></div></div>
+        <div class="result-card"><div class="lbl">v<sub>θCS</sub> (tangential, control surface)</div><div class="val" id="b-ucti">—<span class="usm">m/s</span></div></div>
       </div>
 
       <div class="step-hdr">Step 4.6 — Cut-Off Diameter</div>
@@ -409,9 +334,9 @@
 
       <div class="step-hdr">Step 4.8 — Pressure Drop</div>
       <div class="container_two">
-        <div class="result-card acc"><div class="lbl">Pressure drop ΔP<sub>c</sub></div><div class="val" id="b-dP">—<span class="usm">Pa</span></div></div>
+        <div class="result-card acc"><div class="lbl">Pressure drop ΔP (body + vortex finder)</div><div class="val" id="b-dP">—<span class="usm">Pa</span></div></div>
         <div class="result-card">   <div class="lbl">ΔP in mm H₂O</div>          <div class="val" id="b-dP-mm">—<span class="usm">mmH₂O</span></div></div>
-        <div class="result-card">   <div class="lbl">Total coeff. ξ<sub>c</sub></div><div class="val" id="b-xic">—</div></div>
+        <div class="result-card">   <div class="lbl">ΔP<sub>body</sub> + ΔP<sub>x</sub></div><div class="val" id="b-xic">—</div></div>
       </div>
 
     </div>
@@ -425,38 +350,38 @@
 
     <h2>C. Leith &amp; Licht Method — Step-by-Step Calculator</h2>
     <div class="note-box">
-      Force-balance model (Leith &amp; Licht, 1970s). Domain of validity: V = 0.06–0.13 m³/s, T = 310–422 K, atmospheric pressure. References: Dirgo &amp; Leith (2007), Altmeyer et al. (2004).
+      Time-of-flight model: η = 1 − exp[−2(GΨ)<sup>1/(2n+2)</sup>], G = 8K<sub>c</sub>/(K<sub>a</sub>K<sub>b</sub>)², Ψ = ρ<sub>p</sub>d²v<sub>i</sub>(n+1)/(18μD). d₅₀ is solved from η = 50%. Pressure drop by Shepherd–Lapple (K = 16). References: Leith &amp; Licht (1972); Licht, <em>Air Pollution Control Engineering</em> (1980). Check: G = 551 for Stairmand HE, 403 for Lapple.
     </div>
 
     <h3>Process Inputs</h3>
     <div class="form-grid">
       <div class="form-group">
         <label>Gas Flow V<sub>0</sub></label>
-        <div class="input-row"><input type="number" id="ll-V0" value="0.5" step="0.01" min="0.001"><span class="unit">m³/s</span></div>
+        <div class="input-row"><input type="number" id="ll-V0" step="0.01" min="0.001"><span class="unit">m³/s</span></div>
       </div>
       <div class="form-group">
         <label>Gas Density ρ</label>
-        <div class="input-row"><input type="number" id="ll-rhog" value="1.2" step="0.01" min="0.1"><span class="unit">kg/m³</span></div>
+        <div class="input-row"><input data-opt="1.2" type="number" id="ll-rhog" step="0.01" min="0.1"><span class="unit">kg/m³</span></div>
       </div>
       <div class="form-group">
         <label>Gas Viscosity μ</label>
-        <div class="input-row"><input type="number" id="ll-mu" value="0.0000181" step="0.000001" min="1e-7"><span class="unit">Pa·s</span></div>
+        <div class="input-row"><input data-opt="0.0000181" type="number" id="ll-mu" step="0.000001" min="1e-7"><span class="unit">Pa·s</span></div>
       </div>
       <div class="form-group">
         <label>Particle Density ρ<sub>p</sub></label>
-        <div class="input-row"><input type="number" id="ll-rhop" value="1500" step="10" min="100"><span class="unit">kg/m³</span></div>
+        <div class="input-row"><input type="number" id="ll-rhop" step="10" min="100"><span class="unit">kg/m³</span></div>
       </div>
       <div class="form-group">
         <label>Particle Diameter d</label>
-        <div class="input-row"><input type="number" id="ll-d" value="10" step="0.5" min="0.1"><span class="unit">µm</span></div>
+        <div class="input-row"><input type="number" id="ll-d" step="0.5" min="0.1"><span class="unit">µm</span></div>
       </div>
       <div class="form-group">
         <label>Temperature T</label>
-        <div class="input-row"><input type="number" id="ll-T" value="293" step="1" min="200"><span class="unit">K</span></div>
+        <div class="input-row"><input data-opt="293" type="number" id="ll-T" step="1" min="200"><span class="unit">K</span></div>
       </div>
       <div class="form-group">
         <label>Cyclone Diameter D</label>
-        <div class="input-row"><input type="number" id="ll-D" value="0.5" step="0.01" min="0.05"><span class="unit">m</span></div>
+        <div class="input-row"><input type="number" id="ll-D" step="0.01" min="0.05"><span class="unit">m</span></div>
       </div>
       <div class="form-group">
         <label>Standard Geometry</label>
@@ -487,7 +412,7 @@
       <div class="step-hdr">Step 4.3 — Natural Length</div>
       <div class="container_two">
         <div class="result-card"><div class="lbl">Natural length l (calc.)</div><div class="val" id="ll-l">—<span class="usm">m</span></div></div>
-        <div class="result-card"><div class="lbl">l effective (capped)</div><div class="val" id="ll-leff">—<span class="usm">m</span></div></div>
+        <div class="result-card"><div class="lbl">Vortex end</div><div class="val" id="ll-leff">—<span class="usm">m</span></div></div>
         <div class="result-card"><div class="lbl">Cone dia. d<sub>c</sub> at l</div><div class="val" id="ll-dc">—<span class="usm">m</span></div></div>
       </div>
 
@@ -499,13 +424,13 @@
 
       <div class="step-hdr">Step 4.5 &amp; 4.6 — Inertia &amp; Geometry Parameters</div>
       <div class="container_two">
-        <div class="result-card"><div class="lbl">Inertia param. Ψ</div><div class="val" id="ll-Psi">—</div></div>
-        <div class="result-card"><div class="lbl">Geometry param. C</div><div class="val" id="ll-C">—</div></div>
+        <div class="result-card"><div class="lbl">Volume factor K<sub>c</sub></div><div class="val" id="ll-Psi">—</div></div>
+        <div class="result-card"><div class="lbl">Geometry factor G</div><div class="val" id="ll-C">—</div></div>
       </div>
 
       <div class="step-hdr">Step 4.7 — Efficiency &amp; Cut-Off Diameter</div>
       <div class="container_two">
-        <div class="result-card acc-red"><div class="lbl">Collection efficiency η</div><div class="val" id="ll-eta">—<span class="usm">%</span></div></div>
+        <div class="result-card acc-red"><div class="lbl">Efficiency η at entered size d</div><div class="val" id="ll-eta">—<span class="usm">%</span></div></div>
         <div class="result-card acc">   <div class="lbl">Cut-off diameter d<sub>50</sub></div><div class="val" id="ll-dpc">—<span class="usm">µm</span></div></div>
       </div>
 
@@ -516,7 +441,7 @@
       <div class="container_two">
         <div class="result-card acc"><div class="lbl">Pressure drop ΔP</div><div class="val" id="ll-dP">—<span class="usm">Pa</span></div></div>
         <div class="result-card">   <div class="lbl">ΔP in mm H₂O</div>  <div class="val" id="ll-dP-mm">—<span class="usm">mmH₂O</span></div></div>
-        <div class="result-card">   <div class="lbl">Gas turns N<sub>t</sub></div><div class="val" id="ll-Nt">—</div></div>
+        <div class="result-card">   <div class="lbl">Gas turns N<sub>e</sub> (Lapple)</div><div class="val" id="ll-Nt">—</div></div>
       </div>
 
     </div>
@@ -535,27 +460,27 @@
     <div class="form-grid">
       <div class="form-group">
         <label>Gas Flow V<sub>0</sub></label>
-        <div class="input-row"><input type="number" id="cmp-V0" value="0.5" step="0.01"><span class="unit">m³/s</span></div>
+        <div class="input-row"><input type="number" id="cmp-V0" step="0.01"><span class="unit">m³/s</span></div>
       </div>
       <div class="form-group">
         <label>Gas Density ρ</label>
-        <div class="input-row"><input type="number" id="cmp-rhog" value="1.2" step="0.01"><span class="unit">kg/m³</span></div>
+        <div class="input-row"><input data-opt="1.2" type="number" id="cmp-rhog" step="0.01"><span class="unit">kg/m³</span></div>
       </div>
       <div class="form-group">
         <label>Gas Viscosity μ</label>
-        <div class="input-row"><input type="number" id="cmp-mu" value="0.0000181" step="0.000001"><span class="unit">Pa·s</span></div>
+        <div class="input-row"><input data-opt="0.0000181" type="number" id="cmp-mu" step="0.000001"><span class="unit">Pa·s</span></div>
       </div>
       <div class="form-group">
         <label>Particle Density ρ<sub>p</sub></label>
-        <div class="input-row"><input type="number" id="cmp-rhop" value="1500" step="10"><span class="unit">kg/m³</span></div>
+        <div class="input-row"><input type="number" id="cmp-rhop" step="10"><span class="unit">kg/m³</span></div>
       </div>
       <div class="form-group">
         <label>Cyclone Diameter D</label>
-        <div class="input-row"><input type="number" id="cmp-D" value="0.5" step="0.01"><span class="unit">m</span></div>
+        <div class="input-row"><input type="number" id="cmp-D" step="0.01"><span class="unit">m</span></div>
       </div>
       <div class="form-group">
         <label>Temperature T</label>
-        <div class="input-row"><input type="number" id="cmp-T" value="293" step="1"><span class="unit">K</span></div>
+        <div class="input-row"><input data-opt="293" type="number" id="cmp-T" step="1"><span class="unit">K</span></div>
       </div>
       <div class="form-group">
         <label>Geometry</label>
@@ -570,8 +495,8 @@
         </div>
       </div>
       <div class="form-group">
-        <label>Bohnet Γ factor</label>
-        <div class="input-row"><input type="number" id="cmp-gamma" value="3" step="0.5" min="1" max="6"><span class="unit">—</span></div>
+        <label>Muschelknautz curve slope β</label>
+        <div class="input-row"><input data-opt="3" type="number" id="cmp-gamma" step="0.5" min="1" max="6"><span class="unit">—</span></div>
       </div>
     </div>
     <div class="btn-row">
@@ -587,7 +512,7 @@
           <thead>
             <tr>
               <th>Parameter</th>
-              <th style="background:#ebebeb">Bohnet (1997)</th>
+              <th style="background:#ebebeb">Barth–Muschelknautz</th>
               <th style="background:#ebebeb">Leith &amp; Licht</th>
             </tr>
           </thead>
@@ -647,7 +572,7 @@ function getDims(geo, D) {
 
 function updateGeoDims() {
   const type = document.getElementById('geo-type').value;
-  const D    = parseFloat(document.getElementById('geo-D').value) || 0.5;
+  const Din  = parseFloat(document.getElementById('geo-D').value), D = Din > 0 ? Din : 1;
   const d    = getDims(type, D);
   const rows = [
     ['a — inlet height',        d.ra.toFixed(3), fm(d.a,4)+' m'],
@@ -659,97 +584,121 @@ function updateGeoDims() {
     ['B — dust outlet dia.',    d.rB.toFixed(3), fm(d.B,4)+' m'],
     ['Inlet area (a × b)',      '—',             fm(d.a*d.b,5)+' m²'],
   ];
+  if (!(Din > 0)) rows.forEach(r => r[2] = '—');
   document.getElementById('geo-dims-body').innerHTML =
     rows.map(r => `<tr><td class="param">${r[0]}</td><td>${r[1]}</td><td class="hl">${r[2]}</td></tr>`).join('');
 }
 
 // ──────────────────────────────────────────────────
-// 3. BOHNET (1997)
+// 3. BARTH–MUSCHELKNAUTZ (Hoffmann & Stein, 2008, ch. 6)
+//    Low solids loading form — no mass-loading limit.
 // ──────────────────────────────────────────────────
-function calcBohnet() {
-  const Vc   = +document.getElementById('b-Vc').value;
-  const rhoc = +document.getElementById('b-rhoc').value;
-  const muc  = +document.getElementById('b-muc').value;
-  const rhop = +document.getElementById('b-rhop').value;
-  const Dc   = +document.getElementById('b-Dc').value;
-  const gam  = +document.getElementById('b-gamma').value;
-  const geo  = document.getElementById('b-geo').value;
-  const d    = getDims(geo, Dc);
-  const g    = GEO[geo];
+function muschelknautz(Q, rho, mu, rhop, D, geo, c0) {
+  const d   = getDims(geo, D);
+  const R   = D / 2, Rx = d.De / 2, Rd = d.B / 2;
+  const Rin = R - d.b / 2;                       // inlet centre-line radius
+  const vin = Q / (d.a * d.b);                   // inlet velocity
+  const vx  = Q / (Math.PI * Rx * Rx);           // vortex-finder velocity
+  const alpha = 1 - 0.4 * Math.sqrt(d.b / R);    // inlet constriction coefficient (slot inlet)
+  const vthw  = vin * Rin / (alpha * R);         // tangential velocity at wall
+  // total inner friction area: roof + barrel + cone + vortex-finder outer wall
+  const A_R = Math.PI * (R * R - Rx * Rx) + 2 * Math.PI * R * d.h
+            + Math.PI * (R + Rd) * Math.sqrt((d.H - d.h) ** 2 + (R - Rd) ** 2)
+            + 2 * Math.PI * Rx * d.S;
+  const f    = 0.005 * (1 + 2 * Math.sqrt(Math.max(0, c0)));   // wall friction factor incl. solids loading
+  const Hcs  = d.H - d.S;                                       // height of control surface
+  const vthCS = vthw * (R / Rx) / (1 + f * A_R * vthw * Math.sqrt(R / Rx) / (2 * Q));
+  const vrCS  = Q / (2 * Math.PI * Rx * Hcs);
+  const x50   = Math.sqrt(18 * mu * 0.9 * Q / (2 * Math.PI * (rhop - rho) * vthCS * vthCS * Hcs));
+  const dPbody = f * A_R * rho * Math.pow(vthw * vthCS, 1.5) / (2 * 0.9 * Q);
+  const r = vthCS / vx;
+  const dPx   = (2 + r * r + 3 * Math.pow(r, 4 / 3)) * 0.5 * rho * vx * vx;
+  return { d, vin, vx, alpha, vthw, A_R, f, Hcs, vthCS, vrCS, x50: x50 * 1e6, dPbody, dPx, dP: dPbody + dPx };
+}
 
-  const Ri   = d.De / 2;
-  const Ae   = d.a * d.b;
-  const Ai   = Math.PI * Ri * Ri;
-  const Af   = Math.PI * Dc * (d.h + Math.sqrt(((Dc-d.B)/2)**2 + d.cone**2));
-  const uCe  = Vc / Ae;
-  const uCi  = Vc / Ai;
-  const Ce   = 1 - 0.4 * Math.sqrt(g.b / g.a);
-  const Rec  = rhoc * uCe * Dc / muc;
-  const Cf   = 0.005 + 0.003 / Math.sqrt(Math.max(Rec, 1));
-  const uCri = Vc / (Math.PI * Ri * 2 * (g.h + g.KZ) * Dc);
-  let   uCti = (Ce * uCe * Ae / (2 * Math.PI * Ri * (g.h + g.KZ) * Dc)) * (1 - Cf * Af / Ae);
-  if (Math.abs(uCti) < 0.01) uCti = uCe * 0.7;
-  const dRho  = rhop - rhoc;
-  const d50sq = (18 * muc * Ri) / (dRho * Math.abs(uCti) * Math.PI * (g.h + g.KZ) * Dc);
-  const d50   = d50sq > 0 ? Math.sqrt(d50sq) * 1e6 : 1;
-  const xiCe  = 1 + (1 - g.b * g.a / (Math.PI / 4 * g.De * g.De)) ** 2;
-  const xiCi  = 1 + (g.De * g.De / (g.b * g.a)) ** 2;
-  const xiC   = xiCe + 0.72 * xiCi;
-  const dP    = xiC * 0.5 * rhoc * uCe * uCe;
+function calcBohnet() {   // tab B — Barth–Muschelknautz
+  const Q    = +document.getElementById('b-Vc').value;
+  const rho  = +document.getElementById('b-rhoc').value;
+  const mu   = +document.getElementById('b-muc').value;
+  const rhop = +document.getElementById('b-rhop').value;
+  const D    = +document.getElementById('b-Dc').value;
+  const gam  = +document.getElementById('b-gamma').value;
+  const c0   = +(document.getElementById('b-c0')?.value || 0);
+  const geo  = document.getElementById('b-geo').value;
+  const m = muschelknautz(Q, rho, mu, rhop, D, geo, c0);
 
   document.getElementById('b-geo-out').innerHTML = [
-    ['Inlet area Ae',      fm(Ae,5)+' m²'],
-    ['Gas outlet area Ai', fm(Ai,5)+' m²'],
-    ['Outlet radius Ri',   fm(Ri,4)+' m'],
-    ['Friction area Af',   fm(Af,4)+' m²'],
-    ['Cylinder height h',  fm(d.h,4)+' m'],
-    ['Total height H',     fm(d.H,4)+' m'],
+    ['Inlet a × b',            fm(m.d.a,4)+' × '+fm(m.d.b,4)+' m'],
+    ['Vortex finder Dx × S',   fm(m.d.De,4)+' × '+fm(m.d.S,4)+' m'],
+    ['Barrel h / total H',     fm(m.d.h,4)+' / '+fm(m.d.H,4)+' m'],
+    ['Dust outlet Dd',         fm(m.d.B,4)+' m'],
+    ['Inner friction area A_R',fm(m.A_R,3)+' m²'],
+    ['Control-surface height H_CS = H − S', fm(m.Hcs,4)+' m'],
   ].map(r=>`<tr><td class="param">${r[0]}</td><td class="hl">${r[1]}</td></tr>`).join('');
 
-  sv('b-uce',  fm(uCe,2)+' m/s');  sv('b-uci',  fm(uCi,2)+' m/s');
-  sv('b-Rec',  fm(Rec,0));          sv('b-Cf',   fm(Cf,5));
-  sv('b-Ce',   fm(Ce,3));
-  sv('b-ucri', fm(uCri,3)+' m/s'); sv('b-ucti', fm(Math.abs(uCti),3)+' m/s');
-  sv('b-d50',  fm(d50,2)+' µm');
-  sv('b-dP',   fm(dP,0)+' Pa');    sv('b-dP-mm',fm(dP/9.81,1)+' mmH₂O');
-  sv('b-xic',  fm(xiC,3));
+  sv('b-uce',  fm(m.vin,2)+' m/s');  sv('b-uci',  fm(m.vx,2)+' m/s');
+  sv('b-Rec',  fm(m.vthw,2)+' m/s'); sv('b-Cf',   fm(m.f,4));
+  sv('b-Ce',   fm(m.alpha,3));
+  sv('b-ucri', fm(m.vrCS,3)+' m/s'); sv('b-ucti', fm(m.vthCS,2)+' m/s');
+  sv('b-d50',  fm(m.x50,2)+' µm');
+  sv('b-dP',   fm(m.dP,0)+' Pa');    sv('b-dP-mm',fm(m.dP/9.81,1)+' mmH₂O');
+  sv('b-xic',  fm(m.dPbody,0)+' + '+fm(m.dPx,0)+' Pa');
 
   document.getElementById('bohnet-results').classList.remove('hidden');
-  drawEff('effCanvasBohnet', d50, gam, '#333', 'Bohnet (1997) — Grade Efficiency');
-  window._B = { d50, dP, vi: uCe };
+  drawEff('effCanvasBohnet', m.x50, gam, '#333', 'Barth–Muschelknautz — Grade Efficiency');
+  window._B = { d50: m.x50, dP: m.dP, vi: m.vin };
 }
 
 // ──────────────────────────────────────────────────
-// 4. LEITH & LICHT
+// 4. LEITH & LICHT (Licht, 1980) + Shepherd–Lapple ΔP
 // ──────────────────────────────────────────────────
+function leithLicht(Q, rho, mu, rhop, D, T, geo) {
+  const d = getDims(geo, D);
+  const { a, b, S, De, h, H, B } = d;
+  const vi = Q / (a * b);
+  const l  = 2.3 * De * Math.pow(D * D / (a * b), 1 / 3);       // Alexander natural length
+  const Vs = Math.PI / 4 * (S - a / 2) * (D * D - De * De);      // annulus above vortex-finder tip
+  let Vnl, dnl;
+  if (l < H - S) {
+    dnl = (S + l <= h) ? D : D - (D - B) * (S + l - h) / (H - h);
+    const coneLen = Math.max(0, S + l - h);
+    Vnl = Math.PI / 4 * D * D * (h - S) + Math.PI / 4 * D * D * (coneLen / 3) * (1 + dnl / D + (dnl / D) ** 2)
+        - Math.PI / 4 * De * De * l;
+  } else {
+    dnl = B;
+    Vnl = Math.PI / 4 * D * D * (h - S) + Math.PI / 12 * D * D * (H - h) * (1 + B / D + (B / D) ** 2)
+        - Math.PI / 4 * De * De * (H - S);
+  }
+  const Kc = (2 * Vs + Vnl) / (2 * D ** 3);
+  const G  = 8 * Kc / ((a / D) ** 2 * (b / D) ** 2);             // geometry configuration factor
+  const n  = 1 - (1 - 0.67 * Math.pow(D, 0.14)) * Math.pow(T / 283, 0.3);
+  const eta = dp_um => {
+    const dp = dp_um * 1e-6;
+    const Psi = rhop * dp * dp * vi * (n + 1) / (18 * mu * D);
+    return 1 - Math.exp(-2 * Math.pow(G * Psi, 1 / (2 * n + 2)));
+  };
+  // d50 by bisection on log scale
+  let lo = 0.01, hi = 1000;
+  for (let i = 0; i < 80; i++) { const mid = Math.sqrt(lo * hi); (eta(mid) < 0.5) ? lo = mid : hi = mid; }
+  const d50 = Math.sqrt(lo * hi);
+  const NH = 16 * a * b / (De * De);                             // Shepherd–Lapple, K = 16 tangential inlet
+  const dP = NH * 0.5 * rho * vi * vi;
+  const Ne = (h + (H - h) / 2) / a;
+  const dpcLapple = Math.sqrt(9 * mu * b / (2 * Math.PI * Ne * vi * (rhop - rho))) * 1e6;
+  return { d, vi, l, Kc, G, n, eta, d50, dP, NH, Ne, dnl, dpcLapple };
+}
+
 function calcLeithLicht() {
-  const V0   = +document.getElementById('ll-V0').value;
-  const rhog = +document.getElementById('ll-rhog').value;
+  const Q    = +document.getElementById('ll-V0').value;
+  const rho  = +document.getElementById('ll-rhog').value;
   const mu   = +document.getElementById('ll-mu').value;
   const rhop = +document.getElementById('ll-rhop').value;
-  const d_um = +document.getElementById('ll-d').value;
+  const dum  = +document.getElementById('ll-d').value;
   const T    = +document.getElementById('ll-T').value;
   const D    = +document.getElementById('ll-D').value;
   const geo  = document.getElementById('ll-geo').value;
-  const d    = getDims(geo, D);
-  const { a, b, S, De, h, H, B } = d;
-  const dPart = d_um * 1e-6;
-
-  const vi    = V0 / (a * b);
-  const l_raw = 2.3 * De * Math.pow(D * D / (a * b), 1/3);
-  const l_eff = Math.min(l_raw, H - S);
-  let dc_nat  = (l_eff <= (h - S)) ? D : B + (D - B) * (H - S - l_eff) / (H - h);
-  if (!isFinite(dc_nat) || dc_nat < B) dc_nat = B;
-
-  const n   = 1 - (1 - 0.67 * Math.pow(D, 0.14)) * Math.pow(T / 283, 0.3);
-  const Psi = (rhop * dPart * dPart * vi * Math.pow(2, n + 1)) / (18 * mu * D);
-  const C   = (1 / De) * (2 * S / De + (2 / D) * (h - S) +
-              (1 / (D * (1 - B / D))) * (1 - (dc_nat / D) ** 2));
-  const eta = 1 - Math.exp(-2 * Math.pow(Math.max(0, Psi * C), 0.5));
-  const Nt  = (h + (H - h) / 2) / (a);
-  const dpcsq = (9 * mu * b) / (Math.PI * Nt * V0 * (rhop - rhog));
-  const dpc   = dpcsq > 0 ? Math.sqrt(dpcsq) * 1e6 : 1;
-  const dP    = 0.5 * rhog * vi * vi * 16 * a * b / (De * De);
+  const L = leithLicht(Q, rho, mu, rhop, D, T, geo);
+  const { a, b, S, De, h, H, B } = L.d;
 
   document.getElementById('ll-geo-out').innerHTML = [
     ['Inlet height a',   fm(a,4)+' m'], ['Inlet width b',   fm(b,4)+' m'],
@@ -758,66 +707,41 @@ function calcLeithLicht() {
     ['Dust outlet B',    fm(B,4)+' m'], ['Inlet area a×b',  fm(a*b,5)+' m²'],
   ].map(r=>`<tr><td class="param">${r[0]}</td><td class="hl">${r[1]}</td></tr>`).join('');
 
-  sv('ll-l',   fm(l_raw,3)+' m');  sv('ll-leff',fm(l_eff,3)+' m');
-  sv('ll-dc',  fm(dc_nat,3)+' m'); sv('ll-n',   fm(n,4));
-  sv('ll-vi',  fm(vi,2)+' m/s');   sv('ll-Psi', fm(Psi,4));
-  sv('ll-C',   fm(C,4));           sv('ll-eta', fm(eta*100,1)+' %');
-  sv('ll-dpc', fm(dpc,2)+' µm');   sv('ll-dP',  fm(dP,0)+' Pa');
-  sv('ll-dP-mm',fm(dP/9.81,1)+' mmH₂O'); sv('ll-Nt',fm(Nt,2));
+  sv('ll-l',   fm(L.l,3)+' m');  sv('ll-leff', L.l < H - S ? 'within body' : 'reaches dust outlet');
+  sv('ll-dc',  fm(L.dnl,3)+' m'); sv('ll-n',   fm(L.n,4));
+  sv('ll-vi',  fm(L.vi,2)+' m/s');
+  sv('ll-Psi', fm(L.Kc,4)+' (K<sub>c</sub>)');
+  sv('ll-C',   fm(L.G,1));       sv('ll-eta', fm(L.eta(dum)*100,1)+' %');
+  sv('ll-dpc', fm(L.d50,2)+' µm');  sv('ll-dP',  fm(L.dP,0)+' Pa');
+  sv('ll-dP-mm',fm(L.dP/9.81,1)+' mmH₂O'); sv('ll-Nt',fm(L.Ne,2));
 
   document.getElementById('leith-results').classList.remove('hidden');
-  drawEffLL('effCanvasLL', dpc, 'Leith & Licht — Grade Efficiency');
-  window._LL = { d50: dpc, dP, vi };
+  drawEffLL('effCanvasLL', L, 'Leith & Licht — Grade Efficiency');
+  window._LL = { d50: L.d50, dP: L.dP, vi: L.vi };
 }
 
 // ──────────────────────────────────────────────────
 // 5. COMPARISON
 // ──────────────────────────────────────────────────
 function runComparison() {
-  const V0   = +document.getElementById('cmp-V0').value;
-  const rhog = +document.getElementById('cmp-rhog').value;
+  const Q    = +document.getElementById('cmp-V0').value;
+  const rho  = +document.getElementById('cmp-rhog').value;
   const mu   = +document.getElementById('cmp-mu').value;
   const rhop = +document.getElementById('cmp-rhop').value;
   const D    = +document.getElementById('cmp-D').value;
   const T    = +document.getElementById('cmp-T').value;
   const gam  = +document.getElementById('cmp-gamma').value;
   const geo  = document.getElementById('cmp-geo').value;
-  const d    = getDims(geo, D);
-  const g    = GEO[geo];
+  const m = muschelknautz(Q, rho, mu, rhop, D, geo, 0);
+  const L = leithLicht(Q, rho, mu, rhop, D, T, geo);
 
-  // Bohnet
-  const Ri   = d.De/2, Ae=d.a*d.b;
-  const Af   = Math.PI*D*(d.h+Math.sqrt(((D-d.B)/2)**2+d.cone**2));
-  const uCe  = V0/Ae;
-  const Ce   = 1 - 0.4*Math.sqrt(g.b/g.a);
-  const Rec  = rhog*uCe*D/mu;
-  const Cf   = 0.005+0.003/Math.sqrt(Math.max(Rec,1));
-  let uCti   = (Ce*uCe*Ae/(2*Math.PI*Ri*(g.h+g.KZ)*D))*(1-Cf*Af/Ae);
-  if(Math.abs(uCti)<0.01) uCti=uCe*0.7;
-  const d50sq = (18*mu*Ri)/((rhop-rhog)*Math.abs(uCti)*Math.PI*(g.h+g.KZ)*D);
-  const d50_b = d50sq>0 ? Math.sqrt(d50sq)*1e6 : 1;
-  const xiC   = (1+(1-g.b*g.a/(Math.PI/4*g.De*g.De))**2)+0.72*(1+(g.De*g.De/(g.b*g.a))**2);
-  const dP_b  = xiC*0.5*rhog*uCe*uCe;
-
-  // L&L
-  const {a,b,S,De,h,H,B} = d;
-  const vi_ll = V0/(a*b);
-  const l_raw = 2.3*De*Math.pow(D*D/(a*b),1/3);
-  const l_eff = Math.min(l_raw,H-S);
-  let dc_nat  = B+(D-B)*(H-S-l_eff)/(H-h);
-  if(!isFinite(dc_nat)||dc_nat<B) dc_nat=B;
-  const Nt    = (h+(H-h)/2)/(a);
-  const dpcsq = (9*mu*b)/(Math.PI*Nt*V0*(rhop-rhog));
-  const dpc_ll = dpcsq>0 ? Math.sqrt(dpcsq)*1e6 : 1;
-  const dP_ll  = 0.5*rhog*vi_ll*vi_ll*16*a*b/(De*De);
-
-  sv('cmp-d50-b',   fm(d50_b,2)+' µm');  sv('cmp-d50-ll',   fm(dpc_ll,2)+' µm');
-  sv('cmp-dp-b',    fm(dP_b,0)+' Pa');   sv('cmp-dp-ll',    fm(dP_ll,0)+' Pa');
-  sv('cmp-dp-mm-b', fm(dP_b/9.81,1)+' mmH₂O'); sv('cmp-dp-mm-ll',fm(dP_ll/9.81,1)+' mmH₂O');
-  sv('cmp-vi-b',    fm(uCe,2)+' m/s');  sv('cmp-vi-ll',    fm(vi_ll,2)+' m/s');
+  sv('cmp-d50-b',   fm(m.x50,2)+' µm');  sv('cmp-d50-ll',   fm(L.d50,2)+' µm');
+  sv('cmp-dp-b',    fm(m.dP,0)+' Pa');   sv('cmp-dp-ll',    fm(L.dP,0)+' Pa');
+  sv('cmp-dp-mm-b', fm(m.dP/9.81,1)+' mmH₂O'); sv('cmp-dp-mm-ll',fm(L.dP/9.81,1)+' mmH₂O');
+  sv('cmp-vi-b',    fm(m.vin,2)+' m/s');  sv('cmp-vi-ll',    fm(L.vi,2)+' m/s');
 
   document.getElementById('compare-results').classList.remove('hidden');
-  drawCmpChart('effCanvasCmp', d50_b, gam, dpc_ll);
+  drawCmpChart('effCanvasCmp', m.x50, gam, L);
 }
 
 // ──────────────────────────────────────────────────
@@ -827,28 +751,22 @@ function drawEff(id, d50, gamma, lineCol, title) {
   const pts = logRange(0.1,500,100).map(x => ({
     x, y: (1/(1+Math.pow(d50/x,gamma)))*100
   }));
-  renderChart(id,[{pts,color:lineCol,label:'Bohnet',d50}],title);
+  renderChart(id,[{pts,color:lineCol,label:'Barth–Muschelknautz',d50}],title);
 }
 
-function drawEffLL(id, dpc, title) {
-  const pts = logRange(0.1,500,100).map(x => {
-    const r = x/dpc;
-    return {x, y: Math.min(100,Math.max(0,(1-Math.exp(-0.6931*r*r))*100))};
-  });
-  renderChart(id,[{pts,color:'#555',label:'L&L',d50:dpc}],title);
+function drawEffLL(id, L, title) {
+  const pts = logRange(0.1,500,100).map(x => ({x, y: L.eta(x)*100}));
+  renderChart(id,[{pts,color:'#555',label:'L&L',d50:L.d50}],title);
 }
 
-function drawCmpChart(id, d50_b, gam, dpc_ll) {
+function drawCmpChart(id, d50_b, gam, L) {
   const pts_b  = logRange(0.1,500,100).map(x => ({x,y:(1/(1+Math.pow(d50_b/x,gam)))*100}));
-  const pts_ll = logRange(0.1,500,100).map(x => {
-    const r=x/dpc_ll; return {x,y:Math.min(100,Math.max(0,(1-Math.exp(-0.6931*r*r))*100))};
-  });
+  const pts_ll = logRange(0.1,500,100).map(x => ({x,y:L.eta(x)*100}));
   renderChart(id,
-    [{pts:pts_b, color:'#222',label:'Bohnet (1997)',d50:d50_b},
-     {pts:pts_ll,color:'#888',label:'Leith & Licht', d50:dpc_ll}],
+    [{pts:pts_b, color:'#222',label:'Barth–Muschelknautz',d50:d50_b},
+     {pts:pts_ll,color:'#888',label:'Leith & Licht', d50:L.d50}],
     'Grade Efficiency Comparison');
 }
-
 function renderChart(id, series, title) {
   const cv = document.getElementById(id);
   if (!cv) return;
@@ -953,5 +871,6 @@ function logRange(mn,mx,n){
 
 window.addEventListener('load', () => { updateGeoDims(); });
 </script>
+<script src="../tool-kit.js"></script>
 </body>
 </html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fan & System Curve</title>
+  <link rel="stylesheet" href="../Notes-styles.css" />
+  <style>.main-container{max-width:1400px} .page-note{font-size:12.5px;color:#666;margin:0 0 16px;padding:10px 14px;background:#f9f9f9;border-left:4px solid #888;border-radius:0 4px 4px 0}</style>
+</head>
+<body>
+<nav class="top-navbar">
+  <div class="navbar-left">Fan &amp; System Curve</div>
+  <div class="navbar-right">
+    <button onclick='location.href = "../secret.html"'>Home</button>
+  </div>
+</nav>
+<div class="main-container">
+  <p class="page-note">Fan operating point on the system curve, with density correction, fan laws and damper effect.</p>
+<div class="tk-tabs" data-group="main"><button class="active" data-pane="calc">Calculator</button><button data-pane="docs">Terminology &amp; Formulae</button></div><div class="tk-pane active" data-group="main" data-pane="calc"><div class="tk-wrap"><div><div class="tk-card"><h3>Inputs</h3><div class="tk-sub">System</div><div class="tk-f"><label for="Qd">Duty flow (actual)</label><input id="Qd" type="number" step="any" value=""/><span class="u">m³/h</span></div><div class="tk-f"><label for="Pd">Duty static pressure</label><input id="Pd" type="number" step="any" value=""/><span class="u">Pa</span></div><div class="tk-f" title="Pressure loss that does not change with flow, e.g. a filter cake held at set ΔP, or a static head"><label for="Pfix">Fixed part of system ΔP</label><input id="Pfix" type="number" step="any" value=""/><span class="u">Pa</span></div><div class="tk-f"><label for="damp">Damper / extra resistance</label><input id="damp" type="range" min="0" max="300" value="0" step="5"/><span class="u" id="dampv">0 %</span></div><div style="margin:-2px 0 8px;text-align:right"><button id="dplay" type="button" style="border:1px solid #bbb;background:#fff;border-radius:4px;padding:4px 10px;cursor:pointer;font-size:12.5px">▶ Animate damper closing</button></div><div class="tk-sub">Air</div><div class="tk-f"><label for="T">Air temperature</label><input id="T" type="number" step="any" value=""/><span class="u">°C</span></div><div class="tk-f" title="Pune ≈ 560 m"><label for="alt">Site altitude <span style="font-weight:400;color:#888">(blank = 560)</span></label><input id="alt" type="number" step="any" value="" data-opt="560"/><span class="u">m</span></div><div class="tk-sub">Fan curve</div><div class="tk-f"><label for="src">Curve</label><select id="src" class="wide"><option value="gen" selected>Generic backward-curved, BEP at duty</option><option value="user">My fan curve (below)</option></select></div><div class="tk-f"><label for="n0">Curve speed</label><input id="n0" type="number" step="any" value=""/><span class="u">rpm</span></div><div class="tk-f"><label for="n1">Operating speed</label><input id="n1" type="number" step="any" value=""/><span class="u">rpm</span></div><div class="tk-f" style="grid-template-columns:1fr"><label for="curve">My curve at standard air 1.2 kg/m³: Q m³/h, Ps Pa, static eff % (one point per line)</label><textarea id="curve" rows="7" style="width:100%;font-family:monospace;font-size:12px">0, 3100, 0
+4000, 3150, 52
+8000, 3050, 72
+12000, 2750, 80
+15000, 2300, 78
+18000, 1650, 68
+20000, 1100, 55</textarea></div><div class="tk-f"><label for="etam">Motor + drive efficiency <span style="font-weight:400;color:#888">(blank = 0.9)</span></label><input id="etam" type="number" step="any" value="" data-opt="0.9"/><span class="u">–</span></div></div></div><div><div class="tk-card"><h3>Results</h3><div class="tk-res" id="kpis"></div><div id="msgs" style="margin-top:10px"></div></div><div class="tk-card"><h3>Fan and system curves</h3><div class="tk-chart" id="ch1"></div></div></div></div></div><div class="tk-pane" data-group="main" data-pane="docs"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>Fan curve</b>: The pressure a fan develops at each flow rate for a given speed and impeller. It is a property of the fan, from the maker’s test data.</div><div style="margin:0 0 9px"><b>System curve</b>: The pressure the ducting, filters and equipment need at each flow rate. For turbulent flow it rises roughly with flow squared.</div><div style="margin:0 0 9px"><b>Operating point</b>: Where the fan curve and the system curve cross. The fan always runs here; changing the damper, speed or system moves the point.</div><div style="margin:0 0 9px"><b>Static vs total pressure</b>: Static pressure is the pressure exerted on the duct walls; total pressure adds the velocity pressure ½ρv². Fan ratings state which one they use.</div><div style="margin:0 0 9px"><b>Fan laws</b>: For a given fan, flow varies with speed, pressure with speed squared and power with speed cubed.</div><div style="margin:0 0 9px"><b>Damper control</b>: A damper adds resistance to make the system curve steeper and reduce flow. It is simple but wastes energy compared with speed control by VFD.</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>Q</b></td><td>Volume flow at actual conditions</td><td style="white-space:nowrap">m³/h</td></tr><tr><td style="white-space:nowrap"><b>P<sub>s</sub></b></td><td>Fan static pressure</td><td style="white-space:nowrap">Pa</td></tr><tr><td style="white-space:nowrap"><b>Duty point</b></td><td>Flow and pressure the system needs</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>P<sub>fixed</sub></b></td><td>Part of system resistance independent of flow (static head, filter at set ΔP)</td><td style="white-space:nowrap">Pa</td></tr><tr><td style="white-space:nowrap"><b>K</b></td><td>System resistance coefficient</td><td style="white-space:nowrap">Pa/(m³/h)²</td></tr><tr><td style="white-space:nowrap"><b>Damper %</b></td><td>Extra system resistance added by closing a damper (K × (1 + %))</td><td style="white-space:nowrap">%</td></tr><tr><td style="white-space:nowrap"><b>ρ</b></td><td>Air density at site</td><td style="white-space:nowrap">kg/m³</td></tr><tr><td style="white-space:nowrap"><b>P<sub>b</sub></b></td><td>Barometric pressure at altitude</td><td style="white-space:nowrap">Pa</td></tr><tr><td style="white-space:nowrap"><b>n<sub>0</sub>, n<sub>1</sub></b></td><td>Speed of the published curve, operating speed</td><td style="white-space:nowrap">rpm</td></tr><tr><td style="white-space:nowrap"><b>η<sub>s</sub></b></td><td>Fan static efficiency</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>Operating point</b></td><td>Intersection of the fan curve and the system curve</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>Surge / unstable region</b></td><td>Left of the pressure peak, where the curve rises with flow</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>BEP</b></td><td>Best efficiency point</td><td style="white-space:nowrap">–</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">Air density</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>P<sub>b</sub> = 101325 (1 − 2.25577·10⁻⁵ h)<sup>5.25588</sup></code> (h in m)</li><li style="margin-bottom:6px"><code>ρ = P<sub>b</sub> / (287.05 (T + 273.15))</code></li></ol></div><div class="tk-sub">System curve</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>ΔP<sub>sys</sub> = P<sub>fixed</sub> + K Q²</code></li><li style="margin-bottom:6px"><code>K = (P<sub>duty</sub> − P<sub>fixed</sub>) / Q<sub>duty</sub>²</code></li><li style="margin-bottom:6px"><code>K<sub>damper</sub> = K (1 + damper%/100)</code></li></ol></div><div class="tk-sub">Fan laws</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>Q₂ = Q₁ (n₂/n₁)</code></li><li style="margin-bottom:6px"><code>P₂ = P₁ (n₂/n₁)² (ρ₂/ρ₁)</code></li><li style="margin-bottom:6px"><code>Power₂ = Power₁ (n₂/n₁)³ (ρ₂/ρ₁)</code></li><li style="margin-bottom:6px">Curves are entered at 1.2 kg/m³ and scaled by ρ/1.2</li></ol></div><div class="tk-sub">Operating point and power</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px">Solve <code>P<sub>fan</sub>(Q) = ΔP<sub>sys</sub>(Q)</code> by bisection</li><li style="margin-bottom:6px"><code>Shaft power = Q P<sub>s</sub> / η<sub>s</sub></code> (Q in m³/s)</li><li style="margin-bottom:6px"><code>Motor = next IEC size ≥ 1.15 × shaft power / η<sub>drive</sub></code></li><li style="margin-bottom:6px">Speed for duty: find n where the scaled curve passes through the duty point</li></ol></div><div class="tk-sub">Generic curve (when no supplier curve)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px">Backward-curved shape, relative to BEP: P/P<sub>BEP</sub> = 1.25, 1.27, 1.25, 1.20, 1.11, 1.00, 0.82, 0.55, 0.30 at Q/Q<sub>BEP</sub> = 0, 0.2 … 1.55; peak static efficiency 78 %</li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">Damper control moves the operating point up the fan curve (less flow, more pressure); speed control moves it down the system curve and saves far more power (power ∝ n³).</div></div></div></div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyAnM5WNhE7bZ0pX8eLnLYeR1XM2G6oPAdU",
+    authDomain: "personal-workspace-d39d0.firebaseapp.com",
+    projectId: "personal-workspace-d39d0",
+    appId: "1:452604878835:web:58eca163a927aa6d16fc86"
+  };
+  const auth = getAuth(initializeApp(firebaseConfig));
+  onAuthStateChanged(auth, (user) => {
+    if (!user) window.location.href = "../login.html";
+  });
+</script>
+<script src="../tool-kit.js"></script>
+<script>
+
+const IEC=[0.37,0.55,0.75,1.1,1.5,2.2,3,4,5.5,7.5,11,15,18.5,22,30,37,45,55,75,90,110,132,160,200,250,315];
+const GP=[[0,1.25],[0.2,1.27],[0.4,1.25],[0.6,1.2],[0.8,1.11],[1,1],[1.2,0.82],[1.4,0.55],[1.55,0.3]], GE=[[0,0],[0.2,.45],[0.4,.7],[0.6,.87],[0.8,.97],[1,1],[1.2,.95],[1.4,.8],[1.55,.6]];
+const lerp=(t,x)=>{ if(x<=t[0][0]) return t[0][1]; for(let i=1;i<t.length;i++) if(x<=t[i][0]) return t[i-1][1]+(t[i][1]-t[i-1][1])*(x-t[i-1][0])/(t[i][0]-t[i-1][0]); return NaN; };
+function run(){
+  const Qd=TK.v('Qd'),Pd=TK.v('Pd'),Pfix=Math.min(TK.v('Pfix'),Pd*0.99),damp=TK.v('damp'),T=TK.v('T'),alt=TK.v('alt'),n0=TK.v('n0'),n1=TK.v('n1'),etam=TK.v('etam');
+  document.getElementById('dampv').textContent=damp+' %';
+  const Pb=101325*Math.pow(1-2.25577e-5*alt,5.25588), rho=TK.rhoAir(T,Pb), dr=rho/1.2;
+  let pts;
+  if(TK.s('src')==='gen'){ pts=GP.map((p,i)=>[p[0]*Qd,p[1]*Pd/dr,GE[i][1]*78]); } // generic at n0, std air, BEP = duty (at site density)
+  else pts=TK.s('curve').split('\n').map(l=>l.split(',').map(Number)).filter(a=>a.length>=3&&a.every(isFinite)).sort((a,b)=>a[0]-b[0]);
+  if(pts.length<3) return;
+  const r=n1/n0, PQ=pts.map(p=>[p[0],p[1]]), EQ=pts.map(p=>[p[0],p[2]]);
+  const fanP=(Q,rr)=>{const v=lerp(PQ,Q/rr);return isFinite(v)?v*rr*rr*dr:-1e9;}, fanE=(Q,rr)=>lerp(EQ,Q/rr);
+  const K0=(Pd-Pfix)/(Qd*Qd), K=K0*(1+damp/100), sysP=Q=>Pfix+K*Q*Q;
+  // operating point: bisection on fan - system
+  const Qmax=pts[pts.length-1][0]*r; let lo=0, hi=Qmax, op=null;
+  const solve=KK=>{let a=0,b=Qmax*0.9999;const sp=Q=>Pfix+KK*Q*Q;if(!(fanP(a,r)-sp(a)>0&&fanP(b,r)-sp(b)<0))return null;for(let i=0;i<60;i++){const m=(a+b)/2;(fanP(m,r)-sp(m)>0)?a=m:b=m;}const q=(a+b)/2;return [q,sp(q)];};
+  const trail=[];for(let dd=0;dd<=300;dd+=15){const o=solve(K0*(1+dd/100));if(o)trail.push(o);}
+  if(fanP(lo,r)-sysP(lo)>0 && fanP(hi*0.9999,r)-sysP(hi*0.9999)<0){ for(let i=0;i<80;i++){const mid=(lo+hi)/2; (fanP(mid,r)-sysP(mid)>0)?lo=mid:hi=mid;} op=(lo+hi)/2; }
+  // speed for duty at damper 0
+  let rl=0.3, rh=2.5, rd=null; const g=rr=>fanP(Qd,rr)-Pd; if(g(rl)<0&&g(rh)>0){ for(let i=0;i<80;i++){const m=(rl+rh)/2; g(m)>0?rh=m:rl=m;} rd=(rl+rh)/2; }
+  let k='';
+  if(op){ const Po=sysP(op), eo=fanE(op,r)/100, Pw=op/3600*Po/Math.max(eo,0.05), mot=IEC.find(x=>x>=Pw/1000*1.15/etam)||NaN;
+    k+=TK.kpi('Operating flow',TK.fmt(op,0),'m³/h',Math.abs(op/Qd-1)<0.05?'ok':'')+TK.kpi('Operating pressure',TK.fmt(Po,0),'Pa')+TK.kpi('Static efficiency',TK.fmt(eo*100,0),'%')+
+       TK.kpi('Shaft power',TK.fmt(Pw/1000,2),'kW')+TK.kpi('Motor (IEC, +15 %)',TK.fmt(mot,2),'kW');
+  } else k+=TK.kpi('Operating point','none','','bad');
+  k+=TK.kpi('Site air density',TK.fmt(rho,3),'kg/m³')+TK.kpi('Speed for duty',rd?TK.fmt(rd*n0,0):'–','rpm');
+  TK.set('kpis',k);
+  let m=''; if(!op) m+=TK.msg('Fan curve does not cross the system curve: the fan cannot deliver this system at the chosen speed.','e');
+  else { const qn=op/r/pts[pts.length-1][0]; const ipk=PQ.reduce((a,p,i)=>p[1]>PQ[a][1]?i:a,0);
+    if(op/r<PQ[ipk][0]) m+=TK.msg('Operating point is left of the pressure peak: unstable region (surge / hunting). Choose a smaller fan or reduce damper throttling.','e');
+    if(fanE(op,r)<0.85*Math.max(...EQ.map(e=>e[1]))) m+=TK.msg('Operating point is well away from best efficiency. Check fan selection or use speed control instead of a damper.','w'); }
+  if(rd&&(rd*n0>n0*1.1)) m+=TK.msg(`Duty needs ${TK.fmt(rd*n0,0)} rpm, more than 10 % above curve speed: check the impeller tip-speed limit with the supplier.`,'w');
+  TK.set('msgs',m);
+  const fs=[],ss=[],es=[];for(let i=0;i<=60;i++){const Q=Qmax*i/60;fs.push([Q,fanP(Q,r)]);ss.push([Q,sysP(Q)]);}
+  const ser=[{pts:fs,color:'#2c6fbb',label:`Fan @ ${n1} rpm`},{pts:ss,color:'#c0392b',label:'System'}];
+  if(damp>0) ser.push({pts:fs.map(p=>[p[0],Pfix+K0*p[0]*p[0]]),color:'#c0392b',dash:'5 4',label:'System, damper open'});
+  if(rd&&Math.abs(rd-r)>0.01) ser.push({pts:fs.map(p=>[p[0]*rd/r,fanP(p[0]*rd/r,rd)]),color:'#2c6fbb',dash:'5 4',label:`Fan @ ${TK.fmt(rd*n0,0)} rpm`});
+  if(trail.length>1) ser.push({pts:trail,color:'#b85c00',dots:true});
+  TK.chart('ch1',ser,{xlab:'Flow (m³/h, actual)',ylab:'Static pressure (Pa)',ymin:0,marks:(op?[{x:op,y:sysP(op),label:'operating'}]:[]).concat([{x:Qd,y:Pd,label:'duty',color:'#2d6a2d',below:true}])});
+}
+TK.bind(run);
+let anim=null;
+document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('dplay'),sl=document.getElementById('damp');let dir=1;
+  b.addEventListener('click',()=>{ if(anim){cancelAnimationFrame(anim);anim=null;b.textContent='▶ Animate damper closing';return;}
+    b.textContent='❚❚ Stop'; let last=0; const step=ts=>{const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;let v=+sl.value+dir*dt*60;if(v>=300){v=300;dir=-1;}if(v<=0){v=0;dir=1;}sl.value=v;run();anim=requestAnimationFrame(step);}; anim=requestAnimationFrame(step);});});
+
+</script>
+</body>
+</html>

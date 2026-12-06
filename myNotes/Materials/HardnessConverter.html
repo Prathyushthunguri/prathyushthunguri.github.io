@@ -6,92 +6,143 @@
   <title>Hardness Converter</title>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+  <link rel="stylesheet" href="../Notes-styles.css" />
   <style>
-    *{box-sizing:border-box;margin:0;padding:0;}
-    body{font-family:'Segoe UI',Arial,sans-serif;background:#e0e0e0;display:flex;justify-content:center;padding:24px 12px;min-height:100vh;}
-    .top-navbar {
-      position: fixed; top: 0; width: 100%;
-      background-color: #222; color: #fff;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 20px; z-index: 1000;
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 24px 12px;
     }
-    .navbar-left { font-size: 20px; font-weight: bold; }
-    .navbar-right button {
-      background: #444; color: white; border: none;
-      padding: 8px 14px; margin-left: 10px; cursor: pointer; font-size: 14px;
+    @media (max-width: 768px) { body { display: block; padding: 0; } }
+    .card {
+      width: 100%;
+      max-width: 860px;
+      border: 1px solid #aaa;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.18);
+      display: flex;
+      flex-direction: column;
+      margin: calc(var(--nav-h) + 16px) auto 24px;
+      padding: 0;
+      border-radius: 0;
     }
-    .navbar-right button:hover { background-color: #666; }
-    .card{background:#fff;width:100%;max-width:860px;border:1px solid #aaa;box-shadow:0 3px 12px rgba(0,0,0,0.18);display:flex;flex-direction:column;}
-
-    .card-header{background:#f2f2f2;border-bottom:2px solid #bbb;padding:12px 18px 10px;}
-    .card-header h1{font-size:16px;font-weight:700;color:#111;}
-    .card-header p{font-size:11px;color:#555;margin-top:3px;}
-
-    .body{padding:20px 18px;display:flex;flex-direction:column;gap:18px;}
-
-    /* Input section */
-    .input-section{background:#f8f8f8;border:1px solid #ddd;border-radius:6px;padding:16px;}
-    .input-section h3{font-size:12px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px;}
-    .input-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;}
-    .input-group{display:flex;flex-direction:column;gap:4px;flex:1;min-width:120px;}
-    .input-group label{font-size:11px;font-weight:600;color:#555;text-transform:uppercase;letter-spacing:.5px;}
-    .input-group select, .input-group input{
-      border:1px solid #bbb;border-radius:3px;padding:8px 10px;
-      font-size:13px;font-weight:600;color:#111;background:#fff;outline:none;
+    .card-header {
+      background: #f2f2f2; border-bottom: 2px solid #bbb; padding: 12px 18px 10px;
     }
-    .input-group select{
-      background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5'%3E%3Cpath fill='%23555' d='M4.5 5L0 0h9z'/%3E%3C/svg%3E") no-repeat right 8px center;
-      appearance:none;padding-right:26px;cursor:pointer;
+    .card-header h1 { font-size: 16px; font-weight: 700; color: #111; margin: 0; }
+    .card-header p { font-size: 11px; color: #555; margin-top: 3px; }
+
+    .body { padding: 20px 18px; display: flex; flex-direction: column; gap: 18px; }
+
+    .input-section {
+      background: #f8f8f8; border: 1px solid #ddd; border-radius: 6px; padding: 16px;
     }
-    .input-group input:focus, .input-group select:focus{border-color:#3a80d2;}
-    .clear-btn{
-      background:#888;color:#fff;border:none;border-radius:4px;
-      padding:9px 14px;font-size:12px;font-weight:600;cursor:pointer;
-      align-self:flex-end;
+    .input-section h3 {
+      font-size: 12px; font-weight: 700; color: #333;
+      text-transform: uppercase; letter-spacing: .6px; margin-bottom: 12px;
     }
-    .clear-btn:hover{background:#666;}
-
-    /* Results */
-    .results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;}
-    .result-card{
-      border:1px solid #ddd;border-radius:6px;padding:14px 14px 12px;
-      background:#fff;position:relative;overflow:hidden;
-      transition:box-shadow .15s;
+    .input-row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+    .input-group { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 120px; }
+    .input-group label {
+      font-size: 11px; font-weight: 600; color: #555;
+      text-transform: uppercase; letter-spacing: .5px;
+      border: none; background: transparent; padding: 0;
     }
-    .result-card.active{border-color:#2c5f8a;box-shadow:0 0 0 2px rgba(44,95,138,.15);}
-    .result-card.source{border-color:#e07b00;background:#fffbf5;}
-    .result-card .scale-name{font-size:11px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.8px;margin-bottom:2px;}
-    .result-card .scale-full{font-size:10px;color:#888;margin-bottom:8px;}
-    .result-card .val{font-size:26px;font-weight:700;color:#111;font-family:'Courier New',monospace;line-height:1;}
-    .result-card .val.na{font-size:13px;color:#bbb;font-family:inherit;font-weight:400;margin-top:6px;}
-    .result-card .range-bar{height:5px;background:#eee;border-radius:3px;margin-top:10px;overflow:hidden;}
-    .result-card .range-fill{height:100%;background:#2c5f8a;border-radius:3px;transition:width .4s;}
-    .result-card.source .range-fill{background:#e07b00;}
-    .result-card .range-label{font-size:9.5px;color:#aaa;margin-top:3px;}
+    .input-group select, .input-group input {
+      border: 1px solid #bbb; border-radius: 3px; padding: 8px 10px;
+      font-size: 13px; font-weight: 600; color: #111; background: #fff; outline: none;
+    }
+    .input-group select {
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5'%3E%3Cpath fill='%23555' d='M4.5 5L0 0h9z'/%3E%3C/svg%3E") no-repeat right 8px center;
+      appearance: none; padding-right: 26px; cursor: pointer;
+    }
+    .input-group input:focus, .input-group select:focus { border-color: #3a80d2; }
+    .clear-btn {
+      background: #888; color: #fff; border: none; border-radius: 4px;
+      padding: 9px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
+      align-self: flex-end;
+    }
+    .clear-btn:hover { background: #666; }
 
-    /* Comparison bar */
-    .compare-section{background:#f8f8f8;border:1px solid #ddd;border-radius:6px;padding:14px 16px;}
-    .compare-section h3{font-size:12px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px;}
-    .bar-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
-    .bar-label{width:52px;font-size:11px;font-weight:700;color:#444;text-align:right;flex-shrink:0;}
-    .bar-track{flex:1;height:18px;background:#eee;border-radius:3px;overflow:hidden;position:relative;}
-    .bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;justify-content:flex-end;padding-right:5px;transition:width .5s;}
-    .bar-fill span{font-size:10px;color:#fff;font-weight:700;white-space:nowrap;}
-    .bar-unit{width:55px;font-size:10px;color:#888;flex-shrink:0;}
+    .results-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;
+    }
+    .result-card {
+      border: 1px solid #ddd; border-radius: 6px; padding: 14px 14px 12px;
+      background: #fff; position: relative; overflow: hidden;
+      transition: box-shadow .15s;
+    }
+    .result-card.active { border-color: #2c5f8a; box-shadow: 0 0 0 2px rgba(44,95,138,.15); }
+    .result-card.source { border-color: #e07b00; background: #fffbf5; }
+    .result-card .scale-name {
+      font-size: 11px; font-weight: 700; color: #555;
+      text-transform: uppercase; letter-spacing: .8px; margin-bottom: 2px;
+    }
+    .result-card .scale-full { font-size: 10px; color: #888; margin-bottom: 8px; }
+    .result-card .val {
+      font-size: 26px; font-weight: 700; color: #111;
+      font-family: var(--font-mono); line-height: 1;
+    }
+    .result-card .val.na {
+      font-size: 13px; color: #bbb; font-family: inherit; font-weight: 400; margin-top: 6px;
+    }
+    .result-card .range-bar {
+      height: 5px; background: #eee; border-radius: 3px; margin-top: 10px; overflow: hidden;
+    }
+    .result-card .range-fill {
+      height: 100%; background: #2c5f8a; border-radius: 3px; transition: width .4s;
+    }
+    .result-card.source .range-fill { background: #e07b00; }
+    .result-card .range-label { font-size: 9.5px; color: #aaa; margin-top: 3px; }
 
-    /* Material examples */
-    .examples-section{background:#f8f8f8;border:1px solid #ddd;border-radius:6px;padding:14px 16px;}
-    .examples-section h3{font-size:12px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;}
-    .examples-table{width:100%;border-collapse:collapse;font-size:11.5px;}
-    .examples-table th{padding:5px 8px;text-align:left;background:#eee;border-bottom:1px solid #ccc;font-size:10.5px;color:#444;font-weight:700;}
-    .examples-table td{padding:5px 8px;border-bottom:1px solid #f0f0f0;color:#333;}
-    .examples-table tr:last-child td{border-bottom:none;}
-    .examples-table tr.highlight{background:#fffbf5;}
-    .examples-table tr.highlight td{font-weight:600;}
-    .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle;}
+    .compare-section {
+      background: #f8f8f8; border: 1px solid #ddd; border-radius: 6px; padding: 14px 16px;
+    }
+    .compare-section h3 {
+      font-size: 12px; font-weight: 700; color: #333;
+      text-transform: uppercase; letter-spacing: .6px; margin-bottom: 12px;
+    }
+    .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .bar-label {
+      width: 52px; font-size: 11px; font-weight: 700; color: #444; text-align: right; flex-shrink: 0;
+    }
+    .bar-track {
+      flex: 1; height: 18px; background: #eee; border-radius: 3px; overflow: hidden; position: relative;
+    }
+    .bar-fill {
+      height: 100%; border-radius: 3px; display: flex; align-items: center;
+      justify-content: flex-end; padding-right: 5px; transition: width .5s;
+    }
+    .bar-fill span { font-size: 10px; color: #fff; font-weight: 700; white-space: nowrap; }
+    .bar-unit { width: 55px; font-size: 10px; color: #888; flex-shrink: 0; }
 
-    .card-footer{background:#f0f0f0;border-top:2px solid #bbb;padding:5px 14px;font-size:10px;color:#777;display:flex;justify-content:space-between;}
-    .note{font-size:10px;color:#888;font-style:italic;margin-top:4px;}
+    .examples-section {
+      background: #f8f8f8; border: 1px solid #ddd; border-radius: 6px; padding: 14px 16px;
+    }
+    .examples-section h3 {
+      font-size: 12px; font-weight: 700; color: #333;
+      text-transform: uppercase; letter-spacing: .6px; margin-bottom: 10px;
+    }
+    .examples-table { width: 100%; border-collapse: collapse; font-size: 11.5px; box-shadow: none; margin: 0; }
+    .examples-table th {
+      padding: 5px 8px; text-align: left; background: #eee;
+      border-bottom: 1px solid #ccc; font-size: 10.5px; color: #444; font-weight: 700;
+    }
+    .examples-table td { padding: 5px 8px; border-bottom: 1px solid #f0f0f0; color: #333; }
+    .examples-table tr:last-child td { border-bottom: none; }
+    .examples-table tr.highlight { background: #fffbf5; }
+    .examples-table tr.highlight td { font-weight: 600; }
+    .dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      margin-right: 4px; vertical-align: middle;
+    }
+
+    .card-footer {
+      background: #f0f0f0; border-top: 2px solid #bbb;
+      padding: 5px 14px; font-size: 10px; color: #777;
+      display: flex; justify-content: space-between;
+    }
+    .note { font-size: 10px; color: #888; font-style: italic; margin-top: 4px;
+      background: transparent; border: none; padding: 0; border-radius: 0; }
   </style>
 </head>
 <body>
@@ -104,6 +155,8 @@
     <button onclick="location.href='../secret.html'">Home</button>
   </div>
   </nav>
+<div style="max-width:960px;width:100%;box-sizing:border-box;padding:0 8px;margin:calc(var(--nav-h,56px) + 16px) auto 24px"><style>.tk-pane[data-group=ref]>.card{margin-top:0!important;margin-bottom:0!important}</style>
+<div class="tk-tabs" data-group="ref"><button class="active" data-pane="calc">Calculator</button><button data-pane="docs">Terminology &amp; Formulae</button></div><div class="tk-pane active" data-group="ref" data-pane="calc">
 <div class="card">
   <div class="card-header">
     <h1>Hardness Conversion Tool</h1>
@@ -242,7 +295,7 @@
           <tr><td><span class="dot" style="background:#888"></span>Mild steel (A36)</td><td>—</td><td>120–160</td><td>120–160</td><td>4</td><td>Structural</td></tr>
           <tr><td><span class="dot" style="background:#aaa"></span>SS 304 (annealed)</td><td>—</td><td>160–200</td><td>150–190</td><td>5–6</td><td>General piping</td></tr>
           <tr><td><span class="dot" style="background:#888"></span>SS 316L</td><td>—</td><td>170–210</td><td>160–200</td><td>5–6</td><td>Corrosive service</td></tr>
-          <tr><td><span class="dot" style="background:#666"></span>Carbon steel (norm.)</td><td>10–25</td><td>200–280</td><td>190–270</td><td>5–6</td><td>Pressure vessels</td></tr>
+          <tr><td><span class="dot" style="background:#666"></span>Carbon steel (norm.)</td><td>— (HRB 75–90)</td><td>140–200</td><td>135–190</td><td>4–5</td><td>Pressure vessels</td></tr>
           <tr><td><span class="dot" style="background:#555"></span>Alloy steel (Q&T)</td><td>28–40</td><td>280–390</td><td>270–370</td><td>6</td><td>High-pressure fittings</td></tr>
           <tr><td><span class="dot" style="background:#444"></span>Tool steel (D2)</td><td>55–62</td><td>600–750</td><td>550–650</td><td>7–8</td><td>Dies, cutting tools</td></tr>
           <tr><td><span class="dot" style="background:#333"></span>HSS (M2)</td><td>62–65</td><td>750–850</td><td>—</td><td>7–8</td><td>Drill bits, cutting</td></tr>
@@ -260,6 +313,8 @@
   </div>
 </div>
 
+</div><div class="tk-pane" data-group="ref" data-pane="docs"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>Hardness</b>: A material’s resistance to permanent indentation. Different tests use different indenters and loads, so the numbers are not directly equal.</div><div style="margin:0 0 9px"><b>Vickers (HV), Brinell (HB), Rockwell (HRC, HRB)</b>: Vickers uses a diamond pyramid and suits all hardnesses; Brinell uses a ball and suits softer metals and castings; Rockwell measures indentation depth and is quickest for production checks.</div><div style="margin:0 0 9px"><b>Conversion</b>: Conversions between scales are empirical (ASTM E140) and approximate. They are reliable only for steels within each scale’s range.</div><div style="margin:0 0 9px"><b>Tensile strength from hardness</b>: For carbon and low-alloy steels, UTS ≈ 3.3 × HB (MPa) as a rough estimate.</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>HV</b></td><td>Vickers hardness (136° diamond pyramid)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>HB</b></td><td>Brinell hardness (10 mm ball; tungsten-carbide ball above 450 HB)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>HRC</b></td><td>Rockwell C (diamond cone, 150 kgf)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>HRB</b></td><td>Rockwell B (1/16" ball, 100 kgf)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>HK</b></td><td>Knoop hardness (elongated pyramid, thin parts and coatings)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>HS</b></td><td>Shore scleroscope (rebound)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>Mohs</b></td><td>Scratch-hardness scale 1 (talc) – 10 (diamond)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>F</b></td><td>Test load</td><td style="white-space:nowrap">kgf</td></tr><tr><td style="white-space:nowrap"><b>d</b></td><td>Mean indentation diagonal (HV) or diameter (HB)</td><td style="white-space:nowrap">mm</td></tr><tr><td style="white-space:nowrap"><b>D</b></td><td>Brinell ball diameter</td><td style="white-space:nowrap">mm</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">Definitions of each scale</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>HV = 1.8544 F / d²</code></li><li style="margin-bottom:6px"><code>HB = 2F / [π D (D − √(D² − d²))]</code></li><li style="margin-bottom:6px"><code>HRC = 100 − h / 0.002</code>; <code>HRB = 130 − h / 0.002</code> (h = permanent depth increase, mm)</li><li style="margin-bottom:6px"><code>HK = 14.229 F / L²</code> (L = long diagonal, mm)</li></ol></div><div class="tk-sub">How the tool converts</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px">Every input is first converted to HV by linear interpolation in ASTM E140 Table 1 (HRC rows) and Table 2 (HRB rows), then from HV to the other scales the same way</li><li style="margin-bottom:6px">Interpolation uses only rows where that scale has a value</li><li style="margin-bottom:6px">Mohs is interpolated from a separate HV table (approximate)</li></ol></div><div class="tk-sub">Useful approximations (not used in the conversion)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>UTS [MPa] ≈ 3.45 HB</code> (carbon and low-alloy steels)</li><li style="margin-bottom:6px"><code>HV ≈ 1.05 HB</code> below about 350 HB</li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">Conversions are empirical and material-dependent (ASTM E140 applies to non-austenitic steels). Quote the measured scale in specifications.</div></div></div></div>
+</div>
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -284,94 +339,111 @@
 <script>
 /* ══════════════════════════════════════════════════════════
    CONVERSION TABLE — keyed by HV (Vickers) as master scale
-   Source: ASTM E140 Table 1 (steel)
+   Source: ASTM E140 Table 1 (HRC range) and Table 2 (HRB range), non-austenitic steels
    Each entry: [HV, HRC, HRB, HB, HK, HS]
 ══════════════════════════════════════════════════════════ */
 const TABLE = [
-  // HV,   HRC,   HRB,   HB,   HK,   HS
-  [940,  68.0,  null,  null, 920,  97],
-  [900,  67.0,  null,  null, 895,  95],
-  [865,  66.0,  null,  null, 870,  93],
-  [832,  65.0,  null,  null, 846,  91],
-  [800,  64.0,  null,  null, 822,  89],
-  [772,  63.0,  null,  null, 799,  87],
-  [746,  62.0,  null,  null, 776,  85],
-  [720,  61.0,  null,  null, 754,  83],
-  [697,  60.0,  null,  null, 732,  81],
-  [674,  59.0,  null,  null, 710,  79],
-  [653,  58.0,  null,  null, 690,  77],
-  [633,  57.0,  null,  null, 670,  75],
-  [613,  56.0,  null,  null, 650,  73],
-  [595,  55.0,  null,  null, 630,  72],
-  [577,  54.0,  null,  null, 612,  70],
-  [560,  53.0,  null,  null, 594,  68],
-  [544,  52.0,  null,  null, 576,  67],
-  [528,  51.0,  null,  null, 558,  65],
-  [513,  50.0,  null,  null, 542,  64],
-  [498,  49.0,  null,  null, 526,  62],
-  [484,  48.0,  null,  null, 510,  60],
-  [471,  47.0,  null,  null, 495,  59],
-  [458,  46.0,  null,  null, 480,  57],
-  [446,  45.0,  null,  null, 466,  56],
-  [434,  44.0,  null,  null, 452,  54],
-  [423,  43.0,  null,  null, 438,  53],
-  [412,  42.0,  null,  null, 426,  52],
-  [402,  41.0,  null,  null, 414,  50],
-  [392,  40.0,  null,  390, 402,  49],
-  [382,  39.0,  null,  381, 391,  48],
-  [372,  38.0,  null,  371, 380,  47],
-  [363,  37.0,  null,  362, 370,  46],
-  [354,  36.0,  null,  353, 360,  44],
-  [345,  35.0,  null,  344, 351,  43],
-  [336,  34.0,  null,  336, 342,  42],
-  [327,  33.0,  null,  327, 334,  41],
-  [318,  32.0,  null,  318, 326,  40],
-  [310,  31.0,  null,  310, 318,  39],
-  [302,  30.0,  null,  302, 311,  38],
-  [294,  29.0,  null,  294, 304,  37],
-  [286,  28.0,  null,  286, 297,  36],
-  [279,  27.0,  null,  279, 290,  35],
-  [272,  26.0,  null,  272, 284,  34],
-  [266,  25.0,  null,  266, 278,  33],
-  [260,  24.0,  null,  260, 272,  33],
-  [254,  23.0,  null,  254, 266,  32],
-  [248,  22.0,  null,  248, 261,  31],
-  [243,  21.0,  null,  243, 256,  30],
-  [238,  20.0,  null,  238, 251,  30],
-  [230,  null,  100,   230, 243,  29],
-  [222,  null,   99,   222, 235,  28],
-  [213,  null,   98,   213, 225,  27],
-  [204,  null,   97,   204, 215,  26],
-  [196,  null,   96,   196, 206,  25],
-  [188,  null,   95,   188, 197,  24],
-  [180,  null,   94,   180, 188,  23],
-  [173,  null,   93,   173, 180,  22],
-  [166,  null,   92,   166, 173,  22],
-  [160,  null,   91,   160, 166,  21],
-  [154,  null,   90,   154, 159,  20],
-  [148,  null,   89,   148, 153,  null],
-  [143,  null,   88,   143, 147,  null],
-  [138,  null,   87,   138, 142,  null],
-  [133,  null,   86,   133, 137,  null],
-  [128,  null,   85,   128, 132,  null],
-  [124,  null,   84,   124, 127,  null],
-  [120,  null,   83,   120, 122,  null],
-  [116,  null,   82,   116, 118,  null],
-  [112,  null,   81,   112, 115,  null],
-  [109,  null,   80,   109, 111,  null],
-  [106,  null,   79,   106, 108,  null],
-  [103,  null,   78,   103, 105,  null],
-  [100,  null,   77,   100, 102,  null],
+  // HV,   HRC,   HRB,   HB,   HK,   HS   (HB: HRC rows = 10 mm WC ball 3000 kgf; HRB rows ≈ HV, Table 2)
+  [940, 68.0, null, null, 920, 97.0],
+  [900, 67.0, null, null, 895, 95.0],
+  [865, 66.0, null, null, 870, 93.0],
+  [832, 65.0, null, 739, 846, 91.0],
+  [800, 64.0, null, 722, 822, 89.0],
+  [772, 63.0, null, 705, 799, 87.0],
+  [746, 62.0, null, 688, 776, 85.0],
+  [720, 61.0, null, 670, 754, 83.0],
+  [697, 60.0, null, 654, 732, 81.0],
+  [674, 59.0, null, 634, 710, 79.0],
+  [653, 58.0, null, 615, 690, 77.0],
+  [633, 57.0, null, 595, 670, 75.0],
+  [613, 56.0, null, 577, 650, 73.0],
+  [595, 55.0, null, 560, 630, 72.0],
+  [577, 54.0, null, 543, 612, 70.0],
+  [560, 53.0, null, 525, 594, 68.0],
+  [544, 52.0, null, 512, 576, 67.0],
+  [528, 51.0, null, 496, 558, 65.0],
+  [513, 50.0, null, 481, 542, 64.0],
+  [498, 49.0, null, 469, 526, 62.0],
+  [484, 48.0, null, 455, 510, 60.0],
+  [471, 47.0, null, 443, 495, 59.0],
+  [458, 46.0, null, 432, 480, 57.0],
+  [446, 45.0, null, 421, 466, 56.0],
+  [434, 44.0, null, 409, 452, 54.0],
+  [423, 43.0, null, 400, 438, 53.0],
+  [412, 42.0, null, 390, 426, 52.0],
+  [402, 41.0, null, 381, 414, 50.0],
+  [392, 40.0, null, 371, 402, 49.0],
+  [382, 39.0, null, 362, 391, 48.0],
+  [372, 38.0, null, 353, 380, 47.0],
+  [363, 37.0, null, 344, 370, 46.0],
+  [354, 36.0, null, 336, 360, 44.0],
+  [345, 35.0, null, 327, 351, 43.0],
+  [336, 34.0, null, 319, 342, 42.0],
+  [327, 33.0, null, 311, 334, 41.0],
+  [318, 32.0, null, 301, 326, 40.0],
+  [310, 31.0, null, 294, 318, 39.0],
+  [302, 30.0, null, 286, 311, 38.0],
+  [294, 29.0, null, 279, 304, 37.0],
+  [286, 28.0, null, 271, 297, 36.0],
+  [279, 27.0, null, 264, 290, 35.0],
+  [272, 26.0, null, 258, 284, 34.0],
+  [266, 25.0, null, 253, 278, 33.0],
+  [260, 24.0, null, 247, 272, 33.0],
+  [254, 23.0, null, 243, 266, 32.0],
+  [248, 22.0, null, 237, 261, 31.0],
+  [243, 21.0, null, 231, 256, 30.0],
+  [240, null, 100.0, null, null, null],
+  [238, 20.0, null, 226, 251, 30.0],
+  [234, null, 99.0, 234, 246, 30],
+  [228, null, 98.0, 228, 241, 29],
+  [222, null, 97.0, 222, 236, 28],
+  [216, null, 96.0, 216, 231, 27],
+  [210, null, 95.0, 210, 226, 27],
+  [205, null, 94.0, 205, 221, 26],
+  [200, null, 93.0, 200, 216, 26],
+  [195, null, 92.0, 195, 211, 25],
+  [190, null, 91.0, 190, 206, 24],
+  [185, null, 90.0, 185, 201, 24],
+  [180, null, 89.0, 180, 196, 23],
+  [176, null, 88.0, 176, 192, 22],
+  [172, null, 87.0, 172, 188, 22],
+  [169, null, 86.0, 169, 184, 22],
+  [165, null, 85.0, 165, 180, 22],
+  [162, null, 84.0, 162, 176, 21],
+  [159, null, 83.0, 159, 173, 21],
+  [156, null, 82.0, 156, 170, 20],
+  [153, null, 81.0, 153, 167, null],
+  [150, null, 80.0, 150, 164, null],
+  [147, null, 79.0, 147, 161, null],
+  [144, null, 78.0, 144, 158, null],
+  [141, null, 77.0, 141, 155, null],
+  [139, null, 76.0, 139, 152, null],
+  [137, null, 75.0, 137, 150, null],
+  [135, null, 74.0, 135, 147, null],
+  [132, null, 73.0, 132, 145, null],
+  [130, null, 72.0, 130, 143, null],
+  [127, null, 71.0, 127, 141, null],
+  [125, null, 70.0, 125, 139, null],
+  [123, null, 69.0, 123, 137, null],
+  [121, null, 68.0, 121, 135, null],
+  [119, null, 67.0, 119, 133, null],
+  [117, null, 66.0, 117, 131, null],
+  [116, null, 65.0, 116, 129, null],
+  [114, null, 64.0, 114, 127, null],
+  [112, null, 63.0, 112, 125, null],
+  [110, null, 62.0, 110, 124, null],
+  [108, null, 61.0, 108, 122, null],
+  [107, null, 60.0, 107, 120, null],
 ];
 
 // Column indices in TABLE
 const IDX={HV:0,HRC:1,HRB:2,HB:3,HK:4,HS:5};
-const RANGES={HRC:[20,68],HRB:[60,100],HV:[100,940],HB:[100,650],HK:[100,1000],HS:[20,97],Mohs:[1,10]};
+const RANGES={HRC:[20,68],HRB:[60,100],HV:[100,940],HB:[100,740],HK:[100,1000],HS:[20,97],Mohs:[1,10]};
 const NOTES={
   HRC:'HRC range: 20 – 68 (steels, hard materials)',
   HRB:'HRB range: 60 – 100 (softer steels, aluminium)',
   HV:'HV range: 100 – 940+ (universal scale)',
-  HB:'HB range: 100 – 650 (castings, non-heat-treated steels)',
+  HB:'HB range: 107 – 739 (10 mm ball, 3000 kgf; WC ball above 450 HB)',
   HK:'HK range: 100 – 1000 (thin sections, coatings)',
   HS:'Shore range: 20 – 97 (scleroscope)',
   Mohs:'Mohs range: 1 (talc) – 10 (diamond) — qualitative mineral scale'
@@ -413,16 +485,17 @@ function hvToMohs(hv){
   return 10;
 }
 
-/* Linear interpolation in table for a given scale */
+/* Linear interpolation in table for a given scale.
+   Each scale is interpolated only between rows where that scale has a value,
+   so gaps (e.g. HRC rows have no HRB) never break the lookup. */
+function colRows(col){ return TABLE.filter(r=>r[col]!==null); }
 function interpFromHV(hvVal, col){
-  // Find two surrounding rows
-  for(let i=0;i<TABLE.length-1;i++){
-    const r0=TABLE[i], r1=TABLE[i+1];
+  const rows=colRows(col);
+  for(let i=0;i<rows.length-1;i++){
+    const r0=rows[i], r1=rows[i+1];
     if(hvVal<=r0[0]&&hvVal>=r1[0]){
       const t=(hvVal-r0[0])/(r1[0]-r0[0]);
-      const v0=r0[col], v1=r1[col];
-      if(v0===null||v1===null) return null;
-      return v0+(v1-v0)*t;
+      return r0[col]+(r1[col]-r0[col])*t;
     }
   }
   return null;
@@ -431,16 +504,13 @@ function interpFromHV(hvVal, col){
 function scaleToHV(scale, val){
   if(scale==='HV') return val;
   if(scale==='Mohs') return mohsToHV(val);
-  const col=IDX[scale];
-  // Find rows bracketing val
-  for(let i=0;i<TABLE.length-1;i++){
-    const r0=TABLE[i],r1=TABLE[i+1];
-    const v0=r0[col],v1=r1[col];
-    if(v0===null||v1===null) continue;
+  const rows=colRows(IDX[scale]); const col=IDX[scale];
+  for(let i=0;i<rows.length-1;i++){
+    const v0=rows[i][col], v1=rows[i+1][col];
     const lo=Math.min(v0,v1), hi=Math.max(v0,v1);
     if(val>=lo&&val<=hi){
-      const t=(val-v0)/(v1-v0);
-      return r0[0]+(r1[0]-r0[0])*t;
+      const t=(v1===v0)?0:(val-v0)/(v1-v0);
+      return rows[i][0]+(rows[i+1][0]-rows[i][0])*t;
     }
   }
   return null;
@@ -559,5 +629,6 @@ function highlightMaterial(hv){
 
 onScaleChange();
 </script>
+<script src="../tool-kit.js"></script>
 </body>
 </html>

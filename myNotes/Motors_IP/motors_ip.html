@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motors & IP Ratings</title>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+  <link rel="stylesheet" href="../Notes-styles.css" />
+  <style>
+    .main-container { max-width: 1400px; }
+    .page-note {
+      font-size: 12.5px; color: var(--text-dim); margin: 0 0 16px;
+      padding: 10px 14px; background: var(--panel2); border-left: 4px solid #888;
+      border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+    }
+    .filter-row {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 14px;
+    }
+    .filter-row label {
+      display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 4px;
+    }
+    .filter-row input, .filter-row select {
+      padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-xs);
+      font-family: var(--font); font-size: 13px; min-width: 140px; background: #fff;
+    }
+    .filter-row input:focus, .filter-row select:focus {
+      outline: none; border-color: #888; box-shadow: 0 0 0 2px rgba(0,0,0,0.08);
+    }
+    .section-h {
+      font-size: 12px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 1.2px;
+      margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #e0e0e0;
+    }
+    .section-h:first-child { margin-top: 0; }
+    .calc-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; margin-bottom: 16px;
+    }
+    .calc-card {
+      background: var(--panel2); border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm); padding: 14px 16px;
+    }
+    .calc-card .k { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .calc-card .v { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--text-strong); margin-top: 4px; }
+    .calc-card .u { font-size: 11px; color: var(--text-dim); }
+    table.filterable tbody tr.hidden { display: none; }
+
+    .dim-diagram {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      margin: 0 0 16px; align-items: stretch;
+    }
+    .dim-card {
+      background: #fafafa; border: 1px solid #ddd; border-radius: 8px;
+      padding: 10px 12px 8px; flex: 1 1 260px; max-width: 720px;
+    }
+    .dim-card.wide { flex: 1 1 100%; max-width: 920px; }
+    .dim-card img {
+      display: block; width: 100%; height: auto; max-height: 480px;
+      object-fit: contain; background: #fff; border-radius: 4px;
+    }
+    .dim-card .cap {
+      font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.4;
+    }
+    .dim-card .cap strong { color: #222; }
+    .ref-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; margin: 0 0 16px;
+    }
+    .ref-gallery .tile {
+      background: #fafafa; border: 1px solid #ddd; border-radius: 8px;
+      padding: 8px; text-align: center;
+    }
+    .ref-gallery .tile img {
+      width: 100%; height: auto; max-height: 260px; object-fit: contain;
+      background: #fff; border-radius: 4px; display: block;
+    }
+    .ref-gallery .tile .cap {
+      font-size: 11px; color: #555; margin-top: 6px; line-height: 1.35;
+    }
+    .ref-gallery .tile .cap strong { color: #222; }
+
+</style>
+</head>
+<body>
+<nav class="top-navbar">
+  <div class="navbar-left">Motors & IP Ratings</div>
+  <div class="navbar-right">
+    <button onclick='location.href = "../secret.html"'>Home</button>
+  </div>
+</nav>
+<div class="main-container">
+  <p class="page-note">Reference tables from Mini-Tech Pocket Book (Vikas Y. Tawade). Theoretical values — verify against current standards / mill catalogs for critical work.</p>
+
+  <div class="tab-bar">
+    <button class="active" onclick="showTab('motor',this)">Motor Current</button>
+    <button onclick="showTab('ip',this)">IP Ratings</button>
+    <button onclick="showTab('mount',this)">Mounting (IM)</button>
+    <button onclick="showTab('glossary',this)">Terminology &amp; Formulae</button>
+  </div>
+
+  <div class="tab-panel" id="tab-glossary"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>IP rating</b>: The IEC 60529 code for protection of the enclosure. The first digit is protection against solids and dust, the second against water.</div><div style="margin:0 0 9px"><b>Synchronous speed</b>: The speed of the rotating magnetic field, 120 f / poles. An induction motor runs slightly below it.</div><div style="margin:0 0 9px"><b>Slip</b>: The difference between synchronous and actual speed as a percentage. It rises with load.</div><div style="margin:0 0 9px"><b>Efficiency class (IE)</b>: The IEC 60034-30 energy-efficiency grade, IE1 (standard) to IE4 (super premium).</div><div style="margin:0 0 9px"><b>Frame size</b>: The standard IEC dimension (shaft height in mm) that fixes the mounting dimensions of a motor.</div><div style="margin:0 0 9px"><b>Insulation class</b>: The maximum winding temperature the insulation can withstand, such as class F at 155 °C.</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>P</b></td><td>Rated output power</td><td style="white-space:nowrap">kW</td></tr><tr><td style="white-space:nowrap"><b>HP</b></td><td>Horsepower: 1 hp = 0.7457 kW (metric PS = 0.7355 kW)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>V<sub>L</sub></b></td><td>Line voltage (415 V in India)</td><td style="white-space:nowrap">V</td></tr><tr><td style="white-space:nowrap"><b>I<sub>FL</sub></b></td><td>Full-load line current</td><td style="white-space:nowrap">A</td></tr><tr><td style="white-space:nowrap"><b>η</b></td><td>Motor efficiency (IE2/IE3/IE4 classes per IEC 60034-30-1)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>cos φ</b></td><td>Power factor</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>IP xy</b></td><td>Ingress protection (IEC 60529): x = solids 0–6, y = water 0–9</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>IM code</b></td><td>Mounting arrangement (IEC 60034-7): Code I (B3, B5, B14, V1 …) or Code II (IM 1001 …)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>B3 / B5 / B14 / B35</b></td><td>Foot / large flange (FF) / face flange (FT) / foot + flange</td><td style="white-space:nowrap">–</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">Current and torque</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>I<sub>FL</sub> = P × 1000 / (√3 V<sub>L</sub> η cos φ)</code></li><li style="margin-bottom:6px"><code>Input power [kW] = P / η</code></li><li style="margin-bottom:6px"><code>T [N·m] = 9550 P / n</code> (n in rpm)</li><li style="margin-bottom:6px"><code>Synchronous speed n<sub>s</sub> = 120 f / p</code> (p = poles; 1500 rpm for 4-pole at 50 Hz)</li><li style="margin-bottom:6px"><code>Slip s = (n<sub>s</sub> − n)/n<sub>s</sub></code></li></ol></div><div class="tk-sub">Rule of thumb</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px">At 415 V, I<sub>FL</sub> ≈ 1.8–2 A per kW for 4-pole motors above about 5 kW (higher for small motors)</li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">Use the nameplate current for cable and protection sizing (IS 732 / IEC 60364).</div></div></div></div>
+  <div class="tab-panel active" id="tab-motor">
+    <div class="section-h">Approx. Full-Load Current — 415 V, 3φ, 50 Hz</div>
+    <div class="filter-row"><div><label for="motorSearch">Filter kW / HP</label><input id="motorSearch" type="search" placeholder="e.g. 15" oninput="filterTable('motorTable', this.value)" /></div></div>
+    <table id="motorTable" class="filterable"><thead><tr><th>kW</th><th>HP (approx)</th><th>Current (A)</th></tr></thead><tbody id="motorBody"></tbody></table>
+    <div class="note-box" style="margin-top:12px">Rule-of-thumb for cable/starter sizing. Use motor nameplate / IS 325 for final selection.</div>
+  </div>
+
+  <div class="tab-panel" id="tab-ip">
+    <div class="section-h">IP Code — First Digit (solids)</div>
+    <table><thead><tr><th>Digit</th><th>Protection</th><th>Meaning</th></tr></thead><tbody id="ip1Body"></tbody></table>
+    <div class="section-h">IP Code — Second Digit (liquids)</div>
+    <table><thead><tr><th>Digit</th><th>Protection</th><th>Meaning</th></tr></thead><tbody id="ip2Body"></tbody></table>
+  </div>
+
+  <div class="tab-panel" id="tab-mount">
+    <div class="section-h">IEC Motor Mounting Arrangements (IM code)</div>
+<div class="dim-diagram"><div class="dim-card wide"><div class="sketch" data-sketch="motor_im"></div><div class="cap"><strong>IEC 60034-7 mounting codes</strong> (Code I). Blue = large flange (B5 type), green = face / small flange (B14 type)</div></div></div>
+<table>
+      <thead><tr><th>Code</th><th>Also called</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>IM B3</td><td>IM 1001</td><td>Foot mounted, shaft horizontal</td></tr>
+        <tr><td>IM B5</td><td>IM 3001</td><td>Flange mounted (large flange), shaft horizontal</td></tr>
+        <tr><td>IM B14</td><td>IM 3601</td><td>Face / small flange mounted, shaft horizontal</td></tr>
+        <tr><td>IM B35</td><td>IM 2001</td><td>Foot + flange, shaft horizontal</td></tr>
+        <tr><td>IM V1</td><td>IM 3011</td><td>Flange mounted, shaft down (vertical)</td></tr>
+        <tr><td>IM V3</td><td>IM 3031</td><td>Flange mounted, shaft up (vertical)</td></tr>
+        <tr><td>IM V5</td><td>IM 1011</td><td>Foot mounted, shaft down</td></tr>
+        <tr><td>IM V6</td><td>IM 1031</td><td>Foot mounted, shaft up</td></tr>
+        <tr><td>IM V15</td><td>IM 2011</td><td>Foot + flange, shaft down</td></tr>
+        <tr><td>IM V18</td><td>IM 3611</td><td>Face flange, shaft down</td></tr>
+      </tbody>
+    </table>
+    <div class="note-box" style="margin-top:12px">Blue = large flange (B5/V1/V3/V15), green = face/small flange (B14/V18). Confirm bearing / oiling suitability for vertical mounts with the motor manufacturer.</div>
+  </div>
+
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyAnM5WNhE7bZ0pX8eLnLYeR1XM2G6oPAdU",
+    authDomain: "personal-workspace-d39d0.firebaseapp.com",
+    projectId: "personal-workspace-d39d0",
+    appId: "1:452604878835:web:58eca163a927aa6d16fc86"
+  };
+  const auth = getAuth(initializeApp(firebaseConfig));
+  onAuthStateChanged(auth, (user) => {
+    if (!user) window.location.href = "../login.html";
+  });
+</script>
+
+<script>
+
+function showTab(id, btn) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-bar button").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  btn.classList.add("active");
+}
+function filterTable(tableId, q) {
+  q = (q || "").trim().toLowerCase();
+  document.querySelectorAll("#" + tableId + " tbody tr").forEach(tr => {
+    tr.classList.toggle("hidden", q && !tr.textContent.toLowerCase().includes(q));
+  });
+}
+function cards(el, items) {
+  el.innerHTML = items.map(([k,v,u]) =>
+    `<div class="calc-card"><div class="k">${k}</div><div class="v">${v}</div><div class="u">${u||""}</div></div>`
+  ).join("");
+}
+
+
+const MOTORS = [
+  [0.37,0.5,1.0],[0.55,0.75,1.3],[0.75,1,1.7],[1.1,1.5,2.3],[1.5,2,3.1],
+  [2.2,3,4.5],[3.7,5,7.2],[5.5,7.5,10],[7.5,10,14],[9.3,12.5,17],
+  [11,15,20],[15,20,27],[18.5,25,33],[22,30,39],[30,40,52],
+  [37,50,65],[45,60,78],[55,75,96],[75,100,131],[90,125,156],
+  [110,150,189],[132,180,227],[160,215,271],[200,270,339],[250,335,398],
+];
+const IP1 = [
+  [0,"No protection","No special protection against contact or solids"],
+  [1,"≥50 mm","Protected against large surfaces (hand)"],
+  [2,"≥12.5 mm","Protected against fingers"],
+  [3,"≥2.5 mm","Protected against tools / thick wires"],
+  [4,"≥1.0 mm","Protected against most wires / screws"],
+  [5,"Dust protected","Limited dust ingress; no harmful deposit"],
+  [6,"Dust tight","No ingress of dust"],
+];
+const IP2 = [
+  [0,"No protection","No special protection against water"],
+  [1,"Dripping","Vertical dripping water"],
+  [2,"Dripping 15°","Dripping when tilted up to 15°"],
+  [3,"Spraying","Spraying water up to 60° from vertical"],
+  [4,"Splashing","Splashing from any direction"],
+  [5,"Jets","Water jets from any direction"],
+  [6,"Powerful jets","Powerful water jets"],
+  [7,"Immersion","Temporary immersion (defined depth/time)"],
+  [8,"Continuous","Continuous immersion (manufacturer conditions)"],
+  [9,"High-pressure","High-pressure / high-temperature wash-down"],
+];
+document.getElementById("motorBody").innerHTML = MOTORS.map(([kw,hp,a]) =>
+  `<tr><td>${kw}</td><td>${hp}</td><td>${a}</td></tr>`).join("");
+document.getElementById("ip1Body").innerHTML = IP1.map(r =>
+  `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+document.getElementById("ip2Body").innerHTML = IP2.map(r =>
+  `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+
+</script>
+<script src="../diagrams/sketches.js"></script>
+<script src="../tool-kit.js"></script>
+</body>
+</html>

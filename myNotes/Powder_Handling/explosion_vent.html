@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dust Explosion Vent Sizing</title>
+  <link rel="stylesheet" href="../Notes-styles.css" />
+  <style>.main-container{max-width:1400px} .page-note{font-size:12.5px;color:#666;margin:0 0 16px;padding:10px 14px;background:#f9f9f9;border-left:4px solid #888;border-radius:0 4px 4px 0}</style>
+</head>
+<body>
+<nav class="top-navbar">
+  <div class="navbar-left">Explosion Vent Sizing</div>
+  <div class="navbar-right">
+    <button onclick='location.href = "../secret.html"'>Home</button>
+  </div>
+</nav>
+<div class="main-container">
+  <p class="page-note">Dust explosion vent area to EN 14491:2012 and NFPA 68 (2023), with flame length, external pressure and recoil force. For concept and budget use; final design by a specialist.</p>
+<div class="tk-tabs" data-group="main"><button class="active" data-pane="calc">Calculator</button><button data-pane="docs">Terminology &amp; Formulae</button></div><div class="tk-pane active" data-group="main" data-pane="calc"><div class="tk-wrap"><div><div class="tk-card"><h3>Inputs</h3><div class="tk-sub">Dust</div><div class="tk-f"><label for="Kst">K<sub>St</sub></label><input id="Kst" type="number" step="any" value=""/><span class="u">bar·m/s</span></div><div class="tk-f"><label for="Pmax">P<sub>max</sub></label><input id="Pmax" type="number" step="any" value=""/><span class="u">bar g</span></div><div class="tk-sub">Vessel</div><div class="tk-f"><label for="V">Volume</label><input id="V" type="number" step="any" value=""/><span class="u">m³</span></div><div class="tk-f"><label for="LD">Length / diameter (L<sub>eff</sub>/D<sub>eff</sub>)</label><input id="LD" type="number" step="any" value=""/><span class="u">–</span></div><div class="tk-f" title="Pressure the vessel withstands without rupture (pressure-shock resistant)"><label for="Pves">Vessel design strength</label><input id="Pves" type="number" step="any" value=""/><span class="u">bar g</span></div><div class="tk-sub">Vent</div><div class="tk-f"><label for="Pred">P<sub>red,max</sub> (design reduced pressure)</label><input id="Pred" type="number" step="any" value=""/><span class="u">bar g</span></div><div class="tk-f"><label for="Pstat">P<sub>stat</sub> (vent opening pressure)</label><input id="Pstat" type="number" step="any" value=""/><span class="u">bar g</span></div><div class="tk-f" title="From the panel manufacturer; 1.0 only for ideal panels"><label for="Ef">Vent efficiency <span style="font-weight:400;color:#888">(blank = 0.9)</span></label><input id="Ef" type="number" step="any" value="" data-opt="0.9"/><span class="u">–</span></div></div></div><div><div class="tk-card"><h3>Results</h3><div class="tk-res" id="kpis"></div><div id="msgs" style="margin-top:10px"></div></div><div class="tk-card"><h3>Vent area vs P<sub>red</sub></h3><div class="tk-chart" id="ch1"></div></div></div></div></div><div class="tk-pane" data-group="main" data-pane="docs"><div style="max-width:1100px"><div class="tk-card"><h3>Definitions</h3><div class="tk-note" style="font-size:13px;line-height:1.5"><div style="margin:0 0 9px"><b>Dust explosion</b>: Rapid combustion of a dust cloud in an enclosure. It needs fuel (combustible dust), oxygen, an ignition source, dispersion and confinement.</div><div style="margin:0 0 9px"><b>K<sub>St</sub></b>: The dust deflagration index: the maximum rate of pressure rise scaled to a 1 m³ vessel. It measures how violent the explosion of that dust is and sets the dust class St 1, 2 or 3.</div><div style="margin:0 0 9px"><b>P<sub>max</sub></b>: The maximum explosion pressure the dust reaches in a closed vessel, typically 7–10 bar(g).</div><div style="margin:0 0 9px"><b>P<sub>stat</sub></b>: The static activation pressure at which the vent panel opens.</div><div style="margin:0 0 9px"><b>P<sub>red</sub></b>: The reduced explosion pressure: the peak pressure reached in the vessel when it is vented. The vessel must be strong enough to withstand it.</div><div style="margin:0 0 9px"><b>Vent efficiency (E<sub>f</sub>)</b>: Accounts for panels that open less effectively than an ideal free opening, such as flameless vents or vents with ducts.</div></div></div><div class="tk-card"><h3>Terminology</h3><table class="tk-table"><thead><tr><th>Symbol / term</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>K<sub>St</sub></b></td><td>Dust deflagration index: max. rate of pressure rise × V<sup>1/3</sup> in a standard test</td><td style="white-space:nowrap">bar·m/s</td></tr><tr><td style="white-space:nowrap"><b>P<sub>max</sub></b></td><td>Maximum explosion pressure in a closed vessel</td><td style="white-space:nowrap">bar g</td></tr><tr><td style="white-space:nowrap"><b>St 1 / St 2 / St 3</b></td><td>Dust explosion classes: K<sub>St</sub> ≤ 200, 201–300, &gt; 300</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>V</b></td><td>Protected volume</td><td style="white-space:nowrap">m³</td></tr><tr><td style="white-space:nowrap"><b>L/D</b></td><td>Length-to-diameter ratio of the vessel (effective)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>P<sub>red</sub></b></td><td>Reduced explosion pressure: the peak pressure reached with venting</td><td style="white-space:nowrap">bar g</td></tr><tr><td style="white-space:nowrap"><b>P<sub>stat</sub></b></td><td>Static activation (opening) pressure of the vent panel</td><td style="white-space:nowrap">bar g</td></tr><tr><td style="white-space:nowrap"><b>E<sub>f</sub></b></td><td>Vent efficiency of the panel (from the supplier)</td><td style="white-space:nowrap">–</td></tr><tr><td style="white-space:nowrap"><b>A</b></td><td>Required vent area</td><td style="white-space:nowrap">m²</td></tr><tr><td style="white-space:nowrap"><b>Vessel strength</b></td><td>Pressure the vessel withstands; keep P<sub>red</sub> ≤ 2/3 of it</td><td style="white-space:nowrap">bar g</td></tr><tr><td style="white-space:nowrap"><b>L<sub>F</sub></b></td><td>Flame length outside the vent</td><td style="white-space:nowrap">m</td></tr><tr><td style="white-space:nowrap"><b>P<sub>ext</sub></b></td><td>Maximum external blast pressure</td><td style="white-space:nowrap">bar</td></tr><tr><td style="white-space:nowrap"><b>F<sub>R</sub></b></td><td>Recoil (reaction) force on the vessel during venting</td><td style="white-space:nowrap">kN</td></tr></tbody></table></div><div class="tk-card"><h3>Formulae used</h3><div class="tk-sub">EN 14491:2012</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>B = [3.264·10⁻⁵ P<sub>max</sub> K<sub>St</sub> P<sub>red</sub><sup>−0.569</sup> + 0.27 (P<sub>stat</sub> − 0.1) P<sub>red</sub><sup>−0.5</sup>] V<sup>0.753</sup></code></li><li style="margin-bottom:6px"><code>C = −4.305 log₁₀ P<sub>red</sub> + 0.758</code></li><li style="margin-bottom:6px"><code>A = B [1 + C log₁₀(L/D)]</code></li></ol></div><div class="tk-sub">NFPA 68 (2023), 8.2.2</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>A<sub>v0</sub> = 10⁻⁴ (1 + 1.54 P<sub>stat</sub><sup>4/3</sup>) K<sub>St</sub> V<sup>3/4</sup> √(P<sub>max</sub>/P<sub>red</sub> − 1)</code></li><li style="margin-bottom:6px"><code>A<sub>v1</sub> = A<sub>v0</sub> [1 + 0.6 (L/D − 2)<sup>0.75</sup> exp(−0.95 P<sub>red</sub>²)]</code> for L/D &gt; 2</li></ol></div><div class="tk-sub">Design area</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>A<sub>required</sub> = max(A<sub>EN</sub>, A<sub>NFPA</sub>) / E<sub>f</sub></code></li></ol></div><div class="tk-sub">Consequences outside the vent (EN 14491)</div><div class="tk-note"><ol style="margin:4px 0 8px 18px;padding:0"><li style="margin-bottom:6px"><code>L<sub>F</sub> ≈ 8 V<sup>1/3</sup></code></li><li style="margin-bottom:6px"><code>P<sub>ext</sub> ≈ 0.2 P<sub>red</sub> A<sup>0.1</sup> V<sup>0.18</sup></code> (at about 0.25 L<sub>F</sub>)</li><li style="margin-bottom:6px"><code>F<sub>R</sub> ≈ 119 A P<sub>red</sub></code> kN (A in m², P<sub>red</sub> in bar)</li></ol></div></div><div class="tk-card"><h3>Notes, limits and references</h3><div class="tk-note">Validity, EN 14491: V 0.1–10 000 m³; P<sub>stat</sub> 0.1–1 bar g; P<sub>red</sub> 0.1–2 bar g; P<sub>max</sub> 5–10 bar (K<sub>St</sub> 10–300) or 5–12 bar (K<sub>St</sub> 300–800); L/D 1–20. NFPA 68 dust equations: L/D up to 6 (8 for top-fed bins), P<sub>stat</sub> ≤ 0.75 bar g, P<sub>red</sub> ≥ P<sub>stat</sub> + 0.05 bar. Not covered: vent ducts, partial volumes, hybrid mixtures, isolation (EN 15089). For concept and budget only.</div></div></div></div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyAnM5WNhE7bZ0pX8eLnLYeR1XM2G6oPAdU",
+    authDomain: "personal-workspace-d39d0.firebaseapp.com",
+    projectId: "personal-workspace-d39d0",
+    appId: "1:452604878835:web:58eca163a927aa6d16fc86"
+  };
+  const auth = getAuth(initializeApp(firebaseConfig));
+  onAuthStateChanged(auth, (user) => {
+    if (!user) window.location.href = "../login.html";
+  });
+</script>
+<script src="../tool-kit.js"></script>
+<script>
+
+const EN=(V,Kst,Pmax,Pred,Pstat,LD)=>{const B=(3.264e-5*Pmax*Kst*Math.pow(Pred,-0.569)+0.27*(Math.max(Pstat,0.1)-0.1)*Math.pow(Pred,-0.5))*Math.pow(V,0.753);const C=-4.305*Math.log10(Pred)+0.758;return B*(1+C*Math.log10(Math.max(LD,1)));};
+const NF=(V,Kst,Pmax,Pred,Pstat,LD)=>{let A=1e-4*(1+1.54*Math.pow(Pstat,4/3))*Kst*Math.pow(V,0.75)*Math.sqrt(Pmax/Pred-1);if(LD>2)A*=1+0.6*Math.pow(LD-2,0.75)*Math.exp(-0.95*Pred*Pred);return A;};
+function run(){
+  const Kst=TK.v('Kst'),Pmax=TK.v('Pmax'),V=TK.v('V'),LD=TK.v('LD'),Pves=TK.v('Pves'),Pred=TK.v('Pred'),Pstat=TK.v('Pstat'),Ef=TK.v('Ef');
+  const Ae=EN(V,Kst,Pmax,Pred,Pstat,LD), An=NF(V,Kst,Pmax,Pred,Pstat,LD), Areq=Math.max(Ae,An)/Ef;
+  const LF=8*Math.cbrt(V), Pext=0.2*Pred*Math.pow(Areq,0.1)*Math.pow(V,0.18), FR=119*Areq*Pred;
+  const st=Kst<=200?'St 1':Kst<=300?'St 2':'St 3';
+  TK.set('kpis',TK.kpi('Dust class',st,'')+TK.kpi('EN 14491 area',TK.fmt(Ae,3),'m²')+TK.kpi('NFPA 68 area',TK.fmt(An,3),'m²')+
+    TK.kpi('Required geometric area',TK.fmt(Areq,3),'m²','ok')+TK.kpi('Flame length (approx.)',TK.fmt(LF,1),'m')+TK.kpi('Max. external pressure',TK.fmt(Pext*1000,0),'mbar')+TK.kpi('Recoil force',TK.fmt(FR,0),'kN'));
+  let m='';
+  if(Pred>2/3*Pves) m+=TK.msg(`P<sub>red</sub> exceeds 2/3 of vessel strength (${TK.fmt(2/3*Pves,2)} bar g). Lower P<sub>red</sub> (larger vent) or strengthen the vessel.`,'e');
+  if(Pred<Pstat+0.05) m+=TK.msg('P<sub>red</sub> must be well above the vent opening pressure (NFPA: at least P<sub>stat</sub> + 0.05 bar).','e');
+  if(V<0.1||V>10000) m+=TK.msg('Volume outside 0.1–10 000 m³.','e');
+  if(Pstat<0.1||Pstat>1) m+=TK.msg('EN 14491 is valid for P<sub>stat</sub> 0.1–1 bar g (NFPA 68 up to 0.75 bar g).','w');
+  if(Pred<0.1||Pred>2) m+=TK.msg('P<sub>red</sub> outside 0.1–2 bar g.','e');
+  if(LD>20) m+=TK.msg('L/D above 20: outside both methods.','e'); else if(LD>6) m+=TK.msg('NFPA 68 dust equations apply up to L/D 6 (8 for top-fed silos); only EN 14491 covers this L/D.','w');
+  if(Kst>300&&Pmax>12||Kst<=300&&Pmax>10) m+=TK.msg('P<sub>max</sub> outside the EN 14491 range for this K<sub>St</sub>.','w');
+  if(Areq>Math.PI/4*Math.pow(V/LD*4/Math.PI,2/3)) m+=TK.msg('Vent area exceeds the vessel cross-section: venting alone may not be practical. Consider suppression or a stronger vessel.','w');
+  m+=TK.msg('Keep the flame zone (about '+TK.fmt(LF,1)+' m ahead of the vent, and wider than the vent) clear of people and walkways. Indoor equipment needs a vent duct to outside or a flameless vent.','i');
+  TK.set('msgs',m);
+  const e=[],n=[];for(let p=0.1;p<=Math.min(2,Pves);p+=0.02){if(p<Pstat+0.05)continue;e.push([p,EN(V,Kst,Pmax,p,Pstat,LD)/Ef]);n.push([p,NF(V,Kst,Pmax,p,Pstat,LD)/Ef]);}
+  TK.chart('ch1',[{pts:e,color:'#2c6fbb',label:'EN 14491'},{pts:n,color:'#c0392b',label:'NFPA 68',dash:'6 4'}],{xlab:'P_red (bar g)',ylab:'Geometric vent area (m²)',ymin:0,marks:[{x:Pred,y:Areq,label:'design'}],vlines:[{x:2/3*Pves,label:'2/3 vessel strength',color:'#b85c00'}]});
+}
+TK.bind(run);
+
+</script>
+</body>
+</html>
