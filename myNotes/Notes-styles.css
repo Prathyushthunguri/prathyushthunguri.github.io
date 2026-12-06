@@ -734,3 +734,14 @@ input[readonly] {
   /* Inline two/three-column grids become one column */
   body [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
 }
+
+/* Phone: a navbar with a single button (Logout / Home) keeps it on the title row, at the right end */
+@media (max-width: 768px) {
+  body .top-navbar:has(.navbar-right > button:only-child) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  body .top-navbar:has(.navbar-right > button:only-child) .navbar-left { flex: 1 1 auto; }
+  body .top-navbar:has(.navbar-right > button:only-child) .navbar-right { flex: 0 0 auto; overflow: visible; padding-bottom: 0; }
+}
